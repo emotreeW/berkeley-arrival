@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#003262" />
+  <title>Berkeley 落地生存手册 (12/29 – 1/4)</title>
+  <style>
+    :root {
+      --blue: #003262;
+      --blue-light: #1e4e79;
+      --gold: #fdb515;
+      --gold-soft: #fff7e0;
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #18222f;
+      --muted: #5a6778;
+      --border: #e5eaf0;
+      --green: #0f7b4b;
+      --green-soft: #e9f7f0;
+      --red: #c23030;
+      --red-soft: #fdeeee;
+      --amber: #9c5b00;
+      --amber-soft: #fff4df;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 28, 46, 0.05);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 0%, #0d4578 100%);
+      color: #fff;
+      padding: calc(20px + env(safe-area-inset-top)) 18px 22px;
+      position: relative;
+    }
+    .hero-inner { max-width: 680px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(253, 181, 21, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(253, 181, 21, 0.35);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.13);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 22px;
+      scroll-margin-top: 14px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 10px 4px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .section-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Pills & Tags */
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-blue { background: #e8f1fa; color: var(--blue); }
+    .pill-gold { background: var(--gold-soft); color: #8a5600; }
+
+    /* Callout */
+    .callout {
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      margin: 10px 0;
+    }
+    .callout-green { background: var(--green-soft); color: #0c5937; border-left: 4px solid var(--green); }
+    .callout-amber { background: var(--amber-soft); color: #754400; border-left: 4px solid #e09600; }
+    .callout-red { background: var(--red-soft); color: #8a1f1f; border-left: 4px solid var(--red); }
+    .callout-blue { background: #edf4fc; color: #0c355c; border-left: 4px solid var(--blue); }
+
+    /* Compare Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    @media (max-width: 420px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .mini-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .mini-box .big {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--blue);
+      margin: 2px 0 4px;
+    }
+    .mini-box .label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .mini-box p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    /* Lists */
+    ul.clean {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 13.8px;
+    }
+    ul.clean li { margin-bottom: 6px; }
+    ul.clean li:last-child { margin-bottom: 0; }
+
+    /* Step list */
+    .steps { list-style: none; padding: 0; margin: 8px 0 0; }
+    .steps li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 9px;
+      font-size: 13.8px;
+    }
+    .step-num {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Action buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #f5f8fc;
+      color: var(--blue);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn:active { transform: scale(0.98); opacity: 0.9; }
+
+    /* Timeline */
+    .day-card {
+      border-left: 4px solid var(--blue);
+    }
+    .day-card.highlight { border-left-color: var(--gold); }
+    .day-card.green { border-left-color: var(--green); }
+    .day-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-light);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .time-row {
+      display: flex;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #e9eef4;
+      font-size: 13.5px;
+    }
+    .time-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .time-tag {
+      flex: 0 0 74px;
+      font-weight: 700;
+      color: var(--blue);
+      font-size: 12.5px;
+      padding-top: 1px;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 4px;
+      border-bottom: 1px solid #eef2f6;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+    }
+    .check-text { font-size: 14px; flex: 1; }
+    .check-text small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .check-item.done .check-text { text-decoration: line-through; color: var(--muted); }
+    .progress-bar {
+      height: 7px;
+      background: #e6ecf3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Hotel tags */
+    .meta-line {
+      font-size: 12.8px;
+      color: var(--muted);
+      margin: 4px 0 6px;
+    }
+    .price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+      z-index: 999;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 6px;
+      min-width: 56px;
+      border-radius: 10px;
+    }
+    .nav-item .ico { font-size: 18px; line-height: 1.1; }
+    .nav-item.active, .nav-item:active { color: var(--blue); background: #edf3fa; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 0 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">UC Berkeley BGA · Spring 2027</div>
+      <h1>Berkeley 落地行动手册</h1>
+      <p>SFO 直达路线 · 酒店对比 · 银行开户 · 1/1 入住全流程</p>
+      <div class="hero-meta">
+        <span class="hero-chip">✈️ 12/29 11:00 落地 SFO</span>
+        <span class="hero-chip">🏠 1/1 入住 1815 Arch St</span>
+        <span class="hero-chip">🔄 更新于 2026-12-28</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- SECTION 1: AIRPORT TRANSIT -->
+    <section id="transit" class="section">
+      <div class="section-title">
+        <span>🚇 落地 SFO → Berkeley 怎么走</span>
+        <span class="section-sub">有直达地铁！</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">BART 红线直达（不用换乘！）vs Uber</h3>
+          <span class="pill pill-green">实查 2026 最新</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-box">
+            <div class="label">🚇 BART Red Line（红线直达）</div>
+            <div class="big">$12.60</div>
+            <p><strong>55–56 分钟直达</strong> Downtown Berkeley，<strong>0 换乘</strong>！工作日 06:17–20:57 每 20 分钟一班，你中午 12:30 出关正好赶上。</p>
+          </div>
+          <div class="mini-box">
+            <div class="label">🚗 Uber / Lyft / 出租车</div>
+            <div class="big">$70–$100</div>
+            <p><strong>45–55 分钟门到门</strong>。两个 28 寸大箱完全不想上电梯/推着走时选它，直接送到酒店大堂。</p>
+          </div>
+        </div>
+
+        <div class="callout callout-green">
+          <strong>最划算组合：</strong>如果你订的是 <strong>Downtown Berkeley BART 出口 2–4 分钟内</strong>的酒店（如 Hotel Shattuck Plaza / Residence Inn / Nash Hotel），坐 <strong>BART 红线直达只需 $12.60</strong>，下车出电梯平路推几分钟就到酒店，立省 $70！如果订的是离 BART 较远的酒店或实在太累，再打 Uber。
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div><strong>找 SFO BART 站</strong>：国际航站楼过海关取完行李后，上电梯到 <strong>Level 3（Departures 出发层，G 侧）</strong>，顺着 <strong>BART</strong> 标志步行 3–5 分钟直达进站口（无需出航站楼）。</div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div><strong>直接刷 Apple Pay / 银行卡进闸机</strong>：BART 已全面支持 <strong>Tap &amp; Ride</strong>，直接拿 iPhone Apple Pay 或带非接触芯片的 Visa/Mastercard 刷闸机进出站（也可在 iPhone Wallet 添加免费电子 Clipper 卡）。</div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div><strong>坐红线 Platform 2（开往 Richmond）</strong>：认准 <strong>Red Line – Richmond</strong> 方向。上车后一直坐 56 分钟，直接到 <strong>Downtown Berkeley</strong> 站下车（提示：如果住 Holiday Inn Express，多坐一站到 <strong>North Berkeley</strong> 下）。</div>
+          </li>
+        </ol>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=San+Francisco+International+Airport&destination=Downtown+Berkeley+BART+Station&travelmode=transit">🗺️ Google Maps 实时 BART 路线</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.bart.gov/planner">🚆 BART 官方时刻表</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🧳 两个大行李箱寄存在哪？（别存机场！）</h3>
+          <span class="pill pill-red">避坑</span>
+        </div>
+        <ul class="clean">
+          <li><strong>❌ 不要存 SFO 机场</strong>：国际航站楼 G 区 3 楼 Airport Travel Agency 虽然能存（6:00–23:00），但 25–29 寸大箱要 <strong>$30–$35 / 个 / 天</strong>，两箱存 3 天要花 <strong>$180–$210</strong>，还得专程回机场取箱，极不划算。</li>
+          <li><strong>❌ 不要去洛杉矶 / 不要反复换酒店</strong>：洛杉矶距湾区 600+ 公里；来回换酒店（伯克利 → 旧金山 → 伯克利）拖两个大箱最消耗精力。</li>
+          <li><strong>✅ 最优解：12/29 – 1/1 连住同一家 Berkeley 酒店 3 晚</strong>：12/29 中午落地直接把箱子丢进酒店（没到 15:00 入住时间，前台<strong>免费寄存</strong>）；12/30、12/31 <strong>背个小包空手坐 BART 去旧金山/硅谷玩</strong>；1/1 上午退房打车 5 分钟直接搬进新家！</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HOTELS -->
+    <section id="hotels" class="section">
+      <div class="section-title">
+        <span>🏨 Berkeley 酒店推荐（12/29 – 1/1）</span>
+        <span class="section-sub">实查位置与电梯</span>
+      </div>
+
+      <div class="callout callout-blue">
+        <strong>选房原则：</strong>紧贴 <strong>Downtown Berkeley BART</strong> 或 <strong>Northside（Shattuck Ave）</strong>，这样下 BART、办银行卡、去物业交款、1/1 搬家全在几分钟圈内。订前在 Booking / Expedia / 携程比一下 12/29–1/1 含税实时价（跨年夜涨幅各有不同）。
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">1. Hotel Shattuck Plaza（位置天花板）</h3>
+            <div class="meta-line">2086 Allston Way · 下 BART 正对面步行 1 分钟</div>
+          </div>
+          <div class="price">中高价</div>
+        </div>
+        <div style="margin-bottom:6px;">
+          <span class="pill pill-green">BART 站正对面</span>
+          <span class="pill pill-blue">有电梯</span>
+          <span class="pill pill-gold">到 Chase/BoA 2分钟</span>
+        </div>
+        <ul class="clean">
+          <li>坐 SFO 红线 BART 出站过街就是大堂，两个大箱最省力；到 Chase、BoA、UC Berkeley 校园都是步行 2–5 分钟。</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Shattuck+Plaza+2086+Allston+Way+Berkeley">🗺️ 地图位置</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/travel/hotels/Berkeley?q=Hotel+Shattuck+Plaza+Berkeley">🔍 查 12/29–1/1 房价</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">2. Residence Inn by Marriott Berkeley</h3>
+            <div class="meta-line">2121 Center St · 距 Downtown Berkeley BART 步行 3 分钟</div>
+          </div>
+          <div class="price">中高价</div>
+        </div>
+        <div style="margin-bottom:6px;">
+          <span class="pill pill-green">万豪较新大楼</span>
+          <span class="pill pill-blue">带免费早餐+小厨房</span>
+          <span class="pill pill-blue">有电梯</span>
+        </div>
+        <ul class="clean">
+          <li>伯克利最新、最现代的酒店之一，楼下就是市中心商业街，含早省心，房间空间大好摊两个大行李箱。</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Residence+Inn+by+Marriott+Berkeley+2121+Center+St">🗺️ 地图位置</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/travel/hotels/Berkeley?q=Residence+Inn+Berkeley">🔍 查 12/29–1/1 房价</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">3. SenS Hotel &amp; Vanne Bistro（离新家/物业最近）</h3>
+            <div class="meta-line">1538 Shattuck Ave · 距物业办公室 1 分钟 · 距 1815 Arch 8 分钟</div>
+          </div>
+          <div class="price">~$135–$180</div>
+        </div>
+        <div style="margin-bottom:6px;">
+          <span class="pill pill-green">评分 8.6/10</span>
+          <span class="pill pill-gold">物业正隔壁</span>
+          <span class="pill pill-amber">距 BART 12分钟</span>
+        </div>
+        <ul class="clean">
+          <li>就在北门美食区（Gourmet Ghetto），治安极好、安静有格调；离物业 `1600 Shattuck Ave` 走路 1 分钟！下 BART 后拖大箱建议打 3 分钟 Uber 过去。</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=SenS+Hotel+1538+Shattuck+Ave+Berkeley">🗺️ 地图位置</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/travel/hotels/Berkeley?q=SenS+Hotel+Berkeley">🔍 查 12/29–1/1 房价</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">4. Holiday Inn Express &amp; Suites Berkeley（高分平价）</h3>
+            <div class="meta-line">1175 University Ave · 距 North Berkeley BART 步行 9 分钟</div>
+          </div>
+          <div class="price">~$110–$150</div>
+        </div>
+        <div style="margin-bottom:6px;">
+          <span class="pill pill-green">评分 9.2/10</span>
+          <span class="pill pill-blue">含免费早餐</span>
+          <span class="pill pill-blue">SFO 红线直达下一站</span>
+        </div>
+        <ul class="clean">
+          <li>IHG 连锁靠谱干净、性价比极高；SFO 红线 BART 直接坐到 <strong>North Berkeley</strong> 站下车（只比 Downtown 多 2 分钟）。</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Holiday+Inn+Express+1175+University+Ave+Berkeley">🗺️ 地图位置</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/travel/hotels/Berkeley?q=Holiday+Inn+Express+Berkeley">🔍 查 12/29–1/1 房价</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">5. Nash Hotel / Sather Berkeley（预算优先备选）</h3>
+            <div class="meta-line">Nash: 2045 University Ave（BART 4分钟） · Sather: 1820 University Ave</div>
+          </div>
+          <div class="price">~$105–$150</div>
+        </div>
+        <div style="margin-bottom:6px;">
+          <span class="pill pill-amber">老建筑平价</span>
+          <span class="pill pill-red">Sather 无电梯！</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Nash Hotel</strong>：离 BART 和银行极近（4 分钟），务必订 <strong>Private Bathroom（独立卫浴）</strong>房型，别误选公卫房。</li>
+          <li><strong>Sather Berkeley (Best Western)</strong>：对面就是 Trader Joe's 超市，但<strong>没有电梯</strong>！带两个大箱的话订前一定要选/备注一楼。</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nash+Hotel+2045+University+Ave+Berkeley">🗺️ Nash 地图</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sather+Berkeley+1820+University+Ave">🗺️ Sather 地图</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 4-DAY PLAN -->
+    <section id="plan" class="section">
+      <div class="section-title">
+        <span>🗓️ 12/28 – 1/4 行动时间表</span>
+        <span class="section-sub">先办正事再安心玩</span>
+      </div>
+
+      <div class="card day-card highlight">
+        <div class="day-date">12/28 周一晚（韩国出发前）</div>
+        <div class="time-row"><span class="time-tag">最优先</span><div>确认 Buildium 租约签字完成 + 给 Jenny 发邮件确认 <strong>$3,750 付款方式</strong>（电汇 / Cashier's Check / ACH）和 1/1 拿钥匙时间。</div></div>
+        <div class="time-row"><span class="time-tag">订酒店</span><div>订好 <strong>12/29 – 1/1（3 晚）</strong>同一家 Berkeley 酒店。</div></div>
+        <div class="time-row"><span class="time-tag">约银行</span><div>网上免费预约 Downtown Berkeley <strong>Chase（12/29 15:30 或 12/30 10:00）</strong>开户。</div></div>
+        <div class="time-row"><span class="time-tag">买保险</span><div>网上花 5 分钟买 <strong>$100,000 租客险</strong>（如 Lemonade，约 $10–15/月，生效日 <code>01/01/2027</code>，地址填 <code>1815 Arch St, Apt 1-205a, Berkeley, CA 94709</code>）。</div></div>
+      </div>
+
+      <div class="card day-card">
+        <div class="day-date">12/29 周二（落地日 · 银行正常营业）</div>
+        <div class="time-row"><span class="time-tag">11:00</span><div>落地 SFO → 过海关取行李（约 12:30）。海关可能问住址，报酒店或 1815 Arch St 均可。</div></div>
+        <div class="time-row"><span class="time-tag">12:40</span><div>坐 <strong>BART 红线（Platform 2, Richmond 方向）</strong>56 分钟直达 Downtown Berkeley（$12.60）；或打 Uber 直奔酒店。</div></div>
+        <div class="time-row"><span class="time-tag">14:00</span><div>到 Berkeley 酒店放好两个大箱（没到入住时间可免费寄存前台）。</div></div>
+        <div class="time-row"><span class="time-tag">14:30–17:00</span><div>步行去 Downtown Berkeley 办好美国手机号/eSIM → 去 <strong>Chase（关门 17:00）</strong>开 Checking 账户（注意 BoA 16:00 关门，Chase 更宽裕！）。如果随身带了美元现金，柜台存入后当场开 <strong>$3,750 Cashier's Check</strong>。</div></div>
+      </div>
+
+      <div class="card day-card">
+        <div class="day-date">12/30 周三（正事清零 + 逛校园/旧金山）</div>
+        <div class="time-row"><span class="time-tag">上午</span><div>若 12/29 没办完开户或交款，上午完成开户 → 步行到 <strong>1600 Shattuck Ave Suite 218</strong> 送 Cashier's Check（或按 Jenny 邮件完成电汇/ACH）→ 邮件发租客险保单 PDF 给 Jenny。</div></div>
+        <div class="time-row"><span class="time-tag">下午</span><div><strong>正事全部搞定！</strong>轻装逛 UC Berkeley 校园室外（Sather Gate、钟楼、北门/南门超市踩点），或者坐 BART 进旧金山逛半天。</div></div>
+      </div>
+
+      <div class="card day-card">
+        <div class="day-date">12/31 周四（跨年夜 · 全天轻装玩）</div>
+        <div class="time-row"><span class="time-tag">提醒</span><div>物业和银行下午可能提前下班，<strong>所有付款务必在 12/30 或 12/31 中午前确认完毕</strong>。</div></div>
+        <div class="time-row"><span class="time-tag">白天</span><div>行李全留在伯克利酒店，空手去 <strong>旧金山</strong>（金门大桥 / 渔人码头 / 九曲花街 / 中国城）或去 <strong>硅谷 / 斯坦福</strong> 转一天！</div></div>
+        <div class="time-row"><span class="time-tag">晚上</span><div>想感受跨年氛围可以去旧金山 <strong>Embarcadero 海滨看 0 点烟花</strong>（跨年夜 BART 通常会延时运营，玩完直接坐回 Downtown Berkeley 睡觉）。</div></div>
+      </div>
+
+      <div class="card day-card green">
+        <div class="day-date">1/1 周五（元旦 · 正式入住！）</div>
+        <div class="time-row"><span class="time-tag">上午</span><div>Berkeley 酒店退房 → 打车 <strong>5 分钟</strong>把两个大箱子直接拉到 <strong>1815 Arch St, Apt 1-205a</strong>，联系 Alex / Jenny 拿钥匙入住！</div></div>
+        <div class="time-row"><span class="time-tag">必做防坑</span><div>租约要求 <strong>入住 3 天内提交 Move-in Form</strong>：进门立刻把卧室和套间公共区（客厅/卫生间）原有划痕、污渍、家具瑕疵全部拍视频留证。</div></div>
+      </div>
+
+      <div class="card day-card">
+        <div class="day-date">1/4 周一及以后（学校恢复办公）</div>
+        <div class="time-row"><span class="time-tag">领校园卡</span><div>UC Berkeley 结束冬季停工（12/24–1/1 全校闭馆），<strong>Cal 1 Card 办公室 1/4 重新开门</strong>，再去领校园卡和办 BGA 报到（1/12 学期开始，1/19 正式开课）。</div></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BANK & LEASE -->
+    <section id="bank" class="section">
+      <div class="section-title">
+        <span>🏦 银行开户、物业与校园信息</span>
+        <span class="section-sub">都在步行 10 分钟内</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Downtown Berkeley 银行网点（推荐 Chase）</h3>
+          <span class="pill pill-green">12/29–30 正常开门</span>
+        </div>
+        <ul class="clean">
+          <li><strong>🥇 Chase Bank（首推，营业到 17:00）</strong><br/>地址：<code>2150 Shattuck Ave, Berkeley, CA 94704</code><br/>时间：周一至周四 <strong>09:00–17:00</strong>，周五 09:00–18:00（1/1 元旦放假）。</li>
+          <li><strong>🥈 Bank of America（注意 16:00 关门！）</strong><br/>地址：<code>2129 Shattuck Ave, Berkeley, CA 94704</code><br/>时间：周一至周五 <strong>09:00–16:00</strong>（周二落地去容易赶不及，建议周三上午去）。</li>
+        </ul>
+        <div class="callout callout-amber">
+          <strong>开户必带材料：</strong>① 护照 + F-1 签证 ② I-20 原件 ③ 辅助证件（国内银行卡/身份证）④ 打印好的租约前 5 页（地址证明）⑤ 美国手机号 ⑥ 少量开户现金（$25–$100，若打算当场开本票则带 $3,800+）。<br/>
+          <strong>账户别放错：</strong>要立刻付房租和日常用的钱，全部放进 <strong>Checking（支票账户）</strong>，不要放 Savings！
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.chase.com/meeting-scheduler/getstarted">📅 预约 Chase 开户</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chase+Bank+2150+Shattuck+Ave+Berkeley">🗺️ Chase 导航</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bank+of+America+2129+Shattuck+Ave+Berkeley">🗺️ BoA 导航</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🏠 新家与物业关键地址</h3>
+          <span class="pill pill-blue">PSR Anderson Hall</span>
+        </div>
+        <ul class="clean">
+          <li><strong>新家地址</strong>：<code>1815 Arch St, Unit 1-205a, Berkeley, CA 94709</code>（Anderson Hall，北门安静安全区）</li>
+          <li><strong>物业办公室（Hudson McDonald）</strong>：<code>1600 Shattuck Ave, Suite 218, Berkeley, CA 94709</code> · 电话 <code>(510) 665-9900</code></li>
+          <li><strong>入住首期账单</strong>：<code>$3,750.00</code>（首月 $1,250 + 末月 $1,250 + 押金 $1,250；水电网全包；租期 <code>01/01/2027 – 05/31/2027</code>）。</li>
+          <li><strong>拿钥匙两硬条件</strong>：① 首期款清算到账 ② 提交 <strong>$100,000 租客险</strong>保单 PDF。</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=1815+Arch+St+Berkeley+CA+94709">🗺️ 新家 1815 Arch</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=1600+Shattuck+Ave+Berkeley+CA+94709">🗺️ 物业 1600 Shattuck</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🎓 UC Berkeley 冬季闭馆提醒</h3>
+          <span class="pill pill-red">12/24 – 1/1 闭馆</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Cal 1 Card 校园卡办公室</strong>：<strong>12/21 – 1/1 闭馆</strong>，<strong>1/4（周一）</strong>重新开门，12/29–31 不要白跑。</li>
+          <li><strong>全校冬季行政停工</strong>：12/28–30 为全校 Curtailment 闭馆日，12/31–1/1 为假期，教学楼大多锁门但<strong>校园室外区域全天开放</strong>，可随时去散步踩点。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DAY TRIPS -->
+    <section id="explore" class="section">
+      <div class="section-title">
+        <span>🌉 12/30–31 轻装逛旧金山 &amp; 硅谷</span>
+        <span class="section-sub">从伯克利出发</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">方案 A：旧金山经典一日游（最方便）</h3>
+          <span class="pill pill-green">BART 25 分钟直达</span>
+        </div>
+        <ul class="clean">
+          <li><strong>去程</strong>：Downtown Berkeley 站坐 <strong>Red Line（Millbrae/SFO 方向）</strong>，25 分钟直达 <strong>Embarcadero</strong> 或 <strong>Powell St</strong>（单程约 $4.70）。</li>
+          <li><strong>推荐动线</strong>：Embarcadero 渡轮大厦 → 叮当车（Cable Car）或步行去唐人街 / 九曲花街（Lombard St）→ 渔人码头（Pier 39 看海狮）→ 打车/公交去金门大桥观景台（Crissy Field / Battery Spencer）。</li>
+          <li><strong>治安提醒</strong>：避开 <strong>Tenderloin（田德隆区）</strong> 和夜间 6th St 一带；不要把贵重物品放显眼处，人多区域正常逛完全安全。</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Downtown+Berkeley+BART&destination=Ferry+Building+San+Francisco&travelmode=transit">🗺️ 到旧金山海滨</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Crissy+Field+Golden+Gate+Bridge">🗺️ 金门大桥机位</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">方案 B：斯坦福 + 硅谷科技朝圣一日游</h3>
+          <span class="pill pill-blue">约 1.5 小时单程</span>
+        </div>
+        <ul class="clean">
+          <li><strong>公共交通</strong>：Downtown Berkeley 坐 BART Red Line 到 <strong>Millbrae</strong> 站同站换乘 <strong>Caltrain 南下</strong>到 <strong>Palo Alto</strong> 站（出站步行/免费 Marguerite 校巴直达斯坦福主校区）。</li>
+          <li><strong>顺路打卡</strong>：斯坦福大学（Hoover Tower、主庭院、AI/机器人实验室周边）→ 打 Uber 去 Apple Park Visitor Center（Cupertino）或 Googleplex（Mountain View）拍照。</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Downtown+Berkeley+BART&destination=Stanford+University&travelmode=transit">🗺️ 到斯坦福路线</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Apple+Park+Visitor+Center">🗺️ Apple Park</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: INTERACTIVE CHECKLIST -->
+    <section id="checklist" class="section">
+      <div class="section-title">
+        <span>✅ 落地随身 Checklist</span>
+        <span class="section-sub" id="progress-label">0 / 10 已完成</span>
+      </div>
+
+      <div class="card">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div id="checklist-items">
+          <label class="check-item" data-id="c1">
+            <input type="checkbox" />
+            <span class="check-text">完成 Buildium 在线租约签字<small>1815 Arch St Unit 1-205a（01/01–05/31/2027）</small></span>
+          </label>
+          <label class="check-item" data-id="c2">
+            <input type="checkbox" />
+            <span class="check-text">给 Jenny 发邮件确认 $3,750 付款方式与 1/1 拿钥匙时间<small>电汇指令 / 本票抬头 / ACH 确认</small></span>
+          </label>
+          <label class="check-item" data-id="c3">
+            <input type="checkbox" />
+            <span class="check-text">订好 12/29 – 1/1（3 晚）同一家 Berkeley 酒店<small>免去拖两个大箱来回折腾</small></span>
+          </label>
+          <label class="check-item" data-id="c4">
+            <input type="checkbox" />
+            <span class="check-text">预约 Downtown Berkeley Chase 银行开户<small>2150 Shattuck Ave（12/29 15:30 或 12/30 10:00）</small></span>
+          </label>
+          <label class="check-item" data-id="c5">
+            <input type="checkbox" />
+            <span class="check-text">网上买好 $100,000 租客险并把保单 PDF 发给 Jenny<small>拿钥匙前硬性要求，生效日 01/01/2027</small></span>
+          </label>
+          <label class="check-item" data-id="c6">
+            <input type="checkbox" />
+            <span class="check-text">随身纸质文件核对（海关 + 银行开户）<small>护照+F1签证、签字 I-20 原件、录取信、租约前 5 页打印件</small></span>
+          </label>
+          <label class="check-item" data-id="c7">
+            <input type="checkbox" />
+            <span class="check-text">香港银行卡 App 开启「海外 ATM 提款」<small>众安 / 汇丰（如用），避免插卡被拒</small></span>
+          </label>
+          <label class="check-item" data-id="c8">
+            <input type="checkbox" />
+            <span class="check-text">12/29–30 开好美国 Checking 账户并付清 $3,750 首期款<small>切记把要用的钱放 Checking，保留付款凭证</small></span>
+          </label>
+          <label class="check-item" data-id="c9">
+            <input type="checkbox" />
+            <span class="check-text">1/1 入住 1815 Arch St 1-205a 并拍入住验房视频<small>3 天内填交 Move-in Form，记录房间+套间公区原有瑕疵</small></span>
+          </label>
+          <label class="check-item" data-id="c10">
+            <input type="checkbox" />
+            <span class="check-text">1/4 后去 Cal 1 Card 办公室领实体校园卡<small>12/21–1/1 闭馆，1/4 周一重新开门</small></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      勾选状态仅保存在你手机浏览器本地 · 随时可继续更新本页
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="快速导航">
+    <a class="nav-item active" href="#transit"><span class="ico">🚇</span><span>机场交通</span></a>
+    <a class="nav-item" href="#hotels"><span class="ico">🏨</span><span>酒店</span></a>
+    <a class="nav-item" href="#plan"><span class="ico">🗓️</span><span>行程</span></a>
+    <a class="nav-item" href="#bank"><span class="ico">🏦</span><span>银行租房</span></a>
+    <a class="nav-item" href="#explore"><span class="ico">🌉</span><span>周边</span></a>
+    <a class="nav-item" href="#checklist"><span class="ico">✅</span><span>清单</span></a>
+  </nav>
+
+  <script>
+    // LocalStorage persistent checklist
+    const KEY = "berkeley_arrival_checklist_v1";
+    const items = Array.from(document.querySelectorAll(".check-item"));
+    const fill = document.getElementById("progress-fill");
+    const label = document.getElementById("progress-label");
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function saveState(state) {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    }
+    function renderProgress() {
+      const done = items.filter(el => el.querySelector("input").checked).length;
+      label.textContent = `${done} / ${items.length} 已完成`;
+      fill.style.width = `${Math.round((done / items.length) * 100)}%`;
+    }
+
+    const state = loadState();
+    items.forEach(el => {
+      const id = el.dataset.id;
+      const cb = el.querySelector("input");
+      if (state[id]) {
+        cb.checked = true;
+        el.classList.add("done");
+      }
+      cb.addEventListener("change", () => {
+        el.classList.toggle("done", cb.checked);
+        state[id] = cb.checked;
+        saveState(state);
+        renderProgress();
+      });
+    });
+    renderProgress();
+
+    // Highlight active bottom nav tab on scroll
+    const navLinks = Array.from(document.querySelectorAll(".nav-item"));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+        }
+      });
+    }, { rootMargin: "-20% 0px -65% 0px" });
+    sections.forEach(sec => sec && io.observe(sec));
+  </script>
+</body>
+</html>
