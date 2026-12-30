@@ -3,51 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#003262" />
-  <title>Berkeley 置办比价清单 · 小红书二手 vs 真实全新价</title>
+  <meta name="theme-color" content="#0f2744" />
+  <title>Berkeley 个人采购总表 · 待买 / 在哪买 / 怎么买</title>
   <style>
     :root {
-      --blue: #003262;
-      --blue-mid: #1a4b7c;
-      --gold: #fdb515;
-      --bg: #f3f5f8;
+      --navy: #0f2744;
+      --navy-2: #1b406d;
+      --gold: #f5b301;
+      --bg: #f4f6f9;
       --card: #ffffff;
-      --text: #16212f;
+      --text: #16202e;
       --muted: #5a6778;
-      --border: #e3e9f0;
-      --green: #0f7b4b;
-      --green-bg: #e9f7f0;
-      --red: #c23030;
-      --red-bg: #fdeeee;
+      --border: #e2e8f0;
+      --red: #c53030;
+      --red-bg: #fff1f1;
       --amber: #9c5b00;
-      --amber-bg: #fff4df;
-      --purple: #6b21a8;
-      --purple-bg: #f3e8ff;
+      --amber-bg: #fff8e6;
+      --green: #0f7b4b;
+      --green-bg: #eaf8f1;
+      --blue: #1557a0;
+      --blue-bg: #edf4fd;
       --radius: 16px;
-      --shadow: 0 2px 10px rgba(15, 28, 46, 0.05);
+      --shadow: 0 2px 10px rgba(15, 39, 68, 0.05);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      line-height: 1.55;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
     }
+
+    /* Header */
     .hero {
-      background: linear-gradient(135deg, var(--blue) 0%, #0e4a82 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
       color: #fff;
-      padding: calc(18px + env(safe-area-inset-top)) 16px 20px;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 20px;
     }
-    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .hero-inner { max-width: 920px; margin: 0 auto; }
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
       gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 10px;
     }
     .back-link {
       color: #fff;
@@ -55,227 +57,443 @@
       font-size: 13px;
       font-weight: 600;
       background: rgba(255,255,255,0.16);
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
     }
-    .badge {
+    .update-badge {
       font-size: 11.5px;
       font-weight: 600;
-      background: rgba(253,181,21,0.2);
-      color: var(--gold);
-      border: 1px solid rgba(253,181,21,0.35);
+      background: rgba(245, 179, 1, 0.2);
+      color: #ffd561;
+      border: 1px solid rgba(245, 179, 1, 0.35);
       padding: 3px 10px;
       border-radius: 999px;
     }
-    .hero h1 { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
-    .hero p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.88); }
+    .hero h1 { margin: 0 0 4px; font-size: 22px; font-weight: 800; }
+    .hero p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.85); }
 
-    .container { max-width: 820px; margin: 0 auto; padding: 14px; }
+    /* Stats Dashboard */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .stat-box:hover { background: rgba(255,255,255,0.18); }
+    .stat-num { font-size: 22px; font-weight: 800; line-height: 1.2; }
+    .stat-label { font-size: 11.5px; color: rgba(255,255,255,0.82); margin-top: 2px; }
+    .stat-box.todo .stat-num { color: #ff9c9c; }
+    .stat-box.pending .stat-num { color: #ffd561; }
+    .stat-box.done .stat-num { color: #7ef0b5; }
+    .stat-box.budget .stat-num { color: #fff; font-size: 18px; }
 
-    /* Filters */
-    .filter-bar {
+    /* Progress Bar */
+    .prog-wrap {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.18);
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #34d399, #ffd561);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+      width: 0%;
+    }
+
+    /* Container */
+    .container { max-width: 920px; margin: 0 auto; padding: 14px; }
+
+    /* Tips Ribbon */
+    .tips-strip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--text);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .tips-strip strong { color: var(--navy); }
+
+    /* View Tabs & Controls */
+    .controls-bar {
       display: flex;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: flex;
+      gap: 7px;
       overflow-x: auto;
-      padding: 2px 0 12px;
+      padding-bottom: 2px;
       -webkit-overflow-scrolling: touch;
     }
-    .filter-btn {
+    .tab-btn {
       flex: 0 0 auto;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 7px 13px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .filter-btn.active {
-      background: var(--blue);
+    .tab-btn.active {
+      background: var(--navy);
       color: #fff;
-      border-color: var(--blue);
+      border-color: var(--navy);
     }
+    .add-btn {
+      border: 1px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .add-btn:hover { background: var(--blue-bg); }
 
-    /* Info Box */
-    .store-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .store-chip {
+    /* Add Item Form */
+    .add-form {
+      display: none;
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 11px;
-      font-size: 12.2px;
-      text-decoration: none;
-      color: var(--text);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
-    .store-chip strong { display: block; color: var(--blue); font-size: 13px; }
-    .store-chip span { color: var(--muted); }
+    .add-form.open { display: block; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .add-form input, .add-form select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .form-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .btn-save {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cancel {
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-    /* Category Card */
-    .cat-card {
+    /* Group Header (Channel view or Priority view) */
+    .group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 18px 2px 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #dbe4ef;
+    }
+    .group-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .group-head span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Item Card */
+    .item-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow);
+      transition: opacity 0.2s, border-color 0.2s;
     }
-    .cat-head {
+    .item-card.status-todo { border-left: 4px solid var(--red); }
+    .item-card.status-pending { border-left: 4px solid var(--gold); }
+    .item-card.status-done {
+      border-left: 4px solid var(--green);
+      opacity: 0.68;
+      background: #fafcfb;
+    }
+
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
-      border-bottom: 1px solid #eef2f6;
-      padding-bottom: 10px;
     }
-    .cat-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--blue); }
-    .cat-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
-
-    .verdict {
-      display: inline-block;
-      padding: 4px 10px;
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+    }
+    .status-pill {
+      border: none;
       border-radius: 999px;
+      padding: 5px 11px;
       font-size: 12px;
       font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .status-pill.todo { background: var(--red-bg); color: var(--red); }
+    .status-pill.pending { background: var(--amber-bg); color: var(--amber); }
+    .status-pill.done { background: var(--green-bg); color: var(--green); }
+
+    .item-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .item-card.status-done .item-title { text-decoration: line-through; color: var(--muted); }
+
+    .card-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .price-badge {
+      background: var(--blue-bg);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
       white-space: nowrap;
     }
-    .v-used { background: var(--green-bg); color: var(--green); }
-    .v-new { background: #e8f1fa; color: var(--blue); }
-    .v-both { background: var(--amber-bg); color: var(--amber); }
-
-    .cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    @media (max-width: 680px) {
-      .cols { grid-template-columns: 1fr; }
-    }
-    .col-box {
-      background: #f9fbfd;
-      border: 1px solid #e7edf4;
-      border-radius: 12px;
-      padding: 11px 12px;
-    }
-    .col-box h4 {
-      margin: 0 0 8px;
-      font-size: 13px;
+    .priority-tag {
+      font-size: 11px;
       font-weight: 700;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
     }
+    .p-urgent { background: var(--red-bg); color: var(--red); }
+    .p-week { background: var(--amber-bg); color: var(--amber); }
+    .p-major { background: #f3e8ff; color: #6b21a8; }
+    .p-opt { background: #eef2f6; color: var(--muted); }
 
-    /* Item Row */
-    .item-row {
-      display: flex;
-      gap: 9px;
-      align-items: flex-start;
-      padding: 8px 0;
-      border-bottom: 1px dashed #e5ecf3;
-      font-size: 13px;
-    }
-    .item-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .item-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--blue);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-    .item-main { flex: 1; min-width: 0; }
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+    /* 2-Row Decision Grid: 在哪买 + 怎么买 */
+    .decision-box {
+      background: #f8fafc;
+      border: 1px solid #e6edf5;
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: grid;
       gap: 8px;
     }
-    .item-name { font-weight: 700; color: var(--text); }
-    .item-price { font-weight: 800; color: var(--blue); white-space: nowrap; font-size: 14px; }
-    .item-price.deal { color: var(--green); }
-    .item-price.warn { color: var(--red); }
-    .price-wrap { text-align: right; white-space: nowrap; }
-    .orig-price { display: block; font-size: 11px; color: var(--muted); text-decoration: line-through; font-weight: 500; }
-    .save-pill { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-top: 2px; }
-    .save-good { background: var(--green-bg); color: var(--green); }
-    .save-bad { background: var(--red-bg); color: var(--red); }
-    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-    .tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 1px 7px;
-      border-radius: 6px;
-      background: #edf2f7;
-      color: #3a4a5e;
+    .d-row {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 8px;
+      font-size: 13.5px;
+      align-items: baseline;
     }
-    .tag-hot { background: var(--red-bg); color: var(--red); }
-    .tag-94709 { background: var(--purple-bg); color: var(--purple); }
-    .tag-ok { background: var(--green-bg); color: var(--green); }
-    .tag-ocr { background: var(--amber-bg); color: var(--amber); }
-
-    .item-link {
-      display: inline-block;
-      margin-top: 4px;
+    @media (max-width: 480px) {
+      .d-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+    .d-label {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--blue-mid);
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .d-val { color: var(--text); }
+    .d-val strong { color: var(--navy); }
+
+    .link-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+    }
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.2px;
+      font-weight: 700;
       text-decoration: none;
-    }
-    .item-link:hover { text-decoration: underline; }
-
-    .note-box {
-      margin-top: 10px;
-      background: #fff9eb;
-      border-left: 3px solid var(--gold);
+      padding: 5px 10px;
       border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12.5px;
-      color: #5c3c00;
+      background: #edf4fd;
+      color: var(--blue);
+      border: 1px solid #d4e4f7;
     }
+    .action-link:hover { background: #dfecfc; }
+    .action-link.video { background: #fff0f0; color: #b91c1c; border-color: #fecaca; }
+    .action-link.map { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
 
-    /* Sticky Cart Footer */
-    .cart-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255,255,255,0.97);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      z-index: 999;
+    /* Expandable Details for Alternatives / Models / Shops */
+    details.alt-drawer {
+      margin-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 8px;
     }
-    .cart-inner {
-      max-width: 820px;
-      margin: 0 auto;
+    details.alt-drawer summary {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.alt-drawer summary::-webkit-details-marker { display: none; }
+    details.alt-drawer summary::after {
+      content: "展开 ▾";
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    details.alt-drawer[open] summary::after { content: "收起 ▴"; }
+
+    .alt-list {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .alt-row {
+      background: #fff;
+      border: 1px solid #e6edf5;
+      border-radius: 10px;
+      padding: 9px 11px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.8px;
     }
-    .cart-total { font-size: 14px; font-weight: 700; color: var(--text); }
-    .cart-total strong { font-size: 19px; color: var(--blue); }
-    .cart-sub { font-size: 11.5px; color: var(--muted); }
-    .btn-clear {
+    .alt-row-main { flex: 1; min-width: 0; }
+    .alt-title { font-weight: 700; color: var(--text); }
+    .alt-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .alt-price { font-weight: 800; color: var(--navy); white-space: nowrap; font-size: 13.5px; text-align: right; }
+    .alt-price.good { color: var(--green); }
+    .alt-price.warn { color: var(--red); }
+
+    /* E-Bike Special Tables */
+    .sub-heading {
+      margin: 12px 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .table-scroll {
+      overflow-x: auto;
       border: 1px solid var(--border);
-      background: #f4f7fa;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 12px;
       border-radius: 10px;
+      background: #fff;
+    }
+    table.ebike-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 640px;
+    }
+    table.ebike-tbl th, table.ebike-tbl td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: top;
+    }
+    table.ebike-tbl th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    table.ebike-tbl tr:last-child td { border-bottom: none; }
+    .tbl-price { font-weight: 800; color: var(--green); white-space: nowrap; }
+    .tbl-links a {
+      display: inline-block;
+      margin-right: 6px;
+      margin-top: 2px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .tbl-links a.yt { color: #b91c1c; }
+    .tbl-links a:hover { text-decoration: underline; }
+
+    .del-custom {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
       cursor: pointer;
+      padding: 2px 6px;
+    }
+    .del-custom:hover { color: var(--red); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed #cbd5e1;
+      font-size: 14px;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 20px;
     }
   </style>
 </head>
@@ -285,940 +503,728 @@
   <div class="hero-inner">
     <div class="top-bar">
       <a class="back-link" href="./index.html">← 返回落地手册</a>
-      <span class="badge">全真数据 · 2026-12-30 实抓</span>
+      <span class="update-badge">2026-12-30 实时核验 · 状态自动本地保存</span>
     </div>
-    <h1>Berkeley 置办全真比价清单</h1>
-    <p>小红书近 3 周实抓（含评论区已出核验 + 图片 OCR 提取价） vs Amazon / Target / IKEA / Daiso 实时官网标价（零经验估算）</p>
+    <h1>Berkeley 个人采购总表</h1>
+    <p>一眼看清：还差什么没买 · 应该在哪买 · 怎么买最省心（点击每张卡片左侧状态按钮随时切换「还没买 / 已约 / 已买」）</p>
+
+    <div class="stats-grid">
+      <div class="stat-box todo" onclick="setView('todo')">
+        <div class="stat-num" id="stat-todo">0</div>
+        <div class="stat-label">🔴 还没买（点此筛选）</div>
+      </div>
+      <div class="stat-box pending" onclick="setView('pending')">
+        <div class="stat-num" id="stat-pending">0</div>
+        <div class="stat-label">🟡 已约 / 比价中</div>
+      </div>
+      <div class="stat-box done" onclick="setView('done')">
+        <div class="stat-num" id="stat-done">0</div>
+        <div class="stat-label">🟢 已买到手</div>
+      </div>
+      <div class="stat-box budget" onclick="setView('all')">
+        <div class="stat-num" id="stat-budget">$0</div>
+        <div class="stat-label" id="stat-budget-sub">未买日用预估（不含电车）</div>
+      </div>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="prog-fill"></div></div>
   </div>
 </header>
 
 <main class="container">
 
-  <!-- Local physical stores quick links -->
-  <div class="store-strip">
-    <a class="store-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Target+2187+Shattuck+Ave+Berkeley+CA">
-      <strong>🎯 Target（步行即达）</strong>
-      <span>2187 Shattuck · 紧挨 Chase · 8:00–22:00</span>
-    </a>
-    <a class="store-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Goodwill+2058+University+Ave+Berkeley+CA">
-      <strong>♻️ Goodwill 二手店</strong>
-      <span>2058 University · 步行即达 · 9:00–21:00</span>
-    </a>
-    <a class="store-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=IKEA+4400+Shellmound+St+Emeryville+CA">
-      <strong>🪑 IKEA Emeryville</strong>
-      <span>4400 Shellmound · 车程10分钟 · 10:00–21:00</span>
-    </a>
-    <a class="store-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Daiso+5719+Christie+Ave+Emeryville+CA">
-      <strong>🇯🇵 Daiso 大创</strong>
-      <span>5719 Christie · IKEA旁步行5分 · 日用小件</span>
-    </a>
+  <div class="tips-strip">
+    <strong>📦 运费速查：</strong>
+    <strong>Amazon</strong> 开 <code>Prime for Young Adults</code>（学生/18–24岁 <strong>6个月 $0 免费试用</strong>，覆盖整个学期免邮） ·
+    <strong>Target</strong> 满 $35 免费送货（或直接步行去 Downtown 2187 Shattuck 拎） ·
+    <strong>IKEA</strong> 无免邮，适合打车/顺路跑一趟 Emeryville 把 IKEA + 隔壁 Daiso 一次买齐。
   </div>
 
-  <!-- Filter Bar -->
-  <div class="filter-bar" id="filters">
-    <button class="filter-btn active" data-filter="all">全部品类 (12)</button>
-    <button class="filter-btn" data-filter="used">🔥 强烈建议淘二手</button>
-    <button class="filter-btn" data-filter="new">🛒 直接买全新更值</button>
-    <button class="filter-btn" data-filter="94709">🚶 北校园周边（步行3–10分）</button>
-    <button class="filter-btn" data-filter="urgent">⏰ 12/30–31 急出</button>
+  <div class="controls-bar">
+    <div class="tabs" id="view-tabs">
+      <button class="tab-btn active" data-view="all">📋 全部清单</button>
+      <button class="tab-btn" data-view="todo">🔴 只看还没买</button>
+      <button class="tab-btn" data-view="channel">🗺️ 按购买渠道分组</button>
+      <button class="tab-btn" data-view="ebike">🚲 电助力车 &amp; 锁</button>
+      <button class="tab-btn" data-view="done">✅ 已买</button>
+    </div>
+    <button class="add-btn" id="toggle-add-btn">＋ 添加待买项</button>
   </div>
 
-  <div id="catalog"></div>
+  <div class="add-form" id="add-form">
+    <div class="form-grid">
+      <input id="f-name" type="text" placeholder="物品名称（如：晾衣架、床头灯）" />
+      <input id="f-price" type="number" step="0.01" placeholder="预估价格 USD（如 15）" />
+      <select id="f-channel">
+        <option value="amazon">📦 Amazon 网购免邮</option>
+        <option value="target">🎯 Downtown Target 自提</option>
+        <option value="ikea">🪑 IKEA / Daiso Emeryville</option>
+        <option value="xhs">📕 小红书同城二手</option>
+        <option value="ebike">🚲 线下车店 / 官网</option>
+      </select>
+      <input id="f-where" type="text" placeholder="在哪买（如：Target 2187 Shattuck）" />
+    </div>
+    <input id="f-how" type="text" placeholder="怎么买 / 备注（可选）" style="width:100%;margin-bottom:10px;" />
+    <div class="form-actions">
+      <button class="btn-cancel" id="cancel-add-btn">取消</button>
+      <button class="btn-save" id="save-add-btn">加入待买清单</button>
+    </div>
+  </div>
 
+  <div id="list-root"></div>
+
+  <div class="footer-note">
+    状态与自定义待买项保存在本机浏览器 · 点击任意卡片左侧状态标签可在「🔴 还没买 → 🟡 已约/比价中 → 🟢 已买」间循环切换
+  </div>
 </main>
 
-<div class="cart-bar">
-  <div class="cart-inner">
-    <div>
-      <div class="cart-total">已勾选 <span id="sel-count">0</span> 件 · 预算合计 <strong id="sel-total">$0.00</strong></div>
-      <div class="cart-sub" id="sel-breakdown">勾选上面任意二手或全新条目，自动帮你算总价并本地保存</div>
-    </div>
-    <button class="btn-clear" id="clear-btn">清空勾选</button>
-  </div>
-</div>
-
 <script>
-const CATEGORIES = [
-  {
-    id: "monitor",
-    num: "1",
-    title: "🖥️ 显示器（差价最大，最值得二手）",
-    meta: "二手 $20–$100 vs 全新 $79.97–$179.99 · 5 月走前原价转手几乎零折旧",
-    verdict: "强烈建议淘二手",
-    verdictType: "used",
-    tags: ["used"],
-    used: [
-      {
-        id: "u_mon_1",
-        name: "GIGABYTE 24.5\" IPS 240Hz 1ms（原装盒在）",
-        price: 50,
-        orig: 86.90,
-        origNote: "Amazon 现史低 $86.90 (均价$114 / 原$159.99)",
-        priceClass: "deal",
-        sub: "@忒修斯之船 · 伯克利自取 · 12/17 发（2026年8月购入，带原装盒）",
-        badges: [["OCR核实型号", "ocr"], ["评论区无已出", "ok"]],
-        url: "https://www.xiaohongshu.com/explore/6b23a482000000002903ca55?xsec_token=ABtwO-qB33bo4cANkhcQNbvOB_KhfOqEUPu2FVz-X3fTw=&xsec_source=pc_search"
-      },
-      {
-        id: "u_mon_2",
-        name: "Hanns.spree 23\" 显示屏 + 送连接线",
-        price: 20,
-        orig: 79.97,
-        origNote: "对标 Amazon 最低 24\" 屏 $79.97",
-        priceClass: "deal",
-        sub: "@一颗酪梨 · 市中心/南校园自取（步行约12–25分） · 12/23 发 · 评论区未售出",
-        badges: [["市中心/南校园", "ok"], ["极低价", "ok"]],
-        url: "https://www.xiaohongshu.com/explore/6b2b6d9d000000000a03cd18?xsec_token=ABWeao--Sqg0YXf3Ejqe1h-gCH4Bmj750lVPJyJ3w680w=&xsec_source=pc_search"
-      },
-      {
-        id: "u_mon_3",
-        name: "Acer 宏碁 1080p 60Hz + HDMI 线（可刀）",
-        price: 50,
-        orig: 79.97,
-        origNote: "对标 Amazon 24\" 100Hz $79.97",
-        sub: "@落日飞车 · Downtown / Trader Joe's 面交（步行约12–16分） · 12/07 发",
-        badges: [["评论区确认在", "ok"], ["Downtown步行12分", "ok"]],
-        url: "https://www.xiaohongshu.com/explore/6b15e13e0000000009014a1c?xsec_token=AB4MD9wbMhffwwCmpdQlVWJ9x_lcr4cMTVc7AodaTLcc4=&xsec_source=pc_search"
-      },
-      {
-        id: "u_mon_4",
-        name: "LG 27\" IPS 1080p 75Hz (27MN60T-W) 包送上门",
-        price: 79,
-        orig: 209.99,
-        origNote: "历史原价 $209.99（同帖另有 XGaming 27\" 2K 原$189.99→$99）",
-        priceClass: "deal",
-        sub: "@momo · 伯克利免费送货上门 · 12/16 发",
-        badges: [["免费送货上门", "ok"]],
-        url: "https://www.xiaohongshu.com/explore/6b21a26a000000001f020400?xsec_token=ABcQiy1LxPY60Cu7OktuIBD0IztlWyS53RBR8-yWkSzXg=&xsec_source=pc_search"
-      },
-      {
-        id: "u_mon_5",
-        name: "AOC 32\" 2K 180Hz 曲面屏 CQ32G4VE（可刀）",
-        price: 100,
-        orig: 179.99,
-        origNote: "Amazon 实时在售价 $179.99",
-        priceClass: "deal",
-        sub: "@Oskar Schwarzkopf · Downtown 市中心面交（步行约12分，同帖还出九号电动滑板车$250） · 12/21 发",
-        badges: [["2K高刷", "ocr"], ["Downtown步行12分", "ok"]],
-        url: "https://www.xiaohongshu.com/explore/6b28bfb10000000025039763?xsec_token=ABlT3-98YbWwgiunolOp-xcwWVmOQ0zjdPXPR-HdpzOiA=&xsec_source=pc_search"
-      }
-    ],
-    retail: [
-      {
-        id: "n_mon_1",
-        name: "Amazon Basics 24\" FHD 100Hz 显示器",
-        price: 79.97,
-        sub: "Amazon 实时在售全新价（含税约 $88）",
-        url: "https://www.amazon.com/s?k=Amazon+Basics+24+inch+100Hz+monitor"
-      },
-      {
-        id: "n_mon_2",
-        name: "Amzfast 24\" 160Hz 显示器",
-        price: 84.98,
-        sub: "Amazon 实时在售全新价",
-        url: "https://www.amazon.com/s?k=Amzfast+24+inch+160Hz+monitor"
-      },
-      {
-        id: "n_mon_3",
-        name: "KTC 24\" 100Hz FHD 显示器",
-        price: 89.99,
-        sub: "Amazon 实时在售全新价",
-        url: "https://www.amazon.com/s?k=KTC+24+inch+100Hz+monitor"
-      },
-      {
-        id: "n_mon_4",
-        name: "Amazon Basics 27\" FHD 100Hz IPS",
-        price: 159.18,
-        sub: "Amazon 实时在售全新价（对比二手 LG 27\" $79 / AOC 32\" 2K $100）",
-        url: "https://www.amazon.com/s?k=Amazon+Basics+27+inch+100Hz+IPS+monitor"
-      }
-    ],
-    note: "如果书桌放得下，优先私信问 $50 的 GIGABYTE 24.5\" 240Hz、$79 包送货的 LG 27\"、或 $100 的 AOC 32\" 2K；只想极低预算外接看代码，$20 的 23\" 屏直接闭眼冲。"
-  },
+const CHANNEL_META = {
+  ebike:  { label: "🚲 电助力车 & 本地试骑店", desc: "官网直购性价比最高 · 本地4家店可试骑对比" },
+  amazon: { label: "📦 Amazon 网购（6个月免费 Prime 直邮）", desc: "凑一起下单直接寄到公寓，省得拎上坡" },
+  target: { label: "🎯 Downtown Target（步行约12分，2187 Shattuck）", desc: "就在 Chase 银行旁边，今天就能直接拎走" },
+  ikea:   { label: "🪑 IKEA + 隔壁 Daiso（Emeryville 跑一趟）", desc: "车程10分钟，碗盘 $1 + 筷勺 $1.75 一次买齐" },
+  xhs:    { label: "📕 小红书同城二手自提", desc: "差价最大或极便宜的捡漏项，提前私信确认还在" }
+};
 
+const DEFAULT_ITEMS = [
   {
     id: "hotpot",
-    num: "2",
-    title: "🍲 涮火锅小电锅",
-    meta: "二手全新美标 $10 vs Amazon 全新 $14.99–$27.99",
-    verdict: "优先收 $10 全新转手",
-    verdictType: "used",
-    tags: ["used", "urgent"],
-    used: [
-      {
-        id: "u_pot_1",
-        name: "自热插电蒸煮锅（全新·美标）",
-        price: 10,
-        orig: 19.90,
-        origNote: "对标 Amazon 同类带蒸笼 2L 电锅 $19.90 (最低单层 $14.99)",
-        priceClass: "deal",
-        sub: "@南宫紫 · 市中心/南校园自提（步行约12–25分） · 12/30 晚前急出 · 三编核实烧水壶/不粘锅已出，此锅未标已出！",
-        badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"], ["全新美标", "ok"]],
-        url: "https://www.xiaohongshu.com/explore/6b344fb900000000130080d0?xsec_token=ABwljQYYQqjXxAZLvi8-bL-9o8QJop7oco19T-9WY4ZbY=&xsec_source=pc_search"
-      }
+    name: "🍲 涮火锅小电锅",
+    defaultStatus: "pending",
+    priority: "urgent",
+    priorityLabel: "今晚自提",
+    channel: "xhs",
+    estPrice: 10,
+    priceLabel: "已约 $10",
+    where: "小红书 @南宫紫 · 全新美标蒸煮锅 $10（南校园自提，原零售 ~$50）",
+    how: "今晚去南校园拿锅 + 顺带拿保鲜盒；拿到手后把左边状态点成「🟢 已买」。万一没拿到，直接 Amazon 买 $14.99–$19.90 全新。",
+    links: [
+      { label: "📕 原帖 @南宫紫", url: "https://www.xiaohongshu.com/explore/6b344fb900000000130080d0?xsec_token=ABwljQYYQqjXxAZLvi8-bL-9o8QJop7oco19T-9WY4ZbY=&xsec_source=pc_search" },
+      { label: "📦 备选 Amazon 2L 带蒸笼 $19.90", url: "https://www.amazon.com/dp/B0DK79W63X" }
     ],
-    retail: [
-      {
-        id: "n_pot_1",
-        name: "Tcwhniev 1.8L 450W 宿舍不粘电煮锅 (110V)",
-        price: 14.99,
-        sub: "Amazon 实时价 · 单层陶瓷釉不粘，适合 1–2 人涮锅煮面",
-        url: "https://www.amazon.com/Electric-Heating-Protection-Nonstick-Portable/dp/B0FJRVNDB9"
-      },
-      {
-        id: "n_pot_2",
-        name: "Ksalinameslon 2.0L 双档带蒸笼不锈钢电锅",
-        price: 19.90,
-        sub: "Amazon 实时价 · 2L 容量更适合涮火锅",
-        url: "https://www.amazon.com/dp/B0DK79W63X"
-      },
-      {
-        id: "n_pot_3",
-        name: "Dezin 1.6L 经典宿舍双档电煮锅 (4400+好评)",
-        price: 27.99,
-        sub: "Amazon 爆款实时价",
-        url: "https://www.amazon.com/s?k=Dezin+1.6L+electric+hot+pot"
-      },
-      {
-        id: "n_pot_4",
-        name: "Dezin 5L 鸳鸯大火锅 (1350W 可拆洗)",
-        price: 69.99,
-        sub: "Amazon 实时价（适合多人请朋友吃火锅）",
-        url: "https://www.amazon.com/Electric-Dual-Flavor-Nonstick-Multi-Power-Gathering/dp/B0CNQPXZ79"
-      }
-    ],
-    note: "@南宫紫今天 12/30 晚前急出那台「全新美标插电蒸煮锅 $10」如果还在直接拿下（顺手还能 $10 收她台灯、$5 收衣架）；没抢到直接 Amazon $14.99–$19.90 买新，1–2 天送到。"
+    alts: [
+      { title: "Amazon Tcwhniev 1.8L 单层宿舍电煮锅 (110V)", sub: "全新不粘，适合1–2人", price: "$14.99", cls: "good", url: "https://www.amazon.com/Electric-Heating-Protection-Nonstick-Portable/dp/B0FJRVNDB9" },
+      { title: "Amazon Dezin 1.6L 经典宿舍电煮锅", sub: "4400+好评爆款", price: "$27.99", url: "https://www.amazon.com/s?k=Dezin+1.6L+electric+hot+pot" }
+    ]
   },
-
   {
-    id: "airfryer",
-    num: "3",
-    title: "🍟 空气炸锅",
-    meta: "小红书二手 $35（含专用油纸） vs Target 全新 $44.99 / Amazon 大牌 $54.99–$89.99",
-    verdict: "可砍价收二手或买 Target $44.99",
-    verdictType: "both",
-    tags: ["both", "urgent"],
-    used: [
-      {
-        id: "u_af_1",
-        name: "空气炸锅 + 专用油纸（市中心/南校园自取）",
-        price: 35,
-        orig: 44.99,
-        origNote: "对标 Target 全新 Chefman 3.5Qt $44.99（若为 Ninja/COSORI 原价 $89.99）",
-        sub: "@Twyla_🦌 · 市中心/南校园（步行约12–25分） · 12/31 下午5点前自取 · 12/30 刚发，可打包砍价",
-        badges: [["12/31截止", "hot"], ["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b346511000000002a004ebd?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xOqSTW55IdBuL0HerVt_ic=&xsec_source=pc_search"
-      }
+    id: "ebike",
+    name: "🚲 电助力自行车（E-Bike）",
+    defaultStatus: "pending",
+    priority: "major",
+    priorityLabel: "大件对比中",
+    isMajor: true,
+    channel: "ebike",
+    estPrice: 1399,
+    priceLabel: "$995 – $1,699",
+    where: "性价比最高：官网直购包邮（Lectric XPress 2 $1,399 / Ride1Up Portola 02 $995）；想先试骑再去本地店（Sports Basement 试 Aventon / 奥克兰 Laurel Cyclery 试 Lectric）",
+    how: "这些车全部「纯电油门（不用蹬飙 20mph）+ 电助力（蹬起来飙 28mph）」两用，实测续航 33–53 英里，可免费推上 BART/Caltrain 接驳去旧金山和硅谷。建议先看下面视频，再去 Sports Basement 试骑感受一下再下单。",
+    links: [
+      { label: "🌐 Lectric XPress 2 官网 ($1,399)", url: "https://lectricebikes.com/products/xpress-750-high-step-black-ebike" },
+      { label: "▶️ XPress 2 评测视频", url: "https://www.youtube.com/watch?v=Awr2NvaJO3w", type: "video" },
+      { label: "🌐 Portola 02 官网 ($995)", url: "https://ride1up.com/product/portola-02/" },
+      { label: "▶️ Portola 02 评测", url: "https://www.youtube.com/watch?v=oV6PZeU47Fs", type: "video" },
+      { label: "📍 Sports Basement 导航", url: "https://www.google.com/maps/search/?api=1&query=Sports+Basement+2727+Milvia+St+Berkeley+CA", type: "map" }
     ],
-    retail: [
-      {
-        id: "n_af_1",
-        name: "Chefman TurboFry 3.5 Qt 4合1 空气炸锅",
-        price: 44.99,
-        sub: "Target 实时标价（Downtown Target 2187 Shattuck 可直接看现货）",
-        url: "https://www.target.com/p/chefman-turbofry-3-5-qt-4-in-1-air-fryer-450-f-max-temp-with-nonstick-basket/-/A-1011142641"
-      },
-      {
-        id: "n_af_2",
-        name: "Chefman TurboFry Touch 4 Qt 带可视窗",
-        price: 54.99,
-        sub: "Amazon 实时标价（4.6★）",
-        url: "https://www.amazon.com/s?k=Chefman+TurboFry+Touch+4+Quart+window"
-      },
-      {
-        id: "n_af_3",
-        name: "Cuisinart 4.5 Qt 空气炸锅",
-        price: 64.99,
-        sub: "Target 实时标价（4.8★，带可视窗）",
-        url: "https://www.target.com/p/cuisinart-4-5qt-plastic-quart-air-fryer/-/A-1015738191"
-      },
-      {
-        id: "n_af_4",
-        name: "Ninja AF101 4 Qt / COSORI Lite 4 Qt",
-        price: 89.99,
-        sub: "Amazon 实时标价（主流大牌）",
-        url: "https://www.amazon.com/s?k=Ninja+AF101+4+quart+air+fryer"
-      }
-    ],
-    note: "对比真相：@Twyla_🦌 二手 $35 只比 Target 全新 Chefman 3.5Qt ($44.99) 便宜 $10。先问她型号和容量——如果是 Ninja/COSORI 大牌或能砍到 $25–$28 才划算，否则直接买 Target $44.99 全新更干净！"
+    ebikeDetail: true
   },
-
   {
-    id: "lamp",
-    num: "4",
-    title: "💡 台灯（北校园附近一堆 $4–$7！）",
-    meta: "校园北边步行 3–10 分钟二手 $4–$10 vs Amazon $12.34–$15.99 / IKEA $24.99",
-    verdict: "强烈建议北校园走路收二手",
-    verdictType: "used",
-    tags: ["used", "94709", "urgent"],
-    used: [
-      {
-        id: "u_lamp_1",
-        name: "台灯 白色 $4 / 黑色 $5（就在校园北边！）",
-        price: 4,
-        orig: 15.99,
-        origNote: "对标 Amazon LED 台灯 $12.34–$15.99 / IKEA $24.99",
-        priceClass: "deal",
-        sub: "@momo（躺平版 · 校园北边步行3–10分 · 12/16 发 · 同帖还有垃圾袋$1、海绵$1、炒锅$4",
-        badges: [["北校园·步行3-10分", "94709"], ["极便宜", "ok"]],
-        url: "https://www.xiaohongshu.com/explore/6b21e54d000000000401b848?xsec_token=ABcQiy1LxPY60Cu7OktuIBDwVo3ZX0BrXodxRhVhcT5Bw=&xsec_source=pc_search"
-      },
-      {
-        id: "u_lamp_2",
-        name: "白光高亮台灯（校园北边，评论区确认在！）",
-        price: 5,
-        orig: 15.99,
-        origNote: "对标 Amazon LED 台灯 $15.99 / IKEA $24.99",
-        priceClass: "deal",
-        sub: "@MOMO · 校园北边步行3–10分 · 12/20 发 · 12月和1月均可自提",
-        badges: [["北校园·步行3-10分", "94709"], ["评论区确认在", "ok"]],
-        url: "https://www.xiaohongshu.com/explore/6b26c3560000000004037800?xsec_token=ABKnzkXrEfjGjUkY2pEmZNDSYwYTw79-GMXufCj4aaU34=&xsec_source=pc_search"
-      },
-      {
-        id: "u_lamp_3",
-        name: "可调节颜色台灯 $7 / 立灯 $3（校园北边）",
-        price: 7,
-        orig: 15.99,
-        origNote: "对标 Amazon 调色 LED 台灯 $15.99",
-        sub: "@艾咪 · 校园北边步行3–10分 · 12/07 发",
-        badges: [["北校园·步行3-10分", "94709"], ["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b15dd22000000001f020400?xsec_token=AB4MD9wbMhffwwCmpdQlVWJ33fRCeg4I_sTBe86OK-A-M=&xsec_source=pc_search"
-      },
-      {
-        id: "u_lamp_4",
-        name: "美标可自由调节夹子书桌台灯",
-        price: 10,
-        orig: 12.34,
-        origNote: "对标 Amazon MONGERY 全新夹子 LED 台灯 $12.34（只省 $2）",
-        sub: "@南宫紫 · 市中心/南校园（步行约12–25分） · 12/30 晚前急出（可打包小电锅一起砍价）",
-        badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b344fb900000000130080d0?xsec_token=ABwljQYYQqjXxAZLvi8-bL-9o8QJop7oco19T-9WY4ZbY=&xsec_source=pc_search"
-      },
-      {
-        id: "u_lamp_5",
-        name: "全新宜家北美留子落地神灯（校园北边）",
-        price: 13,
-        orig: 17.99,
-        origNote: "IKEA 官网 TÅGARP 双头 $17.99 / 单头 $14.99（不含灯泡）",
-        sub: "@dolami · 校园北边步行3–10分 · 12/11 发（若带灯泡超值，不带灯泡只省$2–$5）",
-        badges: [["北校园·步行3-10分", "94709"], ["落地灯", "ok"]],
-        url: "https://www.xiaohongshu.com/explore/6b1af058000000000c00cc77?xsec_token=ABVpZ1jKLHvztwe8Gg8jXQ_Cd3Rj1GSloQ6Eg_XKu7CCI=&xsec_source=pc_search"
-      }
+    id: "ulock",
+    name: "🔒 U 型车锁（买车后配）",
+    defaultStatus: "todo",
+    priority: "major",
+    priorityLabel: "随车配件",
+    channel: "ebike",
+    estPrice: 23,
+    priceLabel: "全新 $23–$33",
+    where: "Amazon 直接买全新 Kryptonite Parkview 12mm U锁+钢缆 ($23) 或 OnGuard Bulldog 13mm ($31–$33)",
+    how: "公寓已有带锁室内车房，白天只是去超市/学校临时锁，全新 $23–$33 大牌已比「eBay 二手 $20 + $10 运费」更划算。如果非要本地淘二手，去 Facebook Marketplace 搜 Kryptonite U-lock（$15–$30），面交务必数清原厂 2–3 把钥匙都在！",
+    links: [
+      { label: "📦 Amazon Kryptonite Parkview $23", url: "https://www.amazon.com/s?k=Kryptonite+Parkview+Bike+U-Lock+12mm" },
+      { label: "📦 Amazon OnGuard Bulldog $31–33", url: "https://www.amazon.com/ONGUARD-45008010-Bulldog-STD-U-Lock/dp/B0009KBHD0" },
+      { label: "🔍 eBay 二手 Kryptonite", url: "https://www.ebay.com/sch/i.html?_nkw=Kryptonite+KryptoLok+U-Lock+used" }
     ],
-    retail: [
-      {
-        id: "n_lamp_1",
-        name: "MONGERY LED 夹子台灯",
-        price: 12.34,
-        sub: "Amazon 实时标价",
-        url: "https://www.amazon.com/s?k=MONGERY+clamp+desk+lamp"
-      },
-      {
-        id: "n_lamp_2",
-        name: "Best World LED 调光护眼台灯",
-        price: 15.99,
-        sub: "Amazon 实时标价",
-        url: "https://www.amazon.com/s?k=Best+World+LED+dimmable+desk+lamp"
-      },
-      {
-        id: "n_lamp_3",
-        name: "IKEA NÄVLINGE LED 工作台灯",
-        price: 24.99,
-        sub: "IKEA Emeryville 官方实时标价（黑/白）",
-        url: "https://www.ikea.com/us/en/p/naevlinge-led-work-lamp-black-40404914"
-      }
-    ],
-    note: "校园北边走几分钟就有一堆 $4–$7 的台灯，直接约 @MOMO ($5) 或 @momo躺平版 ($4)，比 IKEA $24.99 省 $20。"
+    alts: [
+      { title: "Amazon Kryptonite Keeper Standard 12mm（全新）", sub: "经典入门款，带车架卡扣+2把钥匙", price: "$38–$43", url: "https://www.amazon.com/dp/B078HHPQLD" },
+      { title: "eBay 二手 Kryptonite KryptoLok 12.7mm", sub: "车锁本身约 $20–$25，但需另加 $8–$12 运费", price: "~$30–$35含邮", cls: "good", url: "https://www.ebay.com/sch/i.html?_nkw=Kryptonite+KryptoLok+U-Lock+used" },
+      { title: "Amazon Kryptonite Evolution Mini-7 (13mm 黄金认证)", sub: "更高级别防盗，带4尺钢缆+3把钥匙", price: "$82.45", url: "https://www.amazon.com/s?k=Kryptonite+Evolution+Mini-7" }
+    ]
   },
-
-  {
-    id: "kettle",
-    num: "5",
-    title: "🫖 电热水壶",
-    meta: "二手 $5–$15 vs Amazon 304不锈钢全新 $19.99 / Target $22.95",
-    verdict: "$5–$10 可收，超过 $12 买全新",
-    verdictType: "both",
-    tags: ["both", "urgent"],
-    used: [
-      {
-        id: "u_ket_1",
-        name: "电热水壶（买就送衣架！）",
-        price: 5,
-        orig: 19.99,
-        origNote: "对标 Amazon 304不锈钢全新 $19.99",
-        priceClass: "deal",
-        sub: "@焦糖不叮 · Downtown 市中心 (2002 Addison St · 步行约12分，距Chase走3分) · 12/30 前急出",
-        badges: [["今日急出", "hot"], ["Downtown步行12分", "ok"], ["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search"
-      },
-      {
-        id: "u_ket_2",
-        name: "热水壶（校园西边 · 12/31 前清空）",
-        price: 10,
-        orig: 19.99,
-        origNote: "对标 Amazon 304不锈钢全新 $19.99",
-        sub: "@momo · 校园西边（步行15–30分） · 同帖还有衣架 5个$1、排插+转换器 $5",
-        badges: [["12/31截止", "hot"]],
-        url: "https://www.xiaohongshu.com/explore/6b321265000000000f02b677?xsec_token=AB-RX2EPI2KN9gkR9Iwd0DYiUVQNoHD52f7oc3njkzq3k=&xsec_source=pc_search"
-      },
-      {
-        id: "u_ket_3",
-        name: "烧水壶（市中心/南校园 · 12/31 前自取）",
-        price: 15,
-        orig: 19.99,
-        origNote: "对标 Amazon 全新 $19.99（只便宜 $5）",
-        priceClass: "warn",
-        sub: "@Twyla_🦌 · 市中心/南校园（步行约12–25分） · 提醒：只比全新便宜 $5，不如买新或压价",
-        badges: [["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b346511000000002a004ebd?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xOqSTW55IdBuL0HerVt_ic=&xsec_source=pc_search"
-      }
-    ],
-    retail: [
-      {
-        id: "n_ket_1",
-        name: "BOHOME 1.8L 304不锈钢电热水壶",
-        price: 19.99,
-        sub: "Amazon 实时标价",
-        url: "https://www.amazon.com/s?k=BOHOME+1.8L+stainless+steel+electric+kettle"
-      },
-      {
-        id: "n_ket_2",
-        name: "Proctor Silex 1L 电热水壶",
-        price: 22.95,
-        sub: "Target 实时标价（Downtown Target 可自提）",
-        url: "https://www.target.com/s?searchTerm=Proctor+Silex+1+Liter+Electric+Kettle"
-      },
-      {
-        id: "n_ket_3",
-        name: "COMFEE' 1.5L 双层防烫不锈钢水壶",
-        price: 26.99,
-        sub: "Amazon 实时标价",
-        url: "https://www.amazon.com/s?k=COMFEE+1.5L+double+wall+electric+kettle"
-      }
-    ],
-    note: "已帮你排除 @南宫紫 的热水壶（她三编已标明已出）。$5 的 @焦糖不叮 划算，如果买不到或介意二手水垢，直接 Amazon $19.99 买全新 304 不锈钢。"
-  },
-
-  {
-    id: "tableware",
-    num: "6",
-    title: "🥣 小餐具（碗/盘/勺/筷）",
-    meta: "二手 $2–$3/件 vs IKEA 全新钢化玻璃碗盘 $1.00/个！",
-    verdict: "IKEA $1 全新吊打二手！",
-    verdictType: "new",
-    tags: ["new", "urgent"],
-    used: [
-      {
-        id: "u_tab_1",
-        name: "陶瓷碗 4个 ($2/个) · 调料小碗 8个 ($8)",
-        price: 2,
-        orig: 1.00,
-        origNote: "对标 IKEA OFTAST 全新碗 $1.00/个",
-        priceClass: "warn",
-        sub: "@Twyla_🦌 · 市中心/南校园（步行约12–25分） · 12/31 前自取，可单出",
-        badges: [["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b346511000000002a004ebd?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xOqSTW55IdBuL0HerVt_ic=&xsec_source=pc_search"
-      },
-      {
-        id: "u_tab_2",
-        name: "IKEA 碗/盘/带盖泡面碗 全 $3/件",
-        price: 3,
-        orig: 1.00,
-        origNote: "IKEA 官网 OFTAST 全新碗/盘 $1.00/个",
-        priceClass: "warn",
-        sub: "@焦糖不叮 · Downtown 市中心 (2002 Addison St · 步行约12分) · 12/30 前自取",
-        badges: [["图片OCR提取价", "ocr"], ["今日急出", "hot"]],
-        url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search"
-      },
-      {
-        id: "u_tab_3",
-        name: "骨瓷碗盘+量杯+骨瓷汤勺+小汤勺 全套打包",
-        price: 15,
-        sub: "@南宫紫 · 市中心/南校园（步行约12–25分） · 12/30 晚前（单件厨具 $2 起）",
-        badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b344fb900000000130080d0?xsec_token=ABwljQYYQqjXxAZLvi8-bL-9o8QJop7oco19T-9WY4ZbY=&xsec_source=pc_search"
-      }
-    ],
-    retail: [
-      {
-        id: "n_tab_1",
-        name: "IKEA OFTAST 6\"饭碗 / 8\"深盘 / 9.75\"餐盘（可微波）",
-        price: 1.00,
-        priceClass: "deal",
-        sub: "IKEA Emeryville 官方实时价：$1.00/个！（9\"大汤碗 $2.49）比小红书二手还便宜！",
-        url: "https://www.ikea.com/us/en/cat/oftast-series-34711/"
-      },
-      {
-        id: "n_tab_2",
-        name: "Daiso 大创（筷子/勺子/小碟/保鲜盒）",
-        price: 1.75,
-        priceClass: "deal",
-        sub: "Emeryville Daiso（5719 Christie Ave，IKEA 旁）日系餐具主流单价 $1.75–$2.25",
-        url: "https://daisous.com/"
-      }
-    ],
-    note: "实锤比价反转：小红书二手碗盘卖 $2–$3/个，而 IKEA Emeryville 门店全新可微波钢化玻璃碗/盘才 $1.00/个！去一趟 Emeryville 把 IKEA 碗盘 + Daiso 筷子勺子 + 被子衣架一次全买齐最省钱。"
-  },
-
-  {
-    id: "hangers",
-    num: "7",
-    title: "🧥 很多衣架",
-    meta: "Target 50个全新 $8.00 ($0.16/个) · IKEA 10个 $2.49 · 小红书买东西顺带送",
-    verdict: "直接 Target $8 买 50 个最便宜",
-    verdictType: "new",
-    tags: ["new", "94709", "urgent"],
-    used: [
-      {
-        id: "u_han_1",
-        name: "衣架 5 个 $1（$0.20/个）",
-        price: 1,
-        orig: 0.80,
-        origNote: "Target Brightroom 全新 5 个仅 $0.80（50个/$8.00）",
-        priceClass: "warn",
-        sub: "@momo · 校园西边（步行15–30分） · 12/31 前（单价高于 Target 全新 $0.16/个）",
-        badges: [["12/31截止", "hot"]],
-        url: "https://www.xiaohongshu.com/explore/6b321265000000000f02b677?xsec_token=AB-RX2EPI2KN9gkR9Iwd0DYiUVQNoHD52f7oc3njkzq3k=&xsec_source=pc_search"
-      },
-      {
-        id: "u_han_2",
-        name: "衣架 ×18（$0.28/个）",
-        price: 5,
-        orig: 2.88,
-        origNote: "Target Brightroom 全新 18 个仅 $2.88（50个/$8.00）",
-        priceClass: "warn",
-        sub: "@南宫紫 · 市中心/南校园（步行约12–25分） · 12/30 晚前（建议只做打包赠品，别单买）",
-        badges: [["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b344fb900000000130080d0?xsec_token=ABwljQYYQqjXxAZLvi8-bL-9o8QJop7oco19T-9WY4ZbY=&xsec_source=pc_search"
-      },
-      {
-        id: "u_han_3",
-        name: "买其他闲置免费送衣架",
-        price: 0,
-        priceClass: "deal",
-        sub: "@焦糖不叮（Downtown 市中心 2002 Addison St，12/30 前买即送）· 另 @QwQ（校园北边）也有衣架出",
-        badges: [["免费赠品", "ok"], ["北校园·步行3-10分", "94709"]],
-        url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search"
-      }
-    ],
-    retail: [
-      {
-        id: "n_han_1",
-        name: "Target Brightroom 塑料衣架 50 个装（黑）",
-        price: 8.00,
-        priceClass: "deal",
-        sub: "Target 实时标价：$0.16/个！就在 Downtown 2187 Shattuck",
-        url: "https://www.target.com/s?searchTerm=Brightroom+50pk+plastic+hangers"
-      },
-      {
-        id: "n_han_2",
-        name: "IKEA SPRUTTIG 黑色衣架 10 个装",
-        price: 2.49,
-        sub: "IKEA Emeryville 官方实时价（买 30 个共 $7.47）",
-        url: "https://www.ikea.com/us/en/p/spruttig-hanger-black-20317079/"
-      }
-    ],
-    note: "又一个比价反转：二手衣架 $0.20–$0.28/个反而比 Target 全新 50 个 $8.00 ($0.16/个) 贵！除非二手卖家白送，不然今天办完 Chase 银行卡顺手走 1 分钟去 Target 拎一捆走。"
-  },
-
   {
     id: "pillow",
-    num: "8",
-    title: "😴 梦百合（MLILY）枕头",
-    meta: "建议全新 · Amazon 美国官方有现货 $35.82 – $39.99",
-    verdict: "Amazon 全新直邮",
-    verdictType: "new",
-    tags: ["new"],
-    used: [
-      {
-        id: "u_pil_1",
-        name: "（仅参考，不建议二手）校园北边二手枕头",
-        price: 5,
-        sub: "@MOMO · 校园北边步行3–10分 · 贴身寝具仍强烈建议买全新梦百合",
-        badges: [["北校园·步行3-10分", "94709"]],
-        url: "https://www.xiaohongshu.com/explore/6b26c3560000000004037800?xsec_token=ABKnzkXrEfjGjUkY2pEmZNDSYwYTw79-GMXufCj4aaU34=&xsec_source=pc_search"
-      }
+    name: "😴 梦百合（MLILY）记忆棉枕头",
+    defaultStatus: "todo",
+    priority: "urgent",
+    priorityLabel: "优先买",
+    channel: "amazon",
+    estPrice: 39.62,
+    priceLabel: "全新 $39",
+    where: "Amazon 美国官方直营现货（$39.00 – $39.62，Prime 免费送公寓）",
+    how: "贴身寝具买全新！先免费开通 Amazon Prime for Young Adults（6个月 $0），直接下单护颈款 ($39.62) 或冰丝可调款 ($39.00)，1–2 天送到。",
+    links: [
+      { label: "📦 护颈记忆棉款 $39.62", url: "https://www.amazon.com/MLILY-Sleeper-Cervical-Infused-Friendly/dp/B00G2FV48Y" },
+      { label: "📦 Harmony 冰丝款 $39.00", url: "https://www.amazon.com/MLILY-Harmony-Performance-Shredded-Adjustable/dp/B07QPMTSZB" }
     ],
-    retail: [
-      {
-        id: "n_pil_1",
-        name: "MLILY 梦百合 Cervical Neck 护颈记忆棉枕 (30\"×16\")",
-        price: 39.62,
-        priceClass: "deal",
-        sub: "Amazon 实时标价 · 人体工学护颈款，可拆洗芦荟枕套",
-        url: "https://www.amazon.com/MLILY-Sleeper-Cervical-Infused-Friendly/dp/B00G2FV48Y"
-      },
-      {
-        id: "n_pil_2",
-        name: "MLILY 梦百合 Harmony 冰丝凉感碎记忆棉 Queen (29\"×17\")",
-        price: 39.00,
-        sub: "Amazon 实时标价 · 软硬可调",
-        url: "https://www.amazon.com/MLILY-Harmony-Performance-Shredded-Adjustable/dp/B07QPMTSZB"
-      },
-      {
-        id: "n_pil_3",
-        name: "MLILY 梦百合 Standard 碎记忆棉标准款 (26\"×18\")",
-        price: 39.99,
-        sub: "Amazon 实时标价",
-        url: "https://www.amazon.com/Bamboo-Fiber-Shredded-Removable-Washable-Shapeable/dp/B08Y12TK6T"
-      }
-    ],
-    note: "美国 Amazon 官方直营就有梦百合（MLILY），不用找代购！30\"×16\" 护颈款 $39.62 和 Harmony 款 $39.00 都是现货直寄公寓。"
+    alts: [
+      { title: "MLILY Standard 碎记忆棉标准款 (26\"×18\")", sub: "Amazon 官方现货", price: "$39.99", url: "https://www.amazon.com/Bamboo-Fiber-Shredded-Removable-Washable-Shapeable/dp/B08Y12TK6T" }
+    ]
   },
-
   {
     id: "comforter",
-    num: "9",
-    title: "🛏️ 被子（一厚一薄 · 你已有床笠只需买被子）",
-    meta: "建议全新 · Amazon Twin XL $24.99–$37.99 / IKEA $39.99–$54.99",
-    verdict: "买全新 Comforter（免套被套）",
-    verdictType: "new",
-    tags: ["new", "urgent"],
-    used: [
-      {
-        id: "u_com_1",
-        name: "薄被（粉色碎花 / 绿米双色，私信议价）",
-        price: 10,
-        sub: "@焦糖不叮 · 12/30 前急出 · 贴身被褥建议优先买全新",
-        badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search"
-      }
+    name: "🛏️ 被子（一厚一薄，已有床笠）",
+    defaultStatus: "todo",
+    priority: "urgent",
+    priorityLabel: "优先买",
+    channel: "amazon",
+    estPrice: 62.98,
+    priceLabel: "两床共 $63",
+    where: "Amazon 买全新 Twin XL（宽 1.73m 盖 1.2m 床完全包得住）：薄被 $24.99 + 加厚 300GSM $37.99",
+    how: "都是 Comforter（自带表布可直接盖，免套被套）。如果今晚就觉得冷等不了快递，直接去 IKEA Emeryville ($49.99 厚被) 或 Downtown Target 现场拎一床回来。",
+    links: [
+      { label: "📦 薄被 Utopia Twin XL $24.99", url: "https://www.amazon.com/Utopia-Bedding-Alternative-Comforter-Washable/dp/B0CTTR2NB4" },
+      { label: "📦 厚被 Linenspa 300GSM $37.99", url: "https://www.amazon.com/dp/B01GF5HNSU" },
+      { label: "🪑 IKEA SMÅSPORRE 厚被 $49.99", url: "https://www.ikea.com/us/en/p/smasporre-duvet-insert-warm-90457995/" }
     ],
-    retail: [
-      {
-        id: "n_com_1",
-        name: "Utopia Bedding Twin XL 被子 (68\"×92\" · 薄/四季款)",
-        price: 24.99,
-        priceClass: "deal",
-        sub: "Amazon 实时标价（18,000+ 评价 4.6★，可直接盖或塞被套）",
-        url: "https://www.amazon.com/Utopia-Bedding-Alternative-Comforter-Washable/dp/B0CTTR2NB4"
-      },
-      {
-        id: "n_com_2",
-        name: "Linenspa All-Season Twin XL 300GSM 加厚四季被",
-        price: 37.99,
-        sub: "Amazon 实时标价（13.3 万评价 4.5★，伯克利冬天单盖/叠盖都暖）",
-        url: "https://www.amazon.com/dp/B01GF5HNSU"
-      },
-      {
-        id: "n_com_3",
-        name: "IKEA SMÅSPORRE 薄被 Light Warm (Twin 64\"×86\")",
-        price: 39.99,
-        sub: "IKEA Emeryville 实时价（Full/Queen 86\"×86\" 为 $44.99）",
-        url: "https://www.ikea.com/us/en/p/smasporre-duvet-insert-light-warm-00457023/"
-      },
-      {
-        id: "n_com_4",
-        name: "IKEA SMÅSPORRE 厚被 Warm (Twin 64\"×86\" · 7.5 TOG)",
-        price: 49.99,
-        sub: "IKEA Emeryville 实时价（Full/Queen 为 $54.99；二合一四季子母被 $99.99）",
-        url: "https://www.ikea.com/us/en/p/smasporre-duvet-insert-warm-90457995/"
-      }
-    ],
-    note: "你的床宽约 1.2m（对应美标 Twin XL 宽度 ~1m 或 Full 宽度 1.37m）：Twin XL 被子宽 68\" (1.73m) 盖 1.2m 床完全包得住！想省钱直接 Amazon 下单 Utopia $24.99（薄）+ Linenspa 300GSM $37.99（厚），两床全新一共 $62.98；今天晚上就冷的话先去 IKEA Emeryville 或 Downtown Target 拎一床厚的回来。"
+    alts: [
+      { title: "IKEA SMÅSPORRE 薄被 Twin (64\"×86\")", sub: "Emeryville 门店现货（需另配被套）", price: "$39.99", url: "https://www.ikea.com/us/en/p/smasporre-duvet-insert-light-warm-00457023/" }
+    ]
   },
-
   {
     id: "powerstrip",
-    num: "10",
-    title: "🔌 排插 + 美标转换头",
-    meta: "二手 $5 vs Target $9.99 / Amazon 带防浪涌+4USB $11.99–$13.97",
-    verdict: "排插建议买全新 · 转换头可收北校园 $2",
-    verdictType: "new",
-    tags: ["new", "94709", "urgent"],
-    used: [
-      {
-        id: "u_pwr_1",
-        name: "公牛美标便携转换头（就在校园北边！）",
-        price: 2,
-        priceClass: "deal",
-        sub: "@慧痴 · 校园北边步行3–10分 · 1/7 前自取 · 国内三脚电脑插头刚需",
-        badges: [["北校园·步行3-10分", "94709"], ["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b34780b000000001203ea4c?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xCJSN8dlkCSCZx3W8Yz8k0=&xsec_source=pc_search"
-      },
-      {
-        id: "u_pwr_2",
-        name: "排插 + 转换器（校园西边 · 12/31 前）",
-        price: 5,
-        orig: 9.99,
-        origNote: "对标 Target 全新 Vivitar 排插 $9.99（带防浪涌+USB $11.99）",
-        sub: "@momo · 校园西边（步行15–30分） · 另有 @QwQ (校园北边) 出多个飞利浦美标拖线板",
-        badges: [["12/31截止", "hot"]],
-        url: "https://www.xiaohongshu.com/explore/6b321265000000000f02b677?xsec_token=AB-RX2EPI2KN9gkR9Iwd0DYiUVQNoHD52f7oc3njkzq3k=&xsec_source=pc_search"
-      }
+    name: "🔌 防浪涌排插 + 美标转换头",
+    defaultStatus: "todo",
+    priority: "urgent",
+    priorityLabel: "优先买",
+    channel: "amazon",
+    estPrice: 13.99,
+    priceLabel: "约 $14",
+    where: "排插：Amazon 买全新防浪涌 8口+4USB ($11.99)；转换头：北校园小红书 @慧痴 公牛转换头 ($2)",
+    how: "排插涉及用电安全直接 Amazon 买全新的，顺手跟枕头/被子一起下单免邮；如果今天急用，Downtown Target 也有 $9.99 基础排插。",
+    links: [
+      { label: "📦 Amazon 防浪涌8口+4USB $11.99", url: "https://www.amazon.com/s?k=YISHU+surge+protector+8+outlet+4+USB" },
+      { label: "📕 北校园 $2 公牛转换头", url: "https://www.xiaohongshu.com/explore/6b34780b000000001203ea4c?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xCJSN8dlkCSCZx3W8Yz8k0=&xsec_source=pc_search" }
     ],
-    retail: [
-      {
-        id: "n_pwr_1",
-        name: "Vivitar 3ft 排插",
-        price: 9.99,
-        sub: "Target 实时标价（Downtown Target 马上能买）",
-        url: "https://www.target.com/s?searchTerm=Vivitar+power+strip"
-      },
-      {
-        id: "n_pwr_2",
-        name: "YISHU 8口 + 4 USB 防浪涌排插",
-        price: 11.99,
-        priceClass: "deal",
-        sub: "Amazon 实时标价（比 Target 多防浪涌和 4 个 USB 口）",
-        url: "https://www.amazon.com/s?k=YISHU+surge+protector+8+outlet+4+USB"
-      },
-      {
-        id: "n_pwr_3",
-        name: "Addtam 5ft 6口+4USB ($12.99) / Amazon Basics 6口+2USB ($13.61)",
-        price: 12.99,
-        sub: "Amazon 实时标价",
-        url: "https://www.amazon.com/s?k=Addtam+surge+protector+6+outlet+4+USB"
-      }
-    ],
-    note: "用电安全为主，排插直接 Amazon $11.99–$12.99 买全新防浪涌+USB 款最省心；如果顺路找校园北边的 @慧痴 拿个 $2 公牛转换头或找 @QwQ 看飞利浦美标排插也很稳。"
+    alts: [
+      { title: "Target Vivitar 3ft 基础排插", sub: "Downtown 2187 Shattuck 马上能买", price: "$9.99", url: "https://www.target.com/s?searchTerm=Vivitar+power+strip" },
+      { title: "Amazon Addtam 5ft 6口+4USB 防浪涌", sub: "线更长（1.5米）", price: "$12.99", url: "https://www.amazon.com/s?k=Addtam+surge+protector+6+outlet+4+USB" }
+    ]
   },
-
+  {
+    id: "hangers",
+    name: "🧥 衣架（大量）",
+    defaultStatus: "todo",
+    priority: "urgent",
+    priorityLabel: "顺手拎",
+    channel: "target",
+    estPrice: 8,
+    priceLabel: "50个 $8",
+    where: "Downtown Target（2187 Shattuck Ave）买全新 Brightroom 50 个装 $8.00",
+    how: "折合仅 $0.16/个，比小红书二手（$0.20–$0.28/个）还便宜！去 Downtown 办完事直接拎一捆走，或者买其他二手让卖家白送。",
+    links: [
+      { label: "🎯 Target 50个装 $8", url: "https://www.target.com/s?searchTerm=Brightroom+50pk+plastic+hangers" },
+      { label: "📍 Downtown Target 导航", url: "https://www.google.com/maps/search/?api=1&query=Target+2187+Shattuck+Ave+Berkeley+CA", type: "map" }
+    ],
+    alts: [
+      { title: "IKEA SPRUTTIG 黑色衣架 10个装", sub: "Emeryville 门店（买30个共 $7.47）", price: "$2.49", url: "https://www.ikea.com/us/en/p/spruttig-hanger-black-20317079/" }
+    ]
+  },
+  {
+    id: "daily",
+    name: "🧺 日用品（浴巾 / 拖鞋 / 洗洁精 / 洗衣篮 / 垃圾袋）",
+    defaultStatus: "todo",
+    priority: "urgent",
+    priorityLabel: "顺手拎",
+    channel: "target",
+    estPrice: 25,
+    priceLabel: "约 $25",
+    where: "Downtown Target（2187 Shattuck）一次买齐；大件重物可满 $35 免费送货",
+    how: "去洗衣房用的大号洗衣篮可在小红书看 $5 二手或 Target 买 $7 折叠篮；垃圾袋/清洁海绵也可顺路买 $4 北校园台灯时一并 $1 收。",
+    links: [
+      { label: "🎯 Downtown Target 门店页", url: "https://www.target.com/sl/berkeley-central/3202" },
+      { label: "📍 Target 导航", url: "https://www.google.com/maps/search/?api=1&query=Target+2187+Shattuck+Ave+Berkeley+CA", type: "map" }
+    ],
+    alts: [
+      { title: "小红书 @momo躺平版（北校园步行3–10分）", sub: "垃圾袋 $1、清洁海绵 $1、炒锅 $4，可跟 $4 台灯一起带走", price: "$1–$4", cls: "good", url: "https://www.xiaohongshu.com/explore/6b21e54d000000000401b848?xsec_token=ABcQiy1LxPY60Cu7OktuIBDwVo3ZX0BrXodxRhVhcT5Bw=&xsec_source=pc_search" }
+    ]
+  },
+  {
+    id: "tableware",
+    name: "🥣 小餐具（饭碗 / 盘子 / 筷子 / 勺子）",
+    defaultStatus: "todo",
+    priority: "week",
+    priorityLabel: "本周办齐",
+    channel: "ikea",
+    estPrice: 12,
+    priceLabel: "全新 $1/碗",
+    where: "Emeryville IKEA（4400 Shellmound）买碗盘 $1/个 + 步行5分钟去隔壁 Daiso（5719 Christie）买筷勺 $1.75",
+    how: "小红书二手碗盘卖 $2–$3/个反而比全新贵！专门抽 1 小时打车或坐公交跑一趟 Emeryville，IKEA OFTAST 钢化玻璃碗盘可微波炉加热只要 $1/个，顺便逛 Daiso 补齐筷子、勺子、小碟和保鲜盒。",
+    links: [
+      { label: "🪑 IKEA OFTAST $1 碗盘", url: "https://www.ikea.com/us/en/cat/oftast-series-34711/" },
+      { label: "📍 IKEA Emeryville 导航", url: "https://www.google.com/maps/search/?api=1&query=IKEA+4400+Shellmound+St+Emeryville+CA", type: "map" },
+      { label: "📍 隔壁 Daiso 导航", url: "https://www.google.com/maps/search/?api=1&query=Daiso+5719+Christie+Ave+Emeryville+CA", type: "map" }
+    ],
+    alts: [
+      { title: "避坑提醒：小红书二手单碗/盘 $2–$3", sub: "高于 IKEA 全新 $1.00，除非打包白送否则别单买", price: "$2–$3 偏贵", cls: "warn" }
+    ]
+  },
+  {
+    id: "lamp",
+    name: "💡 书桌台灯",
+    defaultStatus: "todo",
+    priority: "week",
+    priorityLabel: "北校园步行收",
+    channel: "xhs",
+    estPrice: 5,
+    priceLabel: "二手 $4–$7",
+    where: "小红书北校园周边（步行 3–10 分钟）收二手 $4–$7（比 IKEA 全新 $24.99 省 $20）",
+    how: "优先私信 @MOMO（$5 白光高亮，评论区确认还在，12/1月都可提）或 @momo躺平版（$4 白色/$5 黑色）；如果都不在再 Amazon $12.34 买全新。",
+    links: [
+      { label: "📕 北校园 @MOMO $5（确认在）", url: "https://www.xiaohongshu.com/explore/6b26c3560000000004037800?xsec_token=ABKnzkXrEfjGjUkY2pEmZNDSYwYTw79-GMXufCj4aaU34=&xsec_source=pc_search" },
+      { label: "📕 北校园 @momo躺平版 $4", url: "https://www.xiaohongshu.com/explore/6b21e54d000000000401b848?xsec_token=ABcQiy1LxPY60Cu7OktuIBDwVo3ZX0BrXodxRhVhcT5Bw=&xsec_source=pc_search" }
+    ],
+    alts: [
+      { title: "北校园 @艾咪 可调色台灯 $7 / 立灯 $3", sub: "步行 3–10 分钟自提", price: "$7", cls: "good", url: "https://www.xiaohongshu.com/explore/6b15dd22000000001f020400?xsec_token=AB4MD9wbMhffwwCmpdQlVWJ33fRCeg4I_sTBe86OK-A-M=&xsec_source=pc_search" },
+      { title: "北校园 @dolami 宜家落地灯", sub: "若带灯泡超值（IKEA 原价 $14.99–$17.99 不含灯泡）", price: "$13", url: "https://www.xiaohongshu.com/explore/6b1af058000000000c00cc77?xsec_token=ABVpZ1jKLHvztwe8Gg8jXQ_Cd3Rj1GSloQ6Eg_XKu7CCI=&xsec_source=pc_search" },
+      { title: "全新备选：Amazon MONGERY LED 夹子台灯", sub: "Prime 免邮", price: "$12.34", url: "https://www.amazon.com/s?k=MONGERY+clamp+desk+lamp" }
+    ]
+  },
+  {
+    id: "monitor",
+    name: "🖥️ 外接显示器（2K 高刷 / 省钱外接）",
+    defaultStatus: "todo",
+    priority: "week",
+    priorityLabel: "二手最划算",
+    channel: "xhs",
+    estPrice: 99,
+    priceLabel: "二手 $50–$100",
+    where: "小红书同城二手：27\" 2K 平面 IPS 包送上门 ($99) 或 Downtown 32\" 2K 曲面 ($100) 或 24.5\" 240Hz ($50)",
+    how: "书桌一般选 @momo 的 27\" 2K 165Hz 平面 IPS（$99 免费送上门，109 PPI 更清晰且不占地）；书桌宽 ≥75cm 喜欢沉浸大屏再选 @Oskar 的 AOC 32\" 2K 曲面（$100 Downtown 自提，需自己搬回）。5 月离校前原价转手几乎零折旧！",
+    links: [
+      { label: "📕 @momo 27\" 2K $99 / LG 27\" $79（包送）", url: "https://www.xiaohongshu.com/explore/6b21a26a000000001f020400?xsec_token=ABcQiy1LxPY60Cu7OktuIBD0IztlWyS53RBR8-yWkSzXg=&xsec_source=pc_search" },
+      { label: "📕 @Oskar AOC 32\" 2K曲面 $100", url: "https://www.xiaohongshu.com/explore/6b28bfb10000000025039763?xsec_token=ABlT3-98YbWwgiunolOp-xcwWVmOQ0zjdPXPR-HdpzOiA=&xsec_source=pc_search" },
+      { label: "📕 @忒修斯之船 24.5\" 240Hz $50", url: "https://www.xiaohongshu.com/explore/6b23a482000000002903ca55?xsec_token=ABtwO-qB33bo4cANkhcQNbvOB_KhfOqEUPu2FVz-X3fTw=&xsec_source=pc_search" }
+    ],
+    alts: [
+      { title: "@一颗酪梨 Hanns.spree 23\" 屏 + 送线", sub: "市中心/南校园自提，极低预算看代码闭眼冲", price: "$20", cls: "good", url: "https://www.xiaohongshu.com/explore/6b2b6d9d000000000a03cd18?xsec_token=ABWeao--Sqg0YXf3Ejqe1h-gCH4Bmj750lVPJyJ3w680w=&xsec_source=pc_search" },
+      { title: "全新参考：Amazon Basics 24\" 100Hz ($79.97) / 27\" IPS ($159.18)", sub: "二手直接省一半", price: "$80–$159", url: "https://www.amazon.com/s?k=Amazon+Basics+27+inch+100Hz+IPS+monitor" }
+    ]
+  },
+  {
+    id: "kettle",
+    name: "🫖 电热水壶",
+    defaultStatus: "todo",
+    priority: "week",
+    priorityLabel: "本周办齐",
+    channel: "amazon",
+    estPrice: 19.99,
+    priceLabel: "全新 $19.99",
+    where: "首选 Amazon 全新 304 不锈钢 1.8L ($19.99)；若能捡到 $5–$10 二手也可",
+    how: "小红书 $15 的二手只比全新便宜 $5 还有水垢，不值；如果 Downtown @焦糖不叮 的 $5 还在（买就送衣架）就收，否则直接 Amazon 下单全新的最卫生。",
+    links: [
+      { label: "📦 Amazon 304不锈钢 1.8L $19.99", url: "https://www.amazon.com/s?k=BOHOME+1.8L+stainless+steel+electric+kettle" },
+      { label: "📕 Downtown @焦糖不叮 $5（12/30截止）", url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search" }
+    ],
+    alts: [
+      { title: "Downtown Target Proctor Silex 1L 电水壶", sub: "马上能拎", price: "$22.95", url: "https://www.target.com/s?searchTerm=Proctor+Silex+1+Liter+Electric+Kettle" },
+      { title: "校园西边 @momo 热水壶（12/31前清空）", sub: "可顺手看排插/衣架", price: "$10", url: "https://www.xiaohongshu.com/explore/6b321265000000000f02b677?xsec_token=AB-RX2EPI2KN9gkR9Iwd0DYiUVQNoHD52f7oc3njkzq3k=&xsec_source=pc_search" }
+    ]
+  },
   {
     id: "hairdryer",
-    num: "11",
-    title: "💨 吹风机（110V 美标）",
-    meta: "二手 $10–$25 vs Amazon 全新 Revlon 1875W $14.39–$17.60",
-    verdict: "只收 $10 普通或 $25 徕芬高速，别买 $20+ 普通二手",
-    verdictType: "both",
-    tags: ["both", "94709", "urgent"],
-    used: [
-      {
-        id: "u_hd_1",
-        name: "吹风机 + 转换插头（12/30 急出）",
-        price: 10,
-        orig: 14.98,
-        origNote: "对标 Amazon Revlon 1875W 全新 $14.98",
-        priceClass: "deal",
-        sub: "@焦糖不叮 · Downtown 市中心 (2002 Addison St · 步行约12分，距Chase走3分) · 12/30 前急出（确认是否110V美标）",
-        badges: [["今日急出", "hot"], ["Downtown步行12分", "ok"], ["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search"
-      },
-      {
-        id: "u_hd_2",
-        name: "Laifen 徕芬美版高速吹风机（就在校园北边！）",
-        price: 25,
-        orig: 129.99,
-        origNote: "Amazon 官方原价 SE $129.99–$149.99 / SE Lite $99.99 / Swift $139.99",
-        priceClass: "deal",
-        sub: "@JyW · 校园北边步行3–10分 · 12/13 发（2折神漏！先私信问还在不在）",
-        badges: [["北校园·步行3-10分", "94709"], ["图片OCR提取价", "ocr"], ["高速吹风机", "ok"]],
-        url: "https://www.xiaohongshu.com/explore/6b1e7c160000000011022f04?xsec_token=ABPcend9lIbTtb3ItY-43b_GDb5MwPJtdqXTO4Iyj0pL4=&xsec_source=pc_search"
-      },
-      {
-        id: "u_hd_3",
-        name: "普通吹风机（$20 @QwQ 校园北边 / $25 @momo 校园西边）",
-        price: 20,
-        orig: 14.98,
-        origNote: "对标 Amazon Revlon 1875W 全新 $14.98",
-        priceClass: "warn",
-        sub: "提醒：高于 Amazon 全新 Revlon $14.98–$17.60，除非是高配款否则不划算",
-        badges: [["比全新贵⚠️", "hot"]],
-        url: "https://www.xiaohongshu.com/explore/6b2b5887000000000f031369?xsec_token=ABWeao--Sqg0YXf3Ejqe1h-r7a6mmGpL4XhcSCs7bH6N4=&xsec_source=pc_search"
-      }
+    name: "💨 吹风机（110V 美标）",
+    defaultStatus: "todo",
+    priority: "week",
+    priorityLabel: "本周办齐",
+    channel: "xhs",
+    estPrice: 14.98,
+    priceLabel: "全新 $15 / 徕芬 $25",
+    where: "先问北校园 @JyW 二手徕芬美版高速吹风机 ($25，原价 $129.99)；卖掉了直接 Amazon 买全新 Revlon 1875W ($14.98)",
+    how: "避坑：小红书上卖 $20–$25 的普通吹风机比 Amazon 全新还贵，直接跳过！只收 $25 徕芬神漏或买 Amazon 全新 $14.98。",
+    links: [
+      { label: "📕 北校园 @JyW 徕芬 $25（先问在不在）", url: "https://www.xiaohongshu.com/explore/6b1e7c160000000011022f04?xsec_token=ABPcend9lIbTtb3ItY-43b_GDb5MwPJtdqXTO4Iyj0pL4=&xsec_source=pc_search" },
+      { label: "📦 Amazon Revlon 1875W 全新 $14.98", url: "https://www.amazon.com/hair-dryers/s?k=Revlon+1875W+hair+dryer" }
     ],
-    retail: [
-      {
-        id: "n_hd_1",
-        name: "Revlon 1875W 便携折叠 / Compact 吹风机",
-        price: 14.98,
-        priceClass: "deal",
-        sub: "Amazon 实时标价（7.8 万评价 4.6★；折叠款 $14.39）",
-        url: "https://www.amazon.com/hair-dryers/s?k=Revlon+1875W+hair+dryer"
-      },
-      {
-        id: "n_hd_2",
-        name: "Revlon 1875W Full-Size Turbo 吹风机",
-        price: 17.60,
-        sub: "Amazon 实时标价（标准全尺寸）",
-        url: "https://www.amazon.com/Revlon-Full-Size-Turbo-Dryer-Black/dp/B017BGO9FC"
-      },
-      {
-        id: "n_hd_3",
-        name: "Conair 1875W 负离子吹风机",
-        price: 22.99,
-        sub: "Amazon 实时标价（2.5 万评价 4.6★）",
-        url: "https://www.amazon.com/Conair-Dryer-Ionic-Conditioning-Chrome/dp/B003FBG88E"
-      }
-    ],
-    note: "重点避坑：如果校园北边的 @JyW 那台 $25 徕芬美版高速吹风机还在，闭眼拿下！普通二手卖 $20–$25 的直接跳过，Amazon 全新 Revlon 1875W 才 $14.98–$17.60。"
+    alts: [
+      { title: "Amazon Revlon 1875W 全尺寸 Turbo", sub: "7.8万好评", price: "$17.60", url: "https://www.amazon.com/Revlon-Full-Size-Turbo-Dryer-Black/dp/B017BGO9FC" },
+      { title: "Downtown @焦糖不叮 普通吹风机+转换头", sub: "12/30截止，确认110V美标", price: "$10", url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search" }
+    ]
   },
-
   {
-    id: "extras",
-    num: "+",
-    title: "🧺 帮你发现的顺手捡漏（漏掉的刚需）",
-    meta: "洗衣篮 / 暖风机 / 浴室地垫 / 垃圾袋 / 切菜垫 · 都在这批帖子里",
-    verdict: "按需顺手打包",
-    verdictType: "both",
-    tags: ["used", "94709", "urgent"],
-    used: [
-      {
-        id: "u_ext_1",
-        name: "大号洗衣篮 $5 + 卫生纸 $2（去洗衣房刚需）",
-        price: 5,
-        sub: "@Tin ci Ho · UCB 交换生 · 12/30 晚前自提",
-        badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b34beef000000001100cfb3?xsec_token=ABwljQYYQqjXxAZLvi8-bL-95kw_qQGLlfW1fLVwHgvZA=&xsec_source=pc_search"
-      },
-      {
-        id: "u_ext_2",
-        name: "垃圾袋 $1 · 清洁海绵 $1 · 炒锅 $4（校园北边）",
-        price: 6,
-        sub: "@momo（躺平版 · 校园北边步行3–10分 · 顺手买 $4 台灯一起带走",
-        badges: [["北校园·步行3-10分", "94709"], ["图片OCR提取价", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b21e54d000000000401b848?xsec_token=ABcQiy1LxPY60Cu7OktuIBDwVo3ZX0BrXodxRhVhcT5Bw=&xsec_source=pc_search"
-      },
-      {
-        id: "u_ext_3",
-        name: "桌面置物架 $2/个 · 飞利浦排插等（附腾讯文档完整表）",
-        price: 2,
-        sub: "@QwQ · 校园北边步行3–10分 · 文档链接：docs.qq.com/sheet/DWk9vc0NqbGVmV1Rx",
-        badges: [["北校园·步行3-10分", "94709"]],
-        url: "https://www.xiaohongshu.com/explore/6b2b5887000000000f031369?xsec_token=ABWeao--Sqg0YXf3Ejqe1h-r7a6mmGpL4XhcSCs7bH6N4=&xsec_source=pc_search"
-      },
-      {
-        id: "u_ext_4",
-        name: "Costco Presto HeatDish 小太阳取暖器（如房间太冷）",
-        price: 40,
-        orig: 84.99,
-        origNote: "Costco 官方现价 $84.99（Amazon $135+）",
-        priceClass: "deal",
-        sub: "@Lanlanlal · 奥克兰（已出伯克利，公交约35分） · 12/14 发（先确认公寓暖气够不够）",
-        badges: [["奥克兰·较远", "hot"], ["取暖器", "ocr"]],
-        url: "https://www.xiaohongshu.com/explore/6b1ef90c0000000013006823?xsec_token=ABPcend9lIbTtb3ItY-43b_JSptz9vV3Bw3oWIPpdZleQ=&xsec_source=pc_search"
-      }
+    id: "airfryer",
+    name: "🍟 空气炸锅",
+    defaultStatus: "todo",
+    priority: "opt",
+    priorityLabel: "按需选购",
+    channel: "target",
+    estPrice: 44.99,
+    priceLabel: "全新 $44.99",
+    where: "Downtown Target 全新 Chefman 3.5Qt ($44.99) 或 Amazon 4Qt 带可视窗 ($54.99)",
+    how: "小红书 @Twyla_🦌 二手 $35（12/31 下午5点前）只便宜 $10。先问清品牌——如果是 Ninja/COSORI 或能砍到 $25–$28 才收，否则买全新更干净。",
+    links: [
+      { label: "🎯 Target Chefman 3.5Qt $44.99", url: "https://www.target.com/p/chefman-turbofry-3-5-qt-4-in-1-air-fryer-450-f-max-temp-with-nonstick-basket/-/A-1011142641" },
+      { label: "📦 Amazon 4Qt 可视窗 $54.99", url: "https://www.amazon.com/s?k=Chefman+TurboFry+Touch+4+Quart+window" }
     ],
-    retail: [
-      {
-        id: "n_ext_1",
-        name: "还需补齐：浴巾/毛巾 + 拖鞋 + 洗洁精 + 空气炸锅油纸",
-        price: 25,
-        sub: "今天去 Downtown Target (2187 Shattuck) 或 Emeryville Daiso 一次性拎走",
-        url: "https://www.target.com/sl/berkeley-central/3202"
-      }
+    alts: [
+      { title: "小红书 @Twyla_🦌 二手空气炸锅 + 油纸", sub: "市中心/南校园，12/31 下午5点截止，建议砍价或确认型号", price: "$35", url: "https://www.xiaohongshu.com/explore/6b346511000000002a004ebd?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xOqSTW55IdBuL0HerVt_ic=&xsec_source=pc_search" }
+    ]
+  },
+  {
+    id: "minifridge",
+    name: "🧊 房间独立小冰箱（如公用冰箱不够用）",
+    defaultStatus: "todo",
+    priority: "opt",
+    priorityLabel: "按需选购",
+    channel: "xhs",
+    estPrice: 70,
+    priceLabel: "二手 $70 / 新 $118",
+    where: "二手：Downtown @Oskar Schwarzkopf OLIXIS 3.2 cu ft ($70，9月购入)；全新：Walmart Arctic King 3.2 cu ft 双门带冷冻 ($118 包邮)",
+    how: "先体验几天公用冰箱够不够放；如果经常被占满或想在房间冻雪糕/存牛奶，再决定收 $70 二手（需两人抬或打车）或直接 Walmart $118 包邮送门前。",
+    links: [
+      { label: "📕 @Oskar 二手 3.2 cu ft $70", url: "https://www.xiaohongshu.com/explore/6b28bfb10000000025039763?xsec_token=ABlT3-98YbWwgiunolOp-xcwWVmOQ0zjdPXPR-HdpzOiA=&xsec_source=pc_search" },
+      { label: "🛒 Walmart Arctic King 3.2 cu ft $118包邮", url: "https://www.walmart.com/search?q=Arctic+King+3.2+cu+ft+two+door+mini+fridge" }
     ],
-    note: "如果今天要约市中心/南校园的 @南宫紫 或 Downtown (2002 Addison St) 的 @焦糖不叮（12/30 晚前截止），可以把小电锅、台灯、热水壶、衣架等顺手打包砍个整数价！"
+    alts: []
   }
 ];
 
-const STORAGE_KEY = "berkeley_shopping_compare_v1";
-let selected = {};
-try { selected = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
+const EBIKE_MODELS = [
+  {
+    model: "Lectric XPress 2（27.5\" 通勤首选）",
+    price: "$1,399",
+    specs: "750W / 85Nm · 672Wh 实测 33–53 mi · 28mph 助力 + 20mph 纯电油门 · 含后货架挡泥板 · 官网包邮",
+    site: "https://lectricebikes.com/products/xpress-750-high-step-black-ebike",
+    yt: "https://www.youtube.com/watch?v=Awr2NvaJO3w"
+  },
+  {
+    model: "Lectric XP4（20\" 折叠爆款）",
+    price: "$999 (500W) / $1,299 (750W)",
+    specs: "可折叠进后备箱/任意 BART 车厢 · 750W版配 840Wh 大电池 · 纯电油门 + 扭矩助力 · 官网包邮",
+    site: "https://lectricebikes.com/products/xp-green-long-range",
+    yt: "https://www.youtube.com/watch?v=BryCgFQEul8"
+  },
+  {
+    model: "Ride1Up Portola 02（20\" 折叠性价比王）",
+    price: "$995 (10Ah) / $1,095 (15Ah)",
+    specs: "750W / 90Nm 爬坡强 · 内置 Apple Find My 定位 · 15Ah(720Wh) 实测 30–50 mi · 纯电+助力 · 官网包邮",
+    site: "https://ride1up.com/product/portola-02/",
+    yt: "https://www.youtube.com/watch?v=oV6PZeU47Fs"
+  },
+  {
+    model: "Ride1Up Vorsa / Vorsa Lite（27.5\" 强劲爬坡）",
+    price: "$1,395 – $1,595 (Lite $1,445)",
+    specs: "750W / 95Nm 超强扭矩 · 720Wh 三星电芯 · 内置 Apple Find My · 双传感器切换 · 官网包邮",
+    site: "https://ride1up.com/product/vorsa/",
+    yt: "https://www.youtube.com/watch?v=WqN5jBWWy6A"
+  },
+  {
+    model: "Aventon Soltera 2.5（27.5\" 轻量颜值款）",
+    price: "$1,199",
+    specs: "仅 46 lb 像普通公路车 · 350W / 45Nm（陡坡略弱）· 346Wh · 纯电+助力 · Sports Basement 现货试骑",
+    site: "https://www.aventon.com/products/soltera-2-5-ebike",
+    yt: "https://www.youtube.com/watch?v=7CDrV-Jy1cw"
+  },
+  {
+    model: "Aventon Level 3（27.5\" 旗舰通勤）",
+    price: "$1,699 – $1,899",
+    specs: "500W(峰值864W)/60Nm · 733Wh · 自带 GPS 电子锁+报警 · Sports Basement 试骑（可叠加 Ava 抽签减 $400）",
+    site: "https://www.sportsbasement.com/collections/aventon-electric-bikes",
+    yt: "https://www.youtube.com/watch?v=DU_X_7ZE53c"
+  }
+];
 
-function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(selected)); } catch {}
+const LOCAL_SHOPS = [
+  {
+    shop: "Sports Basement Berkeley",
+    addr: "2727 Milvia St（距北校园 1.3 mi · 18路公交15分）",
+    hours: "周一–五 11–8 · 周六日 10–7 · ⚠️ 12/31 仅 9–5 · (510) 984-3907",
+    brands: "主力 Aventon：Soltera 2.5 ($1,199)、Soltera 3 ($1,499)、Level 3 ($1,699–$1,899)、Pace 5 ($1,799)、Abound ($1,899–$1,999)、Aventure 3 ($1,999)；另有 Cannondale / Scott / BMC（$2,500–$4,500+）。可免费试骑。",
+    url: "https://www.sportsbasement.com/collections/aventon-electric-bikes"
+  },
+  {
+    shop: "Laurel Cyclery（东湾唯一 Lectric 官方点）",
+    addr: "3715 MacArthur Blvd, Oakland（打车 15–20 分）",
+    hours: "周一–五 11–6 · 周六 10–4 · 周日休 · (510) 328-1158",
+    brands: "Lectric 官方试骑 & 零售点（XP4 $999–$1,299、XPress 2 $1,399）。经常断货，去前务必先打电话确认当天有车！",
+    url: "https://lectricebikes.com/a/store-locator/laurel-cyclery.html"
+  },
+  {
+    shop: "Rad Power Bikes 伯克利直营店",
+    addr: "2734 San Pablo Ave（距北校园约 2 mi）",
+    hours: "周二–日 10–6 · 周一休 · (510) 296-8885",
+    brands: "只卖自家 Rad Power：RadKick 7速 ($1,399) / 皮带版 ($1,599)、RadRunner 载物款 ($1,499–$2,299)、RadExpand 5 折叠 ($1,299–$1,899)、Radster Road/Trail ($1,999)。免费试骑。",
+    url: "https://www.radpowerbikes.com/collections/electric-bikes"
+  },
+  {
+    shop: "Pacific E-Bike（老牌小众车店）",
+    addr: "2735 San Pablo Ave（Rad Power 马路对面）",
+    hours: "周二–六 10–3 · 周日一 10–12 · 仅发短信 (510) 843-2453",
+    brands: "主打 $1,200–$2,000 小众/改装品牌：Mighty Mini ($1,199)、Easy ($1,299)、Titan Pro ($1,299–$1,349)、Bizzy ($1,399)、Eagle/N12/V18/V20 ($1,499)、Janus 折叠 ($1,599)、Juliet ($1,799)、Max-Cargo ($1,999)；另售 S2 Pro 滑板车 ($423)。⚠️ 售出不退换（All sales final），支持 24h 试骑。",
+    url: "https://www.pacificebike.net/"
+  }
+];
+
+const STATUS_KEY = "berkeley_checklist_status_v2";
+const CUSTOM_KEY = "berkeley_checklist_custom_v2";
+
+let statusMap = {};
+let customItems = [];
+let currentView = "all";
+
+try { statusMap = JSON.parse(localStorage.getItem(STATUS_KEY) || "{}"); } catch {}
+try { customItems = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]"); } catch {}
+
+function saveState() {
+  try {
+    localStorage.setItem(STATUS_KEY, JSON.stringify(statusMap));
+    localStorage.setItem(CUSTOM_KEY, JSON.stringify(customItems));
+  } catch {}
 }
 
-function renderItem(item, kind) {
-  const checked = !!selected[item.id];
-  const badgeHtml = (item.badges || []).map(([txt, cls]) => `<span class="tag tag-${cls}">${txt}</span>`).join("");
-  const pClass = item.priceClass ? ` ${item.priceClass}` : "";
-  const linkLabel = kind === "used" ? "📕 打开小红书原帖 →" : "🛒 查看实时商品页 →";
-  let origHtml = "";
-  let origNoteHtml = "";
-  if (typeof item.orig === "number" && item.orig > 0) {
-    const diff = item.orig - item.price;
-    const pct = Math.round((diff / item.orig) * 100);
-    if (diff > 0) {
-      origHtml = `<span class="orig-price">原/新 $${item.orig.toFixed(item.orig % 1 === 0 ? 0 : 2)}</span><span class="save-pill save-good">省$${diff.toFixed(0)} (-${pct}%)</span>`;
-    } else if (diff < 0) {
-      origHtml = `<span class="orig-price">新价 $${item.orig.toFixed(2)}</span><span class="save-pill save-bad">贵于全新⚠️</span>`;
-    }
-    if (item.origNote) {
-      origNoteHtml = `<div class="item-sub" style="color:#0e4a82;font-weight:600;">📊 原价参照：${item.origNote}</div>`;
-    }
-  }
+function getAllItems() {
+  return [...DEFAULT_ITEMS, ...customItems].map(it => ({
+    ...it,
+    status: statusMap[it.id] || it.defaultStatus || "todo"
+  }));
+}
+
+function cycleStatus(id) {
+  const item = getAllItems().find(x => x.id === id);
+  if (!item) return;
+  const order = ["todo", "pending", "done"];
+  const next = order[(order.indexOf(item.status) + 1) % order.length];
+  statusMap[id] = next;
+  saveState();
+  render();
+}
+
+function deleteCustom(id) {
+  customItems = customItems.filter(x => x.id !== id);
+  delete statusMap[id];
+  saveState();
+  render();
+}
+
+function setView(v) {
+  currentView = v;
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.view === v);
+  });
+  render();
+}
+
+function statusPillHtml(item) {
+  const map = {
+    todo: ["🔴 还没买", "todo"],
+    pending: ["🟡 已约/对比中", "pending"],
+    done: ["🟢 已买到手", "done"]
+  };
+  const [label, cls] = map[item.status] || map.todo;
+  return `<button class="status-pill ${cls}" onclick="cycleStatus('${item.id}')" title="点击切换状态">${label}</button>`;
+}
+
+function renderEbikeDrawer() {
+  const modelRows = EBIKE_MODELS.map(m => `
+    <tr>
+      <td><strong>${m.model}</strong></td>
+      <td class="tbl-price">${m.price}</td>
+      <td>${m.specs}</td>
+      <td class="tbl-links">
+        <a target="_blank" rel="noopener" href="${m.site}">🌐 官网</a>
+        <a class="yt" target="_blank" rel="noopener" href="${m.yt}">▶️ 评测</a>
+      </td>
+    </tr>
+  `).join("");
+
+  const shopRows = LOCAL_SHOPS.map(s => `
+    <tr>
+      <td><strong>${s.shop}</strong><div style="font-size:11.5px;color:#5a6778;margin-top:2px;">${s.addr}</div></td>
+      <td style="font-size:11.8px;white-space:normal;">${s.hours}</td>
+      <td style="font-size:12px;">${s.brands} <a target="_blank" rel="noopener" href="${s.url}" style="color:#1557a0;font-weight:700;">官网 →</a></td>
+    </tr>
+  `).join("");
+
   return `
-    <label class="item-row">
-      <input type="checkbox" data-id="${item.id}" data-price="${item.price}" data-kind="${kind}" ${checked ? "checked" : ""} />
-      <div class="item-main">
-        <div class="item-top">
-          <span class="item-name">${item.name}</span>
-          <div class="price-wrap">
-            <span class="item-price${pClass}">$${Number(item.price).toFixed(item.price % 1 === 0 ? 0 : 2)}</span>
-            ${origHtml}
-          </div>
-        </div>
-        <div class="item-sub">${item.sub}</div>
-        ${origNoteHtml}
-        ${badgeHtml ? `<div class="tags">${badgeHtml}</div>` : ""}
-        <a class="item-link" target="_blank" rel="noopener" href="${item.url}" onclick="event.stopPropagation()">${linkLabel}</a>
+    <details class="alt-drawer" open>
+      <summary>📊 展开 / 收起：6 款热门车型对比（含官网+视频）&amp; 伯克利/奥克兰 4 家实体店完整报价</summary>
+      <div class="sub-heading">① 6 款热门电助力车核心参数、精准价格与视频评测</div>
+      <div class="table-scroll">
+        <table class="ebike-tbl">
+          <thead><tr><th>车型</th><th>官网实价</th><th>核心参数与特点</th><th>链接</th></tr></thead>
+          <tbody>${modelRows}</tbody>
+        </table>
       </div>
-    </label>
+      <div class="sub-heading">② 伯克利 &amp; 奥克兰 4 家线下车店：到底卖什么牌子、分别多少钱</div>
+      <div class="table-scroll">
+        <table class="ebike-tbl">
+          <thead><tr><th>店铺 &amp; 位置</th><th>营业时间 &amp; 电话</th><th>在售品牌、具体型号与价格</th></tr></thead>
+          <tbody>${shopRows}</tbody>
+        </table>
+      </div>
+    </details>
   `;
 }
 
-function render(filter = "all") {
-  const root = document.getElementById("catalog");
-  const list = CATEGORIES.filter(c => filter === "all" || c.tags.includes(filter));
-  root.innerHTML = list.map(c => `
-    <article class="cat-card">
-      <div class="cat-head">
-        <div>
-          <h3 class="cat-title">${c.num}. ${c.title}</h3>
-          <div class="cat-meta">${c.meta}</div>
+function renderCard(item) {
+  const pClass = item.priority ? `p-${item.priority}` : "p-opt";
+  const pTag = item.priorityLabel ? `<span class="priority-tag ${pClass}">${item.priorityLabel}</span>` : "";
+  const linksHtml = (item.links || []).map(l => {
+    const cls = l.type === "video" ? " video" : l.type === "map" ? " map" : "";
+    return `<a class="action-link${cls}" target="_blank" rel="noopener" href="${l.url}">${l.label}</a>`;
+  }).join("");
+
+  let drawerHtml = "";
+  if (item.ebikeDetail) {
+    drawerHtml = renderEbikeDrawer();
+  } else if (item.alts && item.alts.length > 0) {
+    const rows = item.alts.map(a => `
+      <div class="alt-row">
+        <div class="alt-row-main">
+          <div class="alt-title">${a.title}</div>
+          <div class="alt-sub">${a.sub}</div>
+          ${a.url ? `<a target="_blank" rel="noopener" href="${a.url}" style="font-size:11.8px;font-weight:700;color:#1557a0;text-decoration:none;">查看链接 →</a>` : ""}
         </div>
-        <span class="verdict v-${c.verdictType}">${c.verdict}</span>
+        <div class="alt-price ${a.cls || ""}">${a.price}</div>
       </div>
-      <div class="cols">
-        <div class="col-box">
-          <h4><span>📕 小红书实抓二手（含OCR/评论核验）</span><span>${c.used.length} 条</span></h4>
-          ${c.used.map(it => renderItem(it, "used")).join("")}
+    `).join("");
+    drawerHtml = `
+      <details class="alt-drawer">
+        <summary>⚖️ 查看 ${item.alts.length} 个备选方案 / 避坑比价</summary>
+        <div class="alt-list">${rows}</div>
+      </details>
+    `;
+  }
+
+  const delBtn = item.custom ? `<button class="del-custom" onclick="deleteCustom('${item.id}')" title="删除此自定义项">✕</button>` : "";
+
+  return `
+    <article class="item-card status-${item.status}">
+      <div class="card-top">
+        <div class="card-left">
+          ${statusPillHtml(item)}
+          <h3 class="item-title">${item.name}</h3>
         </div>
-        <div class="col-box">
-          <h4><span>🛒 线上/线下全新实价</span><span>${c.retail.length} 款</span></h4>
-          ${c.retail.map(it => renderItem(it, "new")).join("")}
+        <div class="card-right">
+          ${pTag}
+          <span class="price-badge">${item.priceLabel}</span>
+          ${delBtn}
         </div>
       </div>
-      <div class="note-box">💡 <strong>比价结论：</strong>${c.note}</div>
+
+      <div class="decision-box">
+        <div class="d-row">
+          <span class="d-label">📍 在哪买</span>
+          <span class="d-val"><strong>${item.where}</strong></span>
+        </div>
+        <div class="d-row">
+          <span class="d-label">🧭 怎么买</span>
+          <span class="d-val">${item.how}</span>
+        </div>
+      </div>
+
+      ${linksHtml ? `<div class="link-bar">${linksHtml}</div>` : ""}
+      ${drawerHtml}
     </article>
-  `).join("");
-
-  root.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-    cb.addEventListener("change", () => {
-      if (cb.checked) {
-        selected[cb.dataset.id] = { price: parseFloat(cb.dataset.price), kind: cb.dataset.kind };
-      } else {
-        delete selected[cb.dataset.id];
-      }
-      save();
-      updateCart();
-    });
-  });
+  `;
 }
 
-function updateCart() {
-  const vals = Object.values(selected);
-  const count = vals.length;
-  const total = vals.reduce((s, v) => s + v.price, 0);
-  const usedSum = vals.filter(v => v.kind === "used").reduce((s, v) => s + v.price, 0);
-  const newSum = vals.filter(v => v.kind === "new").reduce((s, v) => s + v.price, 0);
-  document.getElementById("sel-count").textContent = count;
-  document.getElementById("sel-total").textContent = "$" + total.toFixed(2);
-  document.getElementById("sel-breakdown").textContent = count
-    ? `二手小计 $${usedSum.toFixed(2)} + 全新小计 $${newSum.toFixed(2)}（未含加州税 ~10.25%）`
-    : "勾选上面任意二手或全新条目，自动帮你算总价并本地保存";
+function updateStats(items) {
+  const todo = items.filter(x => x.status === "todo");
+  const pending = items.filter(x => x.status === "pending");
+  const done = items.filter(x => x.status === "done");
+  const dailyRem = items
+    .filter(x => x.status !== "done" && !x.isMajor)
+    .reduce((s, x) => s + (Number(x.estPrice) || 0), 0);
+
+  document.getElementById("stat-todo").textContent = todo.length;
+  document.getElementById("stat-pending").textContent = pending.length;
+  document.getElementById("stat-done").textContent = done.length;
+  document.getElementById("stat-budget").textContent = "$" + Math.round(dailyRem);
+  const pct = items.length ? Math.round((done.length / items.length) * 100) : 0;
+  document.getElementById("prog-fill").style.width = pct + "%";
 }
 
-document.querySelectorAll(".filter-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    render(btn.dataset.filter);
+function render() {
+  const all = getAllItems();
+  updateStats(all);
+  const root = document.getElementById("list-root");
+
+  if (currentView === "channel") {
+    const order = ["amazon", "target", "ikea", "xhs", "ebike"];
+    root.innerHTML = order.map(ch => {
+      const list = all.filter(x => x.channel === ch);
+      if (!list.length) return "";
+      const remCount = list.filter(x => x.status !== "done").length;
+      const meta = CHANNEL_META[ch];
+      return `
+        <div class="group-head">
+          <h2>${meta.label}</h2>
+          <span>还剩 ${remCount} / ${list.length} 件未完成 · ${meta.desc}</span>
+        </div>
+        ${list.map(renderCard).join("")}
+      `;
+    }).join("");
+    return;
+  }
+
+  let filtered = all;
+  if (currentView === "todo") filtered = all.filter(x => x.status === "todo");
+  else if (currentView === "pending") filtered = all.filter(x => x.status === "pending");
+  else if (currentView === "done") filtered = all.filter(x => x.status === "done");
+  else if (currentView === "ebike") filtered = all.filter(x => x.channel === "ebike");
+
+  if (!filtered.length) {
+    root.innerHTML = `<div class="empty-state">当前分类下没有物品 🎉</div>`;
+    return;
+  }
+
+  // Sort: todo first, pending second, done last
+  const rank = { todo: 0, pending: 1, done: 2 };
+  filtered.sort((a, b) => rank[a.status] - rank[b.status]);
+  root.innerHTML = filtered.map(renderCard).join("");
+}
+
+// Events
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => setView(btn.dataset.view));
+});
+
+const addForm = document.getElementById("add-form");
+document.getElementById("toggle-add-btn").addEventListener("click", () => {
+  addForm.classList.toggle("open");
+  if (addForm.classList.contains("open")) document.getElementById("f-name").focus();
+});
+document.getElementById("cancel-add-btn").addEventListener("click", () => {
+  addForm.classList.remove("open");
+});
+document.getElementById("save-add-btn").addEventListener("click", () => {
+  const name = document.getElementById("f-name").value.trim();
+  if (!name) return alert("请先填物品名称");
+  const price = parseFloat(document.getElementById("f-price").value) || 0;
+  const channel = document.getElementById("f-channel").value;
+  const where = document.getElementById("f-where").value.trim() || CHANNEL_META[channel].label;
+  const how = document.getElementById("f-how").value.trim() || "按需购买";
+  customItems.push({
+    id: "custom_" + Date.now(),
+    custom: true,
+    name,
+    defaultStatus: "todo",
+    priority: "week",
+    priorityLabel: "自添待买",
+    channel,
+    estPrice: price,
+    priceLabel: price ? "$" + price : "待定",
+    where,
+    how,
+    links: [],
+    alts: []
   });
+  saveState();
+  ["f-name", "f-price", "f-where", "f-how"].forEach(id => document.getElementById(id).value = "");
+  addForm.classList.remove("open");
+  render();
 });
 
-document.getElementById("clear-btn").addEventListener("click", () => {
-  selected = {};
-  save();
-  const active = document.querySelector(".filter-btn.active").dataset.filter;
-  render(active);
-  updateCart();
-});
-
-render("all");
-updateCart();
+render();
 </script>
 </body>
 </html>
