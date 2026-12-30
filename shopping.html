@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#003262" />
+  <title>Berkeley 置办比价清单 · 小红书二手 vs 真实全新价</title>
+  <style>
+    :root {
+      --blue: #003262;
+      --blue-mid: #1a4b7c;
+      --gold: #fdb515;
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #16212f;
+      --muted: #5a6778;
+      --border: #e3e9f0;
+      --green: #0f7b4b;
+      --green-bg: #e9f7f0;
+      --red: #c23030;
+      --red-bg: #fdeeee;
+      --amber: #9c5b00;
+      --amber-bg: #fff4df;
+      --purple: #6b21a8;
+      --purple-bg: #f3e8ff;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 28, 46, 0.05);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 0%, #0e4a82 100%);
+      color: #fff;
+      padding: calc(18px + env(safe-area-inset-top)) 16px 20px;
+    }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.16);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(253,181,21,0.2);
+      color: var(--gold);
+      border: 1px solid rgba(253,181,21,0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
+    .hero p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.88); }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 14px; }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    /* Info Box */
+    .store-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .store-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12.2px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .store-chip strong { display: block; color: var(--blue); font-size: 13px; }
+    .store-chip span { color: var(--muted); }
+
+    /* Category Card */
+    .cat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .cat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #eef2f6;
+      padding-bottom: 10px;
+    }
+    .cat-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--blue); }
+    .cat-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+    .verdict {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .v-used { background: var(--green-bg); color: var(--green); }
+    .v-new { background: #e8f1fa; color: var(--blue); }
+    .v-both { background: var(--amber-bg); color: var(--amber); }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 680px) {
+      .cols { grid-template-columns: 1fr; }
+    }
+    .col-box {
+      background: #f9fbfd;
+      border: 1px solid #e7edf4;
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .col-box h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Item Row */
+    .item-row {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e5ecf3;
+      font-size: 13px;
+    }
+    .item-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .item-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .item-main { flex: 1; min-width: 0; }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .item-name { font-weight: 700; color: var(--text); }
+    .item-price { font-weight: 800; color: var(--blue); white-space: nowrap; font-size: 14px; }
+    .item-price.deal { color: var(--green); }
+    .item-price.warn { color: var(--red); }
+    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: #edf2f7;
+      color: #3a4a5e;
+    }
+    .tag-hot { background: var(--red-bg); color: var(--red); }
+    .tag-94709 { background: var(--purple-bg); color: var(--purple); }
+    .tag-ok { background: var(--green-bg); color: var(--green); }
+    .tag-ocr { background: var(--amber-bg); color: var(--amber); }
+
+    .item-link {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue-mid);
+      text-decoration: none;
+    }
+    .item-link:hover { text-decoration: underline; }
+
+    .note-box {
+      margin-top: 10px;
+      background: #fff9eb;
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: #5c3c00;
+    }
+
+    /* Sticky Cart Footer */
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      z-index: 999;
+    }
+    .cart-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .cart-total { font-size: 14px; font-weight: 700; color: var(--text); }
+    .cart-total strong { font-size: 19px; color: var(--blue); }
+    .cart-sub { font-size: 11.5px; color: var(--muted); }
+    .btn-clear {
+      border: 1px solid var(--border);
+      background: #f4f7fa;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="top-bar">
+      <a class="back-link" href="./index.html">← 返回落地手册</a>
+      <span class="badge">全真数据 · 2026-12-30 实抓</span>
+    </div>
+    <h1>Berkeley 置办全真比价清单</h1>
+    <p>小红书近 3 周实抓（含评论区已出核验 + 图片 OCR 提取价） vs Amazon / Target / IKEA / Daiso 实时官网标价（零经验估算）</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Local physical stores quick links -->
+  <div class="store-strip">
+    <a class="store-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Target+2187+Shattuck+Ave+Berkeley+CA">
+      <strong>🎯 Target（步行即达）</strong>
+      <span>2187 Shattuck · 紧挨 Chase · 8:00–22:00</span>
+    </a>
+    <a class="store-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Goodwill+2058+University+Ave+Berkeley+CA">
+      <strong>♻️ Goodwill 二手店</strong>
+      <span>2058 University · 步行即达 · 9:00–21:00</span>
+    </a>
+    <a class="store-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=IKEA+4400+Shellmound+St+Emeryville+CA">
+      <strong>🪑 IKEA Emeryville</strong>
+      <span>4400 Shellmound · 车程10分钟 · 10:00–21:00</span>
+    </a>
+    <a class="store-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Daiso+5719+Christie+Ave+Emeryville+CA">
+      <strong>🇯🇵 Daiso 大创</strong>
+      <span>5719 Christie · IKEA旁步行5分 · 日用小件</span>
+    </a>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar" id="filters">
+    <button class="filter-btn active" data-filter="all">全部品类 (12)</button>
+    <button class="filter-btn" data-filter="used">🔥 强烈建议淘二手</button>
+    <button class="filter-btn" data-filter="new">🛒 直接买全新更值</button>
+    <button class="filter-btn" data-filter="94709">📍 同邮编 94709 闲置</button>
+    <button class="filter-btn" data-filter="urgent">⏰ 12/30–31 急出</button>
+  </div>
+
+  <div id="catalog"></div>
+
+</main>
+
+<div class="cart-bar">
+  <div class="cart-inner">
+    <div>
+      <div class="cart-total">已勾选 <span id="sel-count">0</span> 件 · 预算合计 <strong id="sel-total">$0.00</strong></div>
+      <div class="cart-sub" id="sel-breakdown">勾选上面任意二手或全新条目，自动帮你算总价并本地保存</div>
+    </div>
+    <button class="btn-clear" id="clear-btn">清空勾选</button>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  {
+    id: "monitor",
+    num: "1",
+    title: "🖥️ 显示器（差价最大，最值得二手）",
+    meta: "二手 $20–$100 vs 全新 $79.97–$179.99 · 5 月走前原价转手几乎零折旧",
+    verdict: "强烈建议淘二手",
+    verdictType: "used",
+    tags: ["used"],
+    used: [
+      {
+        id: "u_mon_1",
+        name: "GIGABYTE 24.5\" IPS 240Hz 1ms（原装盒在）",
+        price: 50,
+        priceClass: "deal",
+        sub: "@忒修斯之船 · 伯克利自取 · 12/17 发（2026年8月购入，原价$100）",
+        badges: [["OCR核实型号", "ocr"], ["评论区无已出", "ok"]],
+        url: "https://www.xiaohongshu.com/explore/6b23a482000000002903ca55?xsec_token=ABtwO-qB33bo4cANkhcQNbvOB_KhfOqEUPu2FVz-X3fTw=&xsec_source=pc_search"
+      },
+      {
+        id: "u_mon_2",
+        name: "Hanns.spree 23\" 显示屏 + 送连接线",
+        price: 20,
+        priceClass: "deal",
+        sub: "@一颗酪梨 · 94704 自取 · 12/23 发 · 评论区未售出",
+        badges: [["94704", "ok"], ["极低价", "ok"]],
+        url: "https://www.xiaohongshu.com/explore/6b2b6d9d000000000a03cd18?xsec_token=ABWeao--Sqg0YXf3Ejqe1h-gCH4Bmj750lVPJyJ3w680w=&xsec_source=pc_search"
+      },
+      {
+        id: "u_mon_3",
+        name: "Acer 宏碁 1080p 60Hz + HDMI 线（可刀）",
+        price: 50,
+        sub: "@落日飞车 · 94704 Trader Joe's/Downtown 面交 · 12/07 发",
+        badges: [["评论区确认在", "ok"], ["94704", "ok"]],
+        url: "https://www.xiaohongshu.com/explore/6b15e13e0000000009014a1c?xsec_token=AB4MD9wbMhffwwCmpdQlVWJ9x_lcr4cMTVc7AodaTLcc4=&xsec_source=pc_search"
+      },
+      {
+        id: "u_mon_4",
+        name: "LG 27\" IPS 1080p 75Hz (27MN60T-W) 包送上门",
+        price: 79,
+        sub: "@momo · 伯克利免费送货上门 · 12/16 发 · 另有一台 XGaming 27\" 2K 165Hz ($99)",
+        badges: [["免费送货上门", "ok"]],
+        url: "https://www.xiaohongshu.com/explore/6b21a26a000000001f020400?xsec_token=ABcQiy1LxPY60Cu7OktuIBD0IztlWyS53RBR8-yWkSzXg=&xsec_source=pc_search"
+      },
+      {
+        id: "u_mon_5",
+        name: "AOC 32\" 2K 180Hz 曲面屏 CQ32G4VE（可刀）",
+        price: 100,
+        priceClass: "deal",
+        sub: "@Oskar Schwarzkopf · 94704 Downtown 面交 · 12/21 发（8月买，Amazon现价$179.99）",
+        badges: [["2K高刷", "ocr"], ["94704", "ok"]],
+        url: "https://www.xiaohongshu.com/explore/6b28bfb10000000025039763?xsec_token=ABlT3-98YbWwgiunolOp-xcwWVmOQ0zjdPXPR-HdpzOiA=&xsec_source=pc_search"
+      }
+    ],
+    retail: [
+      {
+        id: "n_mon_1",
+        name: "Amazon Basics 24\" FHD 100Hz 显示器",
+        price: 79.97,
+        sub: "Amazon 实时在售全新价（含税约 $88）",
+        url: "https://www.amazon.com/s?k=Amazon+Basics+24+inch+100Hz+monitor"
+      },
+      {
+        id: "n_mon_2",
+        name: "Amzfast 24\" 160Hz 显示器",
+        price: 84.98,
+        sub: "Amazon 实时在售全新价",
+        url: "https://www.amazon.com/s?k=Amzfast+24+inch+160Hz+monitor"
+      },
+      {
+        id: "n_mon_3",
+        name: "KTC 24\" 100Hz FHD 显示器",
+        price: 89.99,
+        sub: "Amazon 实时在售全新价",
+        url: "https://www.amazon.com/s?k=KTC+24+inch+100Hz+monitor"
+      },
+      {
+        id: "n_mon_4",
+        name: "Amazon Basics 27\" FHD 100Hz IPS",
+        price: 159.18,
+        sub: "Amazon 实时在售全新价（对比二手 LG 27\" $79 / AOC 32\" 2K $100）",
+        url: "https://www.amazon.com/s?k=Amazon+Basics+27+inch+100Hz+IPS+monitor"
+      }
+    ],
+    note: "如果书桌放得下，优先私信问 $50 的 GIGABYTE 24.5\" 240Hz、$79 包送货的 LG 27\"、或 $100 的 AOC 32\" 2K；只想极低预算外接看代码，$20 的 23\" 屏直接闭眼冲。"
+  },
+
+  {
+    id: "hotpot",
+    num: "2",
+    title: "🍲 涮火锅小电锅",
+    meta: "二手全新美标 $10 vs Amazon 全新 $14.99–$27.99",
+    verdict: "优先收 $10 全新转手",
+    verdictType: "used",
+    tags: ["used", "urgent"],
+    used: [
+      {
+        id: "u_pot_1",
+        name: "自热插电蒸煮锅（全新·美标）",
+        price: 10,
+        priceClass: "deal",
+        sub: "@南宫紫 · 94704 自提 · 12/30 晚前急出 · 三编核实烧水壶/不粘锅已出，此锅未标已出！",
+        badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"], ["全新美标", "ok"]],
+        url: "https://www.xiaohongshu.com/explore/6b344fb900000000130080d0?xsec_token=ABwljQYYQqjXxAZLvi8-bL-9o8QJop7oco19T-9WY4ZbY=&xsec_source=pc_search"
+      }
+    ],
+    retail: [
+      {
+        id: "n_pot_1",
+        name: "Tcwhniev 1.8L 450W 宿舍不粘电煮锅 (110V)",
+        price: 14.99,
+        sub: "Amazon 实时价 · 单层陶瓷釉不粘，适合 1–2 人涮锅煮面",
+        url: "https://www.amazon.com/Electric-Heating-Protection-Nonstick-Portable/dp/B0FJRVNDB9"
+      },
+      {
+        id: "n_pot_2",
+        name: "Ksalinameslon 2.0L 双档带蒸笼不锈钢电锅",
+        price: 19.90,
+        sub: "Amazon 实时价 · 2L 容量更适合涮火锅",
+        url: "https://www.amazon.com/dp/B0DK79W63X"
+      },
+      {
+        id: "n_pot_3",
+        name: "Dezin 1.6L 经典宿舍双档电煮锅 (4400+好评)",
+        price: 27.99,
+        sub: "Amazon 爆款实时价",
+        url: "https://www.amazon.com/s?k=Dezin+1.6L+electric+hot+pot"
+      },
+      {
+        id: "n_pot_4",
+        name: "Dezin 5L 鸳鸯大火锅 (1350W 可拆洗)",
+        price: 69.99,
+        sub: "Amazon 实时价（适合多人请朋友吃火锅）",
+        url: "https://www.amazon.com/Electric-Dual-Flavor-Nonstick-Multi-Power-Gathering/dp/B0CNQPXZ79"
+      }
+    ],
+    note: "@南宫紫今天 12/30 晚前急出那台「全新美标插电蒸煮锅 $10」如果还在直接拿下（顺手还能 $10 收她台灯、$5 收衣架）；没抢到直接 Amazon $14.99–$19.90 买新，1–2 天送到。"
+  },
+
+  {
+    id: "airfryer",
+    num: "3",
+    title: "🍟 空气炸锅",
+    meta: "小红书二手 $35（含专用油纸） vs Target 全新 $44.99 / Amazon 大牌 $54.99–$89.99",
+    verdict: "可砍价收二手或买 Target $44.99",
+    verdictType: "both",
+    tags: ["both", "urgent"],
+    used: [
+      {
+        id: "u_af_1",
+        name: "空气炸锅 + 专用油纸（94704 自取）",
+        price: 35,
+        sub: "@Twyla_🦌 · 94704 · 12/31 下午5点前自取 · 12/30 刚发，可打包砍价",
+        badges: [["12/31截止", "hot"], ["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b346511000000002a004ebd?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xOqSTW55IdBuL0HerVt_ic=&xsec_source=pc_search"
+      }
+    ],
+    retail: [
+      {
+        id: "n_af_1",
+        name: "Chefman TurboFry 3.5 Qt 4合1 空气炸锅",
+        price: 44.99,
+        sub: "Target 实时标价（Downtown Target 2187 Shattuck 可直接看现货）",
+        url: "https://www.target.com/p/chefman-turbofry-3-5-qt-4-in-1-air-fryer-450-f-max-temp-with-nonstick-basket/-/A-1011142641"
+      },
+      {
+        id: "n_af_2",
+        name: "Chefman TurboFry Touch 4 Qt 带可视窗",
+        price: 54.99,
+        sub: "Amazon 实时标价（4.6★）",
+        url: "https://www.amazon.com/s?k=Chefman+TurboFry+Touch+4+Quart+window"
+      },
+      {
+        id: "n_af_3",
+        name: "Cuisinart 4.5 Qt 空气炸锅",
+        price: 64.99,
+        sub: "Target 实时标价（4.8★，带可视窗）",
+        url: "https://www.target.com/p/cuisinart-4-5qt-plastic-quart-air-fryer/-/A-1015738191"
+      },
+      {
+        id: "n_af_4",
+        name: "Ninja AF101 4 Qt / COSORI Lite 4 Qt",
+        price: 89.99,
+        sub: "Amazon 实时标价（主流大牌）",
+        url: "https://www.amazon.com/s?k=Ninja+AF101+4+quart+air+fryer"
+      }
+    ],
+    note: "对比真相：@Twyla_🦌 二手 $35 只比 Target 全新 Chefman 3.5Qt ($44.99) 便宜 $10。先问她型号和容量——如果是 Ninja/COSORI 大牌或能砍到 $25–$28 才划算，否则直接买 Target $44.99 全新更干净！"
+  },
+
+  {
+    id: "lamp",
+    num: "4",
+    title: "💡 台灯（同邮编 94709 一堆 $4–$7！）",
+    meta: "同邮编 94709 二手 $4–$10 vs Amazon $12.34–$15.99 / IKEA $24.99",
+    verdict: "强烈建议 94709 走路收二手",
+    verdictType: "used",
+    tags: ["used", "94709", "urgent"],
+    used: [
+      {
+        id: "u_lamp_1",
+        name: "台灯 白色 $4 / 黑色 $5（就在 94709！）",
+        price: 4,
+        priceClass: "deal",
+        sub: "@momo（躺平版 · 94709 · 12/16 发 · 同帖还有垃圾袋$1、海绵$1、炒锅$4",
+        badges: [["同邮编94709", "94709"], ["极便宜", "ok"]],
+        url: "https://www.xiaohongshu.com/explore/6b21e54d000000000401b848?xsec_token=ABcQiy1LxPY60Cu7OktuIBDwVo3ZX0BrXodxRhVhcT5Bw=&xsec_source=pc_search"
+      },
+      {
+        id: "u_lamp_2",
+        name: "白光高亮台灯（就在 94709，评论区确认在！）",
+        price: 5,
+        priceClass: "deal",
+        sub: "@MOMO · 94709 · 12/20 发 · 12月和1月均可自提",
+        badges: [["同邮编94709", "94709"], ["评论区确认在", "ok"]],
+        url: "https://www.xiaohongshu.com/explore/6b26c3560000000004037800?xsec_token=ABKnzkXrEfjGjUkY2pEmZNDSYwYTw79-GMXufCj4aaU34=&xsec_source=pc_search"
+      },
+      {
+        id: "u_lamp_3",
+        name: "可调节颜色台灯 $7 / 立灯 $3（94709）",
+        price: 7,
+        sub: "@艾咪 · 94709 · 12/07 发",
+        badges: [["同邮编94709", "94709"], ["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b15dd22000000001f020400?xsec_token=AB4MD9wbMhffwwCmpdQlVWJ33fRCeg4I_sTBe86OK-A-M=&xsec_source=pc_search"
+      },
+      {
+        id: "u_lamp_4",
+        name: "美标可自由调节夹子书桌台灯",
+        price: 10,
+        sub: "@南宫紫 · 94704 · 12/30 晚前急出（可打包小电锅一起砍价）",
+        badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b344fb900000000130080d0?xsec_token=ABwljQYYQqjXxAZLvi8-bL-9o8QJop7oco19T-9WY4ZbY=&xsec_source=pc_search"
+      },
+      {
+        id: "u_lamp_5",
+        name: "全新宜家北美留子落地神灯（94709）",
+        price: 13,
+        sub: "@dolami · 94709 · 12/11 发",
+        badges: [["同邮编94709", "94709"], ["落地灯", "ok"]],
+        url: "https://www.xiaohongshu.com/explore/6b1af058000000000c00cc77?xsec_token=ABVpZ1jKLHvztwe8Gg8jXQ_Cd3Rj1GSloQ6Eg_XKu7CCI=&xsec_source=pc_search"
+      }
+    ],
+    retail: [
+      {
+        id: "n_lamp_1",
+        name: "MONGERY LED 夹子台灯",
+        price: 12.34,
+        sub: "Amazon 实时标价",
+        url: "https://www.amazon.com/s?k=MONGERY+clamp+desk+lamp"
+      },
+      {
+        id: "n_lamp_2",
+        name: "Best World LED 调光护眼台灯",
+        price: 15.99,
+        sub: "Amazon 实时标价",
+        url: "https://www.amazon.com/s?k=Best+World+LED+dimmable+desk+lamp"
+      },
+      {
+        id: "n_lamp_3",
+        name: "IKEA NÄVLINGE LED 工作台灯",
+        price: 24.99,
+        sub: "IKEA Emeryville 官方实时标价（黑/白）",
+        url: "https://www.ikea.com/us/en/p/naevlinge-led-work-lamp-black-40404914"
+      }
+    ],
+    note: "94709 走几分钟就有一堆 $4–$7 的台灯，直接约 @MOMO ($5) 或 @momo躺平版 ($4)，比 IKEA $24.99 省 $20。"
+  },
+
+  {
+    id: "kettle",
+    num: "5",
+    title: "🫖 电热水壶",
+    meta: "二手 $5–$15 vs Amazon 304不锈钢全新 $19.99 / Target $22.95",
+    verdict: "$5–$10 可收，超过 $12 买全新",
+    verdictType: "both",
+    tags: ["both", "urgent"],
+    used: [
+      {
+        id: "u_ket_1",
+        name: "电热水壶（买就送衣架！）",
+        price: 5,
+        priceClass: "deal",
+        sub: "@焦糖不叮 · 伯克利楼下自取 · 12/30 前急出",
+        badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search"
+      },
+      {
+        id: "u_ket_2",
+        name: "热水壶（94703 · 12/31 前清空）",
+        price: 10,
+        sub: "@momo · 94703 · 同帖还有衣架 5个$1、排插+转换器 $5",
+        badges: [["12/31截止", "hot"]],
+        url: "https://www.xiaohongshu.com/explore/6b321265000000000f02b677?xsec_token=AB-RX2EPI2KN9gkR9Iwd0DYiUVQNoHD52f7oc3njkzq3k=&xsec_source=pc_search"
+      },
+      {
+        id: "u_ket_3",
+        name: "烧水壶（94704 · 12/31 前自取）",
+        price: 15,
+        priceClass: "warn",
+        sub: "@Twyla_🦌 · 94704 · 提醒：只比全新便宜 $5，不如买新或压价",
+        badges: [["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b346511000000002a004ebd?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xOqSTW55IdBuL0HerVt_ic=&xsec_source=pc_search"
+      }
+    ],
+    retail: [
+      {
+        id: "n_ket_1",
+        name: "BOHOME 1.8L 304不锈钢电热水壶",
+        price: 19.99,
+        sub: "Amazon 实时标价",
+        url: "https://www.amazon.com/s?k=BOHOME+1.8L+stainless+steel+electric+kettle"
+      },
+      {
+        id: "n_ket_2",
+        name: "Proctor Silex 1L 电热水壶",
+        price: 22.95,
+        sub: "Target 实时标价（Downtown Target 可自提）",
+        url: "https://www.target.com/s?searchTerm=Proctor+Silex+1+Liter+Electric+Kettle"
+      },
+      {
+        id: "n_ket_3",
+        name: "COMFEE' 1.5L 双层防烫不锈钢水壶",
+        price: 26.99,
+        sub: "Amazon 实时标价",
+        url: "https://www.amazon.com/s?k=COMFEE+1.5L+double+wall+electric+kettle"
+      }
+    ],
+    note: "已帮你排除 @南宫紫 的热水壶（她三编已标明已出）。$5 的 @焦糖不叮 划算，如果买不到或介意二手水垢，直接 Amazon $19.99 买全新 304 不锈钢。"
+  },
+
+  {
+    id: "tableware",
+    num: "6",
+    title: "🥣 小餐具（碗/盘/勺/筷）",
+    meta: "二手 $2–$3/件 vs IKEA 全新钢化玻璃碗盘 $1.00/个！",
+    verdict: "IKEA $1 全新吊打二手！",
+    verdictType: "new",
+    tags: ["new", "urgent"],
+    used: [
+      {
+        id: "u_tab_1",
+        name: "陶瓷碗 4个 ($2/个) · 调料小碗 8个 ($8)",
+        price: 2,
+        sub: "@Twyla_🦌 · 94704 · 12/31 前自取，可单出",
+        badges: [["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b346511000000002a004ebd?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xOqSTW55IdBuL0HerVt_ic=&xsec_source=pc_search"
+      },
+      {
+        id: "u_tab_2",
+        name: "IKEA 碗/盘/带盖泡面碗 全 $3/件",
+        price: 3,
+        sub: "@焦糖不叮 · 12/30 前自取",
+        badges: [["图片OCR提取价", "ocr"], ["今日急出", "hot"]],
+        url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search"
+      },
+      {
+        id: "u_tab_3",
+        name: "骨瓷碗盘+量杯+骨瓷汤勺+小汤勺 全套打包",
+        price: 15,
+        sub: "@南宫紫 · 94704 · 12/30 晚前（单件厨具 $2 起）",
+        badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b344fb900000000130080d0?xsec_token=ABwljQYYQqjXxAZLvi8-bL-9o8QJop7oco19T-9WY4ZbY=&xsec_source=pc_search"
+      }
+    ],
+    retail: [
+      {
+        id: "n_tab_1",
+        name: "IKEA OFTAST 6\"饭碗 / 8\"深盘 / 9.75\"餐盘（可微波）",
+        price: 1.00,
+        priceClass: "deal",
+        sub: "IKEA Emeryville 官方实时价：$1.00/个！（9\"大汤碗 $2.49）比小红书二手还便宜！",
+        url: "https://www.ikea.com/us/en/cat/oftast-series-34711/"
+      },
+      {
+        id: "n_tab_2",
+        name: "Daiso 大创（筷子/勺子/小碟/保鲜盒）",
+        price: 1.75,
+        priceClass: "deal",
+        sub: "Emeryville Daiso（5719 Christie Ave，IKEA 旁）日系餐具主流单价 $1.75–$2.25",
+        url: "https://daisous.com/"
+      }
+    ],
+    note: "实锤比价反转：小红书二手碗盘卖 $2–$3/个，而 IKEA Emeryville 门店全新可微波钢化玻璃碗/盘才 $1.00/个！去一趟 Emeryville 把 IKEA 碗盘 + Daiso 筷子勺子 + 被子衣架一次全买齐最省钱。"
+  },
+
+  {
+    id: "hangers",
+    num: "7",
+    title: "🧥 很多衣架",
+    meta: "Target 50个全新 $8.00 ($0.16/个) · IKEA 10个 $2.49 · 小红书买东西顺带送",
+    verdict: "直接 Target $8 买 50 个最便宜",
+    verdictType: "new",
+    tags: ["new", "94709", "urgent"],
+    used: [
+      {
+        id: "u_han_1",
+        name: "衣架 5 个 $1（$0.20/个）",
+        price: 1,
+        sub: "@momo · 94703 · 12/31 前（单价高于 Target 全新 $0.16/个）",
+        badges: [["12/31截止", "hot"]],
+        url: "https://www.xiaohongshu.com/explore/6b321265000000000f02b677?xsec_token=AB-RX2EPI2KN9gkR9Iwd0DYiUVQNoHD52f7oc3njkzq3k=&xsec_source=pc_search"
+      },
+      {
+        id: "u_han_2",
+        name: "衣架 ×18（$0.28/个）",
+        price: 5,
+        sub: "@南宫紫 · 94704 · 12/30 晚前（建议只做打包赠品，别单买）",
+        badges: [["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b344fb900000000130080d0?xsec_token=ABwljQYYQqjXxAZLvi8-bL-9o8QJop7oco19T-9WY4ZbY=&xsec_source=pc_search"
+      },
+      {
+        id: "u_han_3",
+        name: "买其他闲置免费送衣架",
+        price: 0,
+        priceClass: "deal",
+        sub: "@焦糖不叮（12/30 前，买即送衣架）· 另 @QwQ（94709）也有衣架出",
+        badges: [["免费赠品", "ok"], ["同邮编94709", "94709"]],
+        url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search"
+      }
+    ],
+    retail: [
+      {
+        id: "n_han_1",
+        name: "Target Brightroom 塑料衣架 50 个装（黑）",
+        price: 8.00,
+        priceClass: "deal",
+        sub: "Target 实时标价：$0.16/个！就在 Downtown 2187 Shattuck",
+        url: "https://www.target.com/s?searchTerm=Brightroom+50pk+plastic+hangers"
+      },
+      {
+        id: "n_han_2",
+        name: "IKEA SPRUTTIG 黑色衣架 10 个装",
+        price: 2.49,
+        sub: "IKEA Emeryville 官方实时价（买 30 个共 $7.47）",
+        url: "https://www.ikea.com/us/en/p/spruttig-hanger-black-20317079/"
+      }
+    ],
+    note: "又一个比价反转：二手衣架 $0.20–$0.28/个反而比 Target 全新 50 个 $8.00 ($0.16/个) 贵！除非二手卖家白送，不然今天办完 Chase 银行卡顺手走 1 分钟去 Target 拎一捆走。"
+  },
+
+  {
+    id: "pillow",
+    num: "8",
+    title: "😴 梦百合（MLILY）枕头",
+    meta: "建议全新 · Amazon 美国官方有现货 $35.82 – $39.99",
+    verdict: "Amazon 全新直邮",
+    verdictType: "new",
+    tags: ["new"],
+    used: [
+      {
+        id: "u_pil_1",
+        name: "（仅参考，不建议二手）94709 二手枕头",
+        price: 5,
+        sub: "@MOMO · 94709 · 贴身寝具仍强烈建议买全新梦百合",
+        badges: [["同邮编94709", "94709"]],
+        url: "https://www.xiaohongshu.com/explore/6b26c3560000000004037800?xsec_token=ABKnzkXrEfjGjUkY2pEmZNDSYwYTw79-GMXufCj4aaU34=&xsec_source=pc_search"
+      }
+    ],
+    retail: [
+      {
+        id: "n_pil_1",
+        name: "MLILY 梦百合 Cervical Neck 护颈记忆棉枕 (30\"×16\")",
+        price: 39.62,
+        priceClass: "deal",
+        sub: "Amazon 实时标价 · 人体工学护颈款，可拆洗芦荟枕套",
+        url: "https://www.amazon.com/MLILY-Sleeper-Cervical-Infused-Friendly/dp/B00G2FV48Y"
+      },
+      {
+        id: "n_pil_2",
+        name: "MLILY 梦百合 Harmony 冰丝凉感碎记忆棉 Queen (29\"×17\")",
+        price: 39.00,
+        sub: "Amazon 实时标价 · 软硬可调",
+        url: "https://www.amazon.com/MLILY-Harmony-Performance-Shredded-Adjustable/dp/B07QPMTSZB"
+      },
+      {
+        id: "n_pil_3",
+        name: "MLILY 梦百合 Standard 碎记忆棉标准款 (26\"×18\")",
+        price: 39.99,
+        sub: "Amazon 实时标价",
+        url: "https://www.amazon.com/Bamboo-Fiber-Shredded-Removable-Washable-Shapeable/dp/B08Y12TK6T"
+      }
+    ],
+    note: "美国 Amazon 官方直营就有梦百合（MLILY），不用找代购！30\"×16\" 护颈款 $39.62 和 Harmony 款 $39.00 都是现货直寄 1815 Arch。"
+  },
+
+  {
+    id: "comforter",
+    num: "9",
+    title: "🛏️ 被子（一厚一薄 · 你已有床笠只需买被子）",
+    meta: "建议全新 · Amazon Twin XL $24.99–$37.99 / IKEA $39.99–$54.99",
+    verdict: "买全新 Comforter（免套被套）",
+    verdictType: "new",
+    tags: ["new", "urgent"],
+    used: [
+      {
+        id: "u_com_1",
+        name: "薄被（粉色碎花 / 绿米双色，私信议价）",
+        price: 10,
+        sub: "@焦糖不叮 · 12/30 前急出 · 贴身被褥建议优先买全新",
+        badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search"
+      }
+    ],
+    retail: [
+      {
+        id: "n_com_1",
+        name: "Utopia Bedding Twin XL 被子 (68\"×92\" · 薄/四季款)",
+        price: 24.99,
+        priceClass: "deal",
+        sub: "Amazon 实时标价（18,000+ 评价 4.6★，可直接盖或塞被套）",
+        url: "https://www.amazon.com/Utopia-Bedding-Alternative-Comforter-Washable/dp/B0CTTR2NB4"
+      },
+      {
+        id: "n_com_2",
+        name: "Linenspa All-Season Twin XL 300GSM 加厚四季被",
+        price: 37.99,
+        sub: "Amazon 实时标价（13.3 万评价 4.5★，伯克利冬天单盖/叠盖都暖）",
+        url: "https://www.amazon.com/dp/B01GF5HNSU"
+      },
+      {
+        id: "n_com_3",
+        name: "IKEA SMÅSPORRE 薄被 Light Warm (Twin 64\"×86\")",
+        price: 39.99,
+        sub: "IKEA Emeryville 实时价（Full/Queen 86\"×86\" 为 $44.99）",
+        url: "https://www.ikea.com/us/en/p/smasporre-duvet-insert-light-warm-00457023/"
+      },
+      {
+        id: "n_com_4",
+        name: "IKEA SMÅSPORRE 厚被 Warm (Twin 64\"×86\" · 7.5 TOG)",
+        price: 49.99,
+        sub: "IKEA Emeryville 实时价（Full/Queen 为 $54.99；二合一四季子母被 $99.99）",
+        url: "https://www.ikea.com/us/en/p/smasporre-duvet-insert-warm-90457995/"
+      }
+    ],
+    note: "你的床宽约 1.2m（对应美标 Twin XL 宽度 ~1m 或 Full 宽度 1.37m）：Twin XL 被子宽 68\" (1.73m) 盖 1.2m 床完全包得住！想省钱直接 Amazon 下单 Utopia $24.99（薄）+ Linenspa 300GSM $37.99（厚），两床全新一共 $62.98；今天晚上就冷的话先去 IKEA Emeryville 或 Downtown Target 拎一床厚的回来。"
+  },
+
+  {
+    id: "powerstrip",
+    num: "10",
+    title: "🔌 排插 + 美标转换头",
+    meta: "二手 $5 vs Target $9.99 / Amazon 带防浪涌+4USB $11.99–$13.97",
+    verdict: "排插建议买全新 · 转换头可收 94709 $2",
+    verdictType: "new",
+    tags: ["new", "94709", "urgent"],
+    used: [
+      {
+        id: "u_pwr_1",
+        name: "公牛美标便携转换头（就在 94709！）",
+        price: 2,
+        priceClass: "deal",
+        sub: "@慧痴 · 94709 · 1/7 前自取 · 国内三脚电脑插头刚需",
+        badges: [["同邮编94709", "94709"], ["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b34780b000000001203ea4c?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xCJSN8dlkCSCZx3W8Yz8k0=&xsec_source=pc_search"
+      },
+      {
+        id: "u_pwr_2",
+        name: "排插 + 转换器（94703 · 12/31 前）",
+        price: 5,
+        sub: "@momo · 94703 · 另有 @QwQ (94709) 出多个飞利浦美标拖线板",
+        badges: [["12/31截止", "hot"]],
+        url: "https://www.xiaohongshu.com/explore/6b321265000000000f02b677?xsec_token=AB-RX2EPI2KN9gkR9Iwd0DYiUVQNoHD52f7oc3njkzq3k=&xsec_source=pc_search"
+      }
+    ],
+    retail: [
+      {
+        id: "n_pwr_1",
+        name: "Vivitar 3ft 排插",
+        price: 9.99,
+        sub: "Target 实时标价（Downtown Target 马上能买）",
+        url: "https://www.target.com/s?searchTerm=Vivitar+power+strip"
+      },
+      {
+        id: "n_pwr_2",
+        name: "YISHU 8口 + 4 USB 防浪涌排插",
+        price: 11.99,
+        priceClass: "deal",
+        sub: "Amazon 实时标价（比 Target 多防浪涌和 4 个 USB 口）",
+        url: "https://www.amazon.com/s?k=YISHU+surge+protector+8+outlet+4+USB"
+      },
+      {
+        id: "n_pwr_3",
+        name: "Addtam 5ft 6口+4USB ($12.99) / Amazon Basics 6口+2USB ($13.61)",
+        price: 12.99,
+        sub: "Amazon 实时标价",
+        url: "https://www.amazon.com/s?k=Addtam+surge+protector+6+outlet+4+USB"
+      }
+    ],
+    note: "用电安全为主，排插直接 Amazon $11.99–$12.99 买全新防浪涌+USB 款最省心；如果顺路找 94709 的 @慧痴 拿个 $2 公牛转换头或找 @QwQ 看飞利浦美标排插也很稳。"
+  },
+
+  {
+    id: "hairdryer",
+    num: "11",
+    title: "💨 吹风机（110V 美标）",
+    meta: "二手 $10–$25 vs Amazon 全新 Revlon 1875W $14.39–$17.60",
+    verdict: "只收 $10 普通或 $25 徕芬高速，别买 $20+ 普通二手",
+    verdictType: "both",
+    tags: ["both", "94709", "urgent"],
+    used: [
+      {
+        id: "u_hd_1",
+        name: "吹风机 + 转换插头（12/30 急出）",
+        price: 10,
+        priceClass: "deal",
+        sub: "@焦糖不叮 · 伯克利楼下自取 · 12/30 前急出（确认是否110V美标）",
+        badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search"
+      },
+      {
+        id: "u_hd_2",
+        name: "Laifen 徕芬美版高速吹风机（就在 94709！）",
+        price: 25,
+        priceClass: "deal",
+        sub: "@JyW · 94709 · 12/13 发（高配高速吹风机美版只要$25，如还在极值！）",
+        badges: [["同邮编94709", "94709"], ["图片OCR提取价", "ocr"], ["高速吹风机", "ok"]],
+        url: "https://www.xiaohongshu.com/explore/6b1e7c160000000011022f04?xsec_token=ABPcend9lIbTtb3ItY-43b_GDb5MwPJtdqXTO4Iyj0pL4=&xsec_source=pc_search"
+      },
+      {
+        id: "u_hd_3",
+        name: "普通吹风机（$20 @QwQ 94709 / $25 @momo 94703）",
+        price: 20,
+        priceClass: "warn",
+        sub: "提醒：高于 Amazon 全新 Revlon $14.98–$17.60，除非是高配款否则不划算",
+        badges: [["比全新贵⚠️", "hot"]],
+        url: "https://www.xiaohongshu.com/explore/6b2b5887000000000f031369?xsec_token=ABWeao--Sqg0YXf3Ejqe1h-r7a6mmGpL4XhcSCs7bH6N4=&xsec_source=pc_search"
+      }
+    ],
+    retail: [
+      {
+        id: "n_hd_1",
+        name: "Revlon 1875W 便携折叠 / Compact 吹风机",
+        price: 14.98,
+        priceClass: "deal",
+        sub: "Amazon 实时标价（7.8 万评价 4.6★；折叠款 $14.39）",
+        url: "https://www.amazon.com/hair-dryers/s?k=Revlon+1875W+hair+dryer"
+      },
+      {
+        id: "n_hd_2",
+        name: "Revlon 1875W Full-Size Turbo 吹风机",
+        price: 17.60,
+        sub: "Amazon 实时标价（标准全尺寸）",
+        url: "https://www.amazon.com/Revlon-Full-Size-Turbo-Dryer-Black/dp/B017BGO9FC"
+      },
+      {
+        id: "n_hd_3",
+        name: "Conair 1875W 负离子吹风机",
+        price: 22.99,
+        sub: "Amazon 实时标价（2.5 万评价 4.6★）",
+        url: "https://www.amazon.com/Conair-Dryer-Ionic-Conditioning-Chrome/dp/B003FBG88E"
+      }
+    ],
+    note: "重点避坑：如果 94709 的 @JyW 那台 $25 徕芬美版高速吹风机还在，闭眼拿下！普通二手卖 $20–$25 的直接跳过，Amazon 全新 Revlon 1875W 才 $14.98–$17.60。"
+  },
+
+  {
+    id: "extras",
+    num: "+",
+    title: "🧺 帮你发现的顺手捡漏（漏掉的刚需）",
+    meta: "洗衣篮 / 暖风机 / 浴室地垫 / 垃圾袋 / 切菜垫 · 都在这批帖子里",
+    verdict: "按需顺手打包",
+    verdictType: "both",
+    tags: ["used", "94709", "urgent"],
+    used: [
+      {
+        id: "u_ext_1",
+        name: "大号洗衣篮 $5 + 卫生纸 $2（去洗衣房刚需）",
+        price: 5,
+        sub: "@Tin ci Ho · UCB 交换生 · 12/30 晚前自提",
+        badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b34beef000000001100cfb3?xsec_token=ABwljQYYQqjXxAZLvi8-bL-95kw_qQGLlfW1fLVwHgvZA=&xsec_source=pc_search"
+      },
+      {
+        id: "u_ext_2",
+        name: "垃圾袋 $1 · 清洁海绵 $1 · 炒锅 $4（94709）",
+        price: 6,
+        sub: "@momo（躺平版 · 94709 · 顺手买 $4 台灯一起带走",
+        badges: [["同邮编94709", "94709"], ["图片OCR提取价", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b21e54d000000000401b848?xsec_token=ABcQiy1LxPY60Cu7OktuIBDwVo3ZX0BrXodxRhVhcT5Bw=&xsec_source=pc_search"
+      },
+      {
+        id: "u_ext_3",
+        name: "桌面置物架 $2/个 · 飞利浦排插等（附腾讯文档完整表）",
+        price: 2,
+        sub: "@QwQ · 94709 · 文档链接：docs.qq.com/sheet/DWk9vc0NqbGVmV1Rx",
+        badges: [["同邮编94709", "94709"]],
+        url: "https://www.xiaohongshu.com/explore/6b2b5887000000000f031369?xsec_token=ABWeao--Sqg0YXf3Ejqe1h-r7a6mmGpL4XhcSCs7bH6N4=&xsec_source=pc_search"
+      },
+      {
+        id: "u_ext_4",
+        name: "Costco Presto HeatDish 小太阳取暖器（如房间太冷）",
+        price: 40,
+        sub: "@Lanlanlal · 94610 · 12/14 发（注意先确认公寓暖气够不够及租约是否允许）",
+        badges: [["取暖器", "ocr"]],
+        url: "https://www.xiaohongshu.com/explore/6b1ef90c0000000013006823?xsec_token=ABPcend9lIbTtb3ItY-43b_JSptz9vV3Bw3oWIPpdZleQ=&xsec_source=pc_search"
+      }
+    ],
+    retail: [
+      {
+        id: "n_ext_1",
+        name: "还需补齐：浴巾/毛巾 + 拖鞋 + 洗洁精 + 空气炸锅油纸",
+        price: 25,
+        sub: "今天去 Downtown Target (2187 Shattuck) 或 Emeryville Daiso 一次性拎走",
+        url: "https://www.target.com/sl/berkeley-central/3202"
+      }
+    ],
+    note: "如果今天要约 94704 的 @南宫紫 或 @焦糖不叮（12/30 晚前截止），可以把小电锅、台灯、热水壶、衣架等顺手打包砍个整数价！"
+  }
+];
+
+const STORAGE_KEY = "berkeley_shopping_compare_v1";
+let selected = {};
+try { selected = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
+
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(selected)); } catch {}
+}
+
+function renderItem(item, kind) {
+  const checked = !!selected[item.id];
+  const badgeHtml = (item.badges || []).map(([txt, cls]) => `<span class="tag tag-${cls}">${txt}</span>`).join("");
+  const pClass = item.priceClass ? ` ${item.priceClass}` : "";
+  const linkLabel = kind === "used" ? "📕 打开小红书原帖 →" : "🛒 查看实时商品页 →";
+  return `
+    <label class="item-row">
+      <input type="checkbox" data-id="${item.id}" data-price="${item.price}" data-kind="${kind}" ${checked ? "checked" : ""} />
+      <div class="item-main">
+        <div class="item-top">
+          <span class="item-name">${item.name}</span>
+          <span class="item-price${pClass}">$${Number(item.price).toFixed(item.price % 1 === 0 ? 0 : 2)}</span>
+        </div>
+        <div class="item-sub">${item.sub}</div>
+        ${badgeHtml ? `<div class="tags">${badgeHtml}</div>` : ""}
+        <a class="item-link" target="_blank" rel="noopener" href="${item.url}" onclick="event.stopPropagation()">${linkLabel}</a>
+      </div>
+    </label>
+  `;
+}
+
+function render(filter = "all") {
+  const root = document.getElementById("catalog");
+  const list = CATEGORIES.filter(c => filter === "all" || c.tags.includes(filter));
+  root.innerHTML = list.map(c => `
+    <article class="cat-card">
+      <div class="cat-head">
+        <div>
+          <h3 class="cat-title">${c.num}. ${c.title}</h3>
+          <div class="cat-meta">${c.meta}</div>
+        </div>
+        <span class="verdict v-${c.verdictType}">${c.verdict}</span>
+      </div>
+      <div class="cols">
+        <div class="col-box">
+          <h4><span>📕 小红书实抓二手（含OCR/评论核验）</span><span>${c.used.length} 条</span></h4>
+          ${c.used.map(it => renderItem(it, "used")).join("")}
+        </div>
+        <div class="col-box">
+          <h4><span>🛒 线上/线下全新实价</span><span>${c.retail.length} 款</span></h4>
+          ${c.retail.map(it => renderItem(it, "new")).join("")}
+        </div>
+      </div>
+      <div class="note-box">💡 <strong>比价结论：</strong>${c.note}</div>
+    </article>
+  `).join("");
+
+  root.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener("change", () => {
+      if (cb.checked) {
+        selected[cb.dataset.id] = { price: parseFloat(cb.dataset.price), kind: cb.dataset.kind };
+      } else {
+        delete selected[cb.dataset.id];
+      }
+      save();
+      updateCart();
+    });
+  });
+}
+
+function updateCart() {
+  const vals = Object.values(selected);
+  const count = vals.length;
+  const total = vals.reduce((s, v) => s + v.price, 0);
+  const usedSum = vals.filter(v => v.kind === "used").reduce((s, v) => s + v.price, 0);
+  const newSum = vals.filter(v => v.kind === "new").reduce((s, v) => s + v.price, 0);
+  document.getElementById("sel-count").textContent = count;
+  document.getElementById("sel-total").textContent = "$" + total.toFixed(2);
+  document.getElementById("sel-breakdown").textContent = count
+    ? `二手小计 $${usedSum.toFixed(2)} + 全新小计 $${newSum.toFixed(2)}（未含加州税 ~10.25%）`
+    : "勾选上面任意二手或全新条目，自动帮你算总价并本地保存";
+}
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render(btn.dataset.filter);
+  });
+});
+
+document.getElementById("clear-btn").addEventListener("click", () => {
+  selected = {};
+  save();
+  const active = document.querySelector(".filter-btn.active").dataset.filter;
+  render(active);
+  updateCart();
+});
+
+render("all");
+updateCart();
+</script>
+</body>
+</html>
