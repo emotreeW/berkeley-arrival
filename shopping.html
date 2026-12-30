@@ -203,6 +203,11 @@
     .item-price { font-weight: 800; color: var(--blue); white-space: nowrap; font-size: 14px; }
     .item-price.deal { color: var(--green); }
     .item-price.warn { color: var(--red); }
+    .price-wrap { text-align: right; white-space: nowrap; }
+    .orig-price { display: block; font-size: 11px; color: var(--muted); text-decoration: line-through; font-weight: 500; }
+    .save-pill { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-top: 2px; }
+    .save-good { background: var(--green-bg); color: var(--green); }
+    .save-bad { background: var(--red-bg); color: var(--red); }
     .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
     .tag {
@@ -347,8 +352,10 @@ const CATEGORIES = [
         id: "u_mon_1",
         name: "GIGABYTE 24.5\" IPS 240Hz 1ms（原装盒在）",
         price: 50,
+        orig: 86.90,
+        origNote: "Amazon 现史低 $86.90 (均价$114 / 原$159.99)",
         priceClass: "deal",
-        sub: "@忒修斯之船 · 伯克利自取 · 12/17 发（2026年8月购入，原价$100）",
+        sub: "@忒修斯之船 · 伯克利自取 · 12/17 发（2026年8月购入，带原装盒）",
         badges: [["OCR核实型号", "ocr"], ["评论区无已出", "ok"]],
         url: "https://www.xiaohongshu.com/explore/6b23a482000000002903ca55?xsec_token=ABtwO-qB33bo4cANkhcQNbvOB_KhfOqEUPu2FVz-X3fTw=&xsec_source=pc_search"
       },
@@ -356,6 +363,8 @@ const CATEGORIES = [
         id: "u_mon_2",
         name: "Hanns.spree 23\" 显示屏 + 送连接线",
         price: 20,
+        orig: 79.97,
+        origNote: "对标 Amazon 最低 24\" 屏 $79.97",
         priceClass: "deal",
         sub: "@一颗酪梨 · 94704 自取 · 12/23 发 · 评论区未售出",
         badges: [["94704", "ok"], ["极低价", "ok"]],
@@ -365,6 +374,8 @@ const CATEGORIES = [
         id: "u_mon_3",
         name: "Acer 宏碁 1080p 60Hz + HDMI 线（可刀）",
         price: 50,
+        orig: 79.97,
+        origNote: "对标 Amazon 24\" 100Hz $79.97",
         sub: "@落日飞车 · 94704 Trader Joe's/Downtown 面交 · 12/07 发",
         badges: [["评论区确认在", "ok"], ["94704", "ok"]],
         url: "https://www.xiaohongshu.com/explore/6b15e13e0000000009014a1c?xsec_token=AB4MD9wbMhffwwCmpdQlVWJ9x_lcr4cMTVc7AodaTLcc4=&xsec_source=pc_search"
@@ -373,7 +384,10 @@ const CATEGORIES = [
         id: "u_mon_4",
         name: "LG 27\" IPS 1080p 75Hz (27MN60T-W) 包送上门",
         price: 79,
-        sub: "@momo · 伯克利免费送货上门 · 12/16 发 · 另有一台 XGaming 27\" 2K 165Hz ($99)",
+        orig: 209.99,
+        origNote: "历史原价 $209.99（同帖另有 XGaming 27\" 2K 原$189.99→$99）",
+        priceClass: "deal",
+        sub: "@momo · 伯克利免费送货上门 · 12/16 发",
         badges: [["免费送货上门", "ok"]],
         url: "https://www.xiaohongshu.com/explore/6b21a26a000000001f020400?xsec_token=ABcQiy1LxPY60Cu7OktuIBD0IztlWyS53RBR8-yWkSzXg=&xsec_source=pc_search"
       },
@@ -381,8 +395,10 @@ const CATEGORIES = [
         id: "u_mon_5",
         name: "AOC 32\" 2K 180Hz 曲面屏 CQ32G4VE（可刀）",
         price: 100,
+        orig: 179.99,
+        origNote: "Amazon 实时在售价 $179.99",
         priceClass: "deal",
-        sub: "@Oskar Schwarzkopf · 94704 Downtown 面交 · 12/21 发（8月买，Amazon现价$179.99）",
+        sub: "@Oskar Schwarzkopf · 94704 Downtown 面交 · 12/21 发（8月新买）",
         badges: [["2K高刷", "ocr"], ["94704", "ok"]],
         url: "https://www.xiaohongshu.com/explore/6b28bfb10000000025039763?xsec_token=ABlT3-98YbWwgiunolOp-xcwWVmOQ0zjdPXPR-HdpzOiA=&xsec_source=pc_search"
       }
@@ -433,6 +449,8 @@ const CATEGORIES = [
         id: "u_pot_1",
         name: "自热插电蒸煮锅（全新·美标）",
         price: 10,
+        orig: 19.90,
+        origNote: "对标 Amazon 同类带蒸笼 2L 电锅 $19.90 (最低单层 $14.99)",
         priceClass: "deal",
         sub: "@南宫紫 · 94704 自提 · 12/30 晚前急出 · 三编核实烧水壶/不粘锅已出，此锅未标已出！",
         badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"], ["全新美标", "ok"]],
@@ -485,6 +503,8 @@ const CATEGORIES = [
         id: "u_af_1",
         name: "空气炸锅 + 专用油纸（94704 自取）",
         price: 35,
+        orig: 44.99,
+        origNote: "对标 Target 全新 Chefman 3.5Qt $44.99（若为 Ninja/COSORI 原价 $89.99）",
         sub: "@Twyla_🦌 · 94704 · 12/31 下午5点前自取 · 12/30 刚发，可打包砍价",
         badges: [["12/31截止", "hot"], ["图片OCR提取价", "ocr"]],
         url: "https://www.xiaohongshu.com/explore/6b346511000000002a004ebd?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xOqSTW55IdBuL0HerVt_ic=&xsec_source=pc_search"
@@ -536,6 +556,8 @@ const CATEGORIES = [
         id: "u_lamp_1",
         name: "台灯 白色 $4 / 黑色 $5（就在 94709！）",
         price: 4,
+        orig: 15.99,
+        origNote: "对标 Amazon LED 台灯 $12.34–$15.99 / IKEA $24.99",
         priceClass: "deal",
         sub: "@momo（躺平版 · 94709 · 12/16 发 · 同帖还有垃圾袋$1、海绵$1、炒锅$4",
         badges: [["同邮编94709", "94709"], ["极便宜", "ok"]],
@@ -545,6 +567,8 @@ const CATEGORIES = [
         id: "u_lamp_2",
         name: "白光高亮台灯（就在 94709，评论区确认在！）",
         price: 5,
+        orig: 15.99,
+        origNote: "对标 Amazon LED 台灯 $15.99 / IKEA $24.99",
         priceClass: "deal",
         sub: "@MOMO · 94709 · 12/20 发 · 12月和1月均可自提",
         badges: [["同邮编94709", "94709"], ["评论区确认在", "ok"]],
@@ -554,6 +578,8 @@ const CATEGORIES = [
         id: "u_lamp_3",
         name: "可调节颜色台灯 $7 / 立灯 $3（94709）",
         price: 7,
+        orig: 15.99,
+        origNote: "对标 Amazon 调色 LED 台灯 $15.99",
         sub: "@艾咪 · 94709 · 12/07 发",
         badges: [["同邮编94709", "94709"], ["图片OCR提取价", "ocr"]],
         url: "https://www.xiaohongshu.com/explore/6b15dd22000000001f020400?xsec_token=AB4MD9wbMhffwwCmpdQlVWJ33fRCeg4I_sTBe86OK-A-M=&xsec_source=pc_search"
@@ -562,6 +588,8 @@ const CATEGORIES = [
         id: "u_lamp_4",
         name: "美标可自由调节夹子书桌台灯",
         price: 10,
+        orig: 12.34,
+        origNote: "对标 Amazon MONGERY 全新夹子 LED 台灯 $12.34（只省 $2）",
         sub: "@南宫紫 · 94704 · 12/30 晚前急出（可打包小电锅一起砍价）",
         badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
         url: "https://www.xiaohongshu.com/explore/6b344fb900000000130080d0?xsec_token=ABwljQYYQqjXxAZLvi8-bL-9o8QJop7oco19T-9WY4ZbY=&xsec_source=pc_search"
@@ -570,7 +598,9 @@ const CATEGORIES = [
         id: "u_lamp_5",
         name: "全新宜家北美留子落地神灯（94709）",
         price: 13,
-        sub: "@dolami · 94709 · 12/11 发",
+        orig: 17.99,
+        origNote: "IKEA 官网 TÅGARP 双头 $17.99 / 单头 $14.99（不含灯泡）",
+        sub: "@dolami · 94709 · 12/11 发（若带灯泡超值，不带灯泡只省$2–$5）",
         badges: [["同邮编94709", "94709"], ["落地灯", "ok"]],
         url: "https://www.xiaohongshu.com/explore/6b1af058000000000c00cc77?xsec_token=ABVpZ1jKLHvztwe8Gg8jXQ_Cd3Rj1GSloQ6Eg_XKu7CCI=&xsec_source=pc_search"
       }
@@ -614,6 +644,8 @@ const CATEGORIES = [
         id: "u_ket_1",
         name: "电热水壶（买就送衣架！）",
         price: 5,
+        orig: 19.99,
+        origNote: "对标 Amazon 304不锈钢全新 $19.99",
         priceClass: "deal",
         sub: "@焦糖不叮 · 伯克利楼下自取 · 12/30 前急出",
         badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
@@ -623,6 +655,8 @@ const CATEGORIES = [
         id: "u_ket_2",
         name: "热水壶（94703 · 12/31 前清空）",
         price: 10,
+        orig: 19.99,
+        origNote: "对标 Amazon 304不锈钢全新 $19.99",
         sub: "@momo · 94703 · 同帖还有衣架 5个$1、排插+转换器 $5",
         badges: [["12/31截止", "hot"]],
         url: "https://www.xiaohongshu.com/explore/6b321265000000000f02b677?xsec_token=AB-RX2EPI2KN9gkR9Iwd0DYiUVQNoHD52f7oc3njkzq3k=&xsec_source=pc_search"
@@ -631,6 +665,8 @@ const CATEGORIES = [
         id: "u_ket_3",
         name: "烧水壶（94704 · 12/31 前自取）",
         price: 15,
+        orig: 19.99,
+        origNote: "对标 Amazon 全新 $19.99（只便宜 $5）",
         priceClass: "warn",
         sub: "@Twyla_🦌 · 94704 · 提醒：只比全新便宜 $5，不如买新或压价",
         badges: [["图片OCR提取价", "ocr"]],
@@ -676,6 +712,9 @@ const CATEGORIES = [
         id: "u_tab_1",
         name: "陶瓷碗 4个 ($2/个) · 调料小碗 8个 ($8)",
         price: 2,
+        orig: 1.00,
+        origNote: "对标 IKEA OFTAST 全新碗 $1.00/个",
+        priceClass: "warn",
         sub: "@Twyla_🦌 · 94704 · 12/31 前自取，可单出",
         badges: [["图片OCR提取价", "ocr"]],
         url: "https://www.xiaohongshu.com/explore/6b346511000000002a004ebd?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xOqSTW55IdBuL0HerVt_ic=&xsec_source=pc_search"
@@ -684,6 +723,9 @@ const CATEGORIES = [
         id: "u_tab_2",
         name: "IKEA 碗/盘/带盖泡面碗 全 $3/件",
         price: 3,
+        orig: 1.00,
+        origNote: "IKEA 官网 OFTAST 全新碗/盘 $1.00/个",
+        priceClass: "warn",
         sub: "@焦糖不叮 · 12/30 前自取",
         badges: [["图片OCR提取价", "ocr"], ["今日急出", "hot"]],
         url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search"
@@ -731,6 +773,9 @@ const CATEGORIES = [
         id: "u_han_1",
         name: "衣架 5 个 $1（$0.20/个）",
         price: 1,
+        orig: 0.80,
+        origNote: "Target Brightroom 全新 5 个仅 $0.80（50个/$8.00）",
+        priceClass: "warn",
         sub: "@momo · 94703 · 12/31 前（单价高于 Target 全新 $0.16/个）",
         badges: [["12/31截止", "hot"]],
         url: "https://www.xiaohongshu.com/explore/6b321265000000000f02b677?xsec_token=AB-RX2EPI2KN9gkR9Iwd0DYiUVQNoHD52f7oc3njkzq3k=&xsec_source=pc_search"
@@ -739,6 +784,9 @@ const CATEGORIES = [
         id: "u_han_2",
         name: "衣架 ×18（$0.28/个）",
         price: 5,
+        orig: 2.88,
+        origNote: "Target Brightroom 全新 18 个仅 $2.88（50个/$8.00）",
+        priceClass: "warn",
         sub: "@南宫紫 · 94704 · 12/30 晚前（建议只做打包赠品，别单买）",
         badges: [["图片OCR提取价", "ocr"]],
         url: "https://www.xiaohongshu.com/explore/6b344fb900000000130080d0?xsec_token=ABwljQYYQqjXxAZLvi8-bL-9o8QJop7oco19T-9WY4ZbY=&xsec_source=pc_search"
@@ -892,6 +940,8 @@ const CATEGORIES = [
         id: "u_pwr_2",
         name: "排插 + 转换器（94703 · 12/31 前）",
         price: 5,
+        orig: 9.99,
+        origNote: "对标 Target 全新 Vivitar 排插 $9.99（带防浪涌+USB $11.99）",
         sub: "@momo · 94703 · 另有 @QwQ (94709) 出多个飞利浦美标拖线板",
         badges: [["12/31截止", "hot"]],
         url: "https://www.xiaohongshu.com/explore/6b321265000000000f02b677?xsec_token=AB-RX2EPI2KN9gkR9Iwd0DYiUVQNoHD52f7oc3njkzq3k=&xsec_source=pc_search"
@@ -937,6 +987,8 @@ const CATEGORIES = [
         id: "u_hd_1",
         name: "吹风机 + 转换插头（12/30 急出）",
         price: 10,
+        orig: 14.98,
+        origNote: "对标 Amazon Revlon 1875W 全新 $14.98",
         priceClass: "deal",
         sub: "@焦糖不叮 · 伯克利楼下自取 · 12/30 前急出（确认是否110V美标）",
         badges: [["今日急出", "hot"], ["图片OCR提取价", "ocr"]],
@@ -946,8 +998,10 @@ const CATEGORIES = [
         id: "u_hd_2",
         name: "Laifen 徕芬美版高速吹风机（就在 94709！）",
         price: 25,
+        orig: 129.99,
+        origNote: "Amazon 官方原价 SE $129.99–$149.99 / SE Lite $99.99 / Swift $139.99",
         priceClass: "deal",
-        sub: "@JyW · 94709 · 12/13 发（高配高速吹风机美版只要$25，如还在极值！）",
+        sub: "@JyW · 94709 · 12/13 发（2折神漏！先私信问还在不在）",
         badges: [["同邮编94709", "94709"], ["图片OCR提取价", "ocr"], ["高速吹风机", "ok"]],
         url: "https://www.xiaohongshu.com/explore/6b1e7c160000000011022f04?xsec_token=ABPcend9lIbTtb3ItY-43b_GDb5MwPJtdqXTO4Iyj0pL4=&xsec_source=pc_search"
       },
@@ -955,6 +1009,8 @@ const CATEGORIES = [
         id: "u_hd_3",
         name: "普通吹风机（$20 @QwQ 94709 / $25 @momo 94703）",
         price: 20,
+        orig: 14.98,
+        origNote: "对标 Amazon Revlon 1875W 全新 $14.98",
         priceClass: "warn",
         sub: "提醒：高于 Amazon 全新 Revlon $14.98–$17.60，除非是高配款否则不划算",
         badges: [["比全新贵⚠️", "hot"]],
@@ -1025,6 +1081,9 @@ const CATEGORIES = [
         id: "u_ext_4",
         name: "Costco Presto HeatDish 小太阳取暖器（如房间太冷）",
         price: 40,
+        orig: 84.99,
+        origNote: "Costco 官方现价 $84.99（Amazon $135+）",
+        priceClass: "deal",
         sub: "@Lanlanlal · 94610 · 12/14 发（注意先确认公寓暖气够不够及租约是否允许）",
         badges: [["取暖器", "ocr"]],
         url: "https://www.xiaohongshu.com/explore/6b1ef90c0000000013006823?xsec_token=ABPcend9lIbTtb3ItY-43b_JSptz9vV3Bw3oWIPpdZleQ=&xsec_source=pc_search"
@@ -1056,15 +1115,33 @@ function renderItem(item, kind) {
   const badgeHtml = (item.badges || []).map(([txt, cls]) => `<span class="tag tag-${cls}">${txt}</span>`).join("");
   const pClass = item.priceClass ? ` ${item.priceClass}` : "";
   const linkLabel = kind === "used" ? "📕 打开小红书原帖 →" : "🛒 查看实时商品页 →";
+  let origHtml = "";
+  let origNoteHtml = "";
+  if (typeof item.orig === "number" && item.orig > 0) {
+    const diff = item.orig - item.price;
+    const pct = Math.round((diff / item.orig) * 100);
+    if (diff > 0) {
+      origHtml = `<span class="orig-price">原/新 $${item.orig.toFixed(item.orig % 1 === 0 ? 0 : 2)}</span><span class="save-pill save-good">省$${diff.toFixed(0)} (-${pct}%)</span>`;
+    } else if (diff < 0) {
+      origHtml = `<span class="orig-price">新价 $${item.orig.toFixed(2)}</span><span class="save-pill save-bad">贵于全新⚠️</span>`;
+    }
+    if (item.origNote) {
+      origNoteHtml = `<div class="item-sub" style="color:#0e4a82;font-weight:600;">📊 原价参照：${item.origNote}</div>`;
+    }
+  }
   return `
     <label class="item-row">
       <input type="checkbox" data-id="${item.id}" data-price="${item.price}" data-kind="${kind}" ${checked ? "checked" : ""} />
       <div class="item-main">
         <div class="item-top">
           <span class="item-name">${item.name}</span>
-          <span class="item-price${pClass}">$${Number(item.price).toFixed(item.price % 1 === 0 ? 0 : 2)}</span>
+          <div class="price-wrap">
+            <span class="item-price${pClass}">$${Number(item.price).toFixed(item.price % 1 === 0 ? 0 : 2)}</span>
+            ${origHtml}
+          </div>
         </div>
         <div class="item-sub">${item.sub}</div>
+        ${origNoteHtml}
         ${badgeHtml ? `<div class="tags">${badgeHtml}</div>` : ""}
         <a class="item-link" target="_blank" rel="noopener" href="${item.url}" onclick="event.stopPropagation()">${linkLabel}</a>
       </div>
