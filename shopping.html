@@ -585,7 +585,7 @@
 <script>
 const CHANNEL_META = {
   target:  { label: "🎯 Downtown Target（步行约12分，2187 Shattuck）", desc: "洗衣篮 / 门后镜 / 吹风机 / 洗护 / 洗衣凝珠一次拎齐，回程可坐 18 路省爬坡" },
-  grocery: { label: "🛒 超市买菜 / Weee!（涮锅食材）", desc: "Trader Joe's 买薄切牛肉片今天就能吃 · Weee! 满 $35 送中式肥牛卷" },
+  grocery: { label: "🛒 超市买菜 / Weee!（涮锅、速热餐、牛排）", desc: "Trader Joe's 买牛肉片+速热意面千层面 · Safeway 刷券买特价牛排 · Weee! 满 $35 送中餐" },
   amazon:  { label: "📦 Amazon 网购（6个月免费 Prime 直邮）", desc: "凑一起下单直接寄到公寓，省得拎上坡" },
   ikea:    { label: "🪑 IKEA + 隔壁 Daiso（Emeryville 跑一趟）", desc: "车程10分钟，碗盘 $1 + 筷勺 $1.75 一次买齐" },
   xhs:     { label: "📕 小红书同城二手自提", desc: "差价最大或极便宜的捡漏项，提前私信确认还在" },
@@ -671,6 +671,42 @@ const DEFAULT_ITEMS = [
     alts: [
       { title: "Weee! App 中式肥牛卷 + 火锅底料 + 青菜", sub: "满 $35 免费送上门，单盒肥牛卷约 $8–$12，品类最正宗", price: "$8–$12/盒", cls: "good", url: "https://www.sayweee.com/" },
       { title: "Berkeley Bowl Marketplace 肉柜（Shabu-Shabu 涮锅牛肉片）", sub: "坐 18 路公交 15 分钟，肉质和蔬果种类全伯克利最佳", price: "~$10–$14/lb", url: "https://www.google.com/maps/search/?api=1&query=Berkeley+Bowl+2020+Oregon+St+Berkeley+CA" }
+    ]
+  },
+  {
+    id: "tj_frozen_meals",
+    name: "🍝 速热意面 / 千层面 / 一人食半成品",
+    defaultStatus: "todo",
+    priority: "urgent",
+    priorityLabel: "Trader Joe's 王牌",
+    channel: "grocery",
+    estPrice: 20,
+    priceLabel: "$3.5 – $7 / 盒",
+    where: "Trader Joe's（1885 University Ave）冷冻区 + 冷藏即食区，今天买涮锅牛肉片刚好同一趟拎",
+    how: "【千层面】Family Style Meat Lasagna（~$6.99 够吃2顿）、Vegetable Lasagna（~$4）。【速热意面】Fiocchetti with Pink Sauce（粉酱小福袋，~$3.99 必买）、Spaghetti Cacio e Pepe（黑胡椒芝士 ~$3.49）、Penne Arrabbiata（微辣番茄 ~$3.49）、Gnocchi alla Sorrentina（~$3.49）。【非意面王牌】Butter Chicken / Chicken Tikka Masala（~$4.49）、Mandarin Orange Chicken（~$4.99，用空气炸锅炸 12 分钟封神）。⚠️ 先估一下小冰箱冷冻格容量，首次买 3–5 盒即可；冷冻格满的话挑冷藏区（Fresh Meals）直接微波叮。买重了回程直接打车（~$8）防化冻。",
+    links: [
+      { label: "📍 Trader Joe's 导航", url: "https://www.google.com/maps/search/?api=1&query=Trader+Joes+1885+University+Ave+Berkeley+CA", type: "map" },
+      { label: "🗺️ 打开超市地图", url: "./map.html" }
+    ],
+    alts: []
+  },
+  {
+    id: "steak",
+    name: "🥩 牛排（Ribeye 肉眼 / NY Strip 西冷）",
+    defaultStatus: "todo",
+    priority: "week",
+    priorityLabel: "空气炸锅神菜",
+    channel: "grocery",
+    estPrice: 14,
+    priceLabel: "$8 – $15 / 片",
+    where: "Trader Joe's（单片装品质稳，$11–$16/lb，买意面顺手拿）或 North Berkeley Safeway（每周刷 App 领 Digital Coupon，特价可低至 $7.99–$10.99/lb）",
+    how: "优先选 Ribeye（肉眼，油花多最嫩不易老）或 New York Strip（西冷，肉香足）。【空气炸锅零油烟懒人烤法】牛排用厨房纸彻底吸干表面水分，抹一层薄油 + 撒海盐黑胡椒，空气炸锅 400°F 烤 10–12 分钟（中途翻面，看厚度微调），出锅静置 5 分钟再切，外焦里嫩还不满屋油烟！",
+    links: [
+      { label: "📍 North Berkeley Safeway", url: "https://www.google.com/maps/search/?api=1&query=Safeway+1444+Shattuck+Pl+Berkeley+CA", type: "map" },
+      { label: "📍 Trader Joe's 导航", url: "https://www.google.com/maps/search/?api=1&query=Trader+Joes+1885+University+Ave+Berkeley+CA", type: "map" }
+    ],
+    alts: [
+      { title: "Berkeley Bowl Marketplace 肉柜（厚切 Ribeye / Picanha）", sub: "周末坐 18 路逛菜市场顺手买，肉质全伯克利顶级", price: "$12–$18/lb", url: "https://www.google.com/maps/search/?api=1&query=Berkeley+Bowl+2020+Oregon+St+Berkeley+CA" }
     ]
   },
   {
