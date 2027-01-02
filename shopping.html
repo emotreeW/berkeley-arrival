@@ -561,6 +561,7 @@
       <select id="f-channel">
         <option value="amazon">📦 Amazon 网购免邮</option>
         <option value="target">🎯 Downtown Target 自提</option>
+        <option value="grocery">🛒 超市买菜 / Weee!</option>
         <option value="ikea">🪑 IKEA / Daiso Emeryville</option>
         <option value="xhs">📕 小红书同城二手</option>
         <option value="ebike">🚲 线下车店 / 官网</option>
@@ -583,11 +584,12 @@
 
 <script>
 const CHANNEL_META = {
-  ebike:  { label: "🚲 电助力车 & 本地试骑店", desc: "官网直购性价比最高 · 本地4家店可试骑对比" },
-  amazon: { label: "📦 Amazon 网购（6个月免费 Prime 直邮）", desc: "凑一起下单直接寄到公寓，省得拎上坡" },
-  target: { label: "🎯 Downtown Target（步行约12分，2187 Shattuck）", desc: "就在 Chase 银行旁边，今天就能直接拎走" },
-  ikea:   { label: "🪑 IKEA + 隔壁 Daiso（Emeryville 跑一趟）", desc: "车程10分钟，碗盘 $1 + 筷勺 $1.75 一次买齐" },
-  xhs:    { label: "📕 小红书同城二手自提", desc: "差价最大或极便宜的捡漏项，提前私信确认还在" }
+  target:  { label: "🎯 Downtown Target（步行约12分，2187 Shattuck）", desc: "洗衣篮 / 门后镜 / 洗护 / 洗衣凝珠一次拎齐，回程可坐 18 路省爬坡" },
+  grocery: { label: "🛒 超市买菜 / Weee!（涮锅食材）", desc: "Trader Joe's 买薄切牛肉片今天就能吃 · Weee! 满 $35 送中式肥牛卷" },
+  amazon:  { label: "📦 Amazon 网购（6个月免费 Prime 直邮）", desc: "凑一起下单直接寄到公寓，省得拎上坡" },
+  ikea:    { label: "🪑 IKEA + 隔壁 Daiso（Emeryville 跑一趟）", desc: "车程10分钟，碗盘 $1 + 筷勺 $1.75 一次买齐" },
+  xhs:     { label: "📕 小红书同城二手自提", desc: "差价最大或极便宜的捡漏项，提前私信确认还在" },
+  ebike:   { label: "🚲 电助力车 & 本地试骑店", desc: "官网直购性价比最高 · 本地4家店可试骑对比" }
 };
 
 const DEFAULT_ITEMS = [
@@ -651,19 +653,100 @@ const DEFAULT_ITEMS = [
     ]
   },
   {
+    id: "shaved_beef",
+    name: "🥩 涮火锅牛肉片 & 配菜",
+    defaultStatus: "todo",
+    priority: "urgent",
+    priorityLabel: "今天就能吃",
+    channel: "grocery",
+    estPrice: 11,
+    priceLabel: "$10.99 / lb",
+    where: "今天步行吃：Trader Joe's（步行 18–20 分）冷藏肉柜买 All Natural Shaved Beef Steak（$10.99 / 1 lb）；最正宗肥牛卷 + 火锅底料：Weee! App 满 $35 免费送公寓",
+    how: "Trader Joe's 的 Shaved Beef Steak 用眼肉盖刨成极薄片，直接下小电锅巨嫩，顺手就能买豆腐、蘑菇和白菜；也可先在步行 8 分钟的 Safeway 看冷藏肉柜有没有 Shaved Beef。想吃中式肥牛卷/羊肉卷/海底捞底料/宽粉/金针菇，直接上 Weee! 下单一般次日送到楼下。",
+    links: [
+      { label: "📍 Trader Joe's 导航", url: "https://www.google.com/maps/search/?api=1&query=Trader+Joes+1885+University+Ave+Berkeley+CA", type: "map" },
+      { label: "📍 North Berkeley Safeway", url: "https://www.google.com/maps/search/?api=1&query=Safeway+1444+Shattuck+Pl+Berkeley+CA", type: "map" },
+      { label: "🗺️ 打开超市地图看路线", url: "./map.html" }
+    ],
+    alts: [
+      { title: "Weee! App 中式肥牛卷 + 火锅底料 + 青菜", sub: "满 $35 免费送上门，单盒肥牛卷约 $8–$12，品类最正宗", price: "$8–$12/盒", cls: "good", url: "https://www.sayweee.com/" },
+      { title: "Berkeley Bowl Marketplace 肉柜（Shabu-Shabu 涮锅牛肉片）", sub: "坐 18 路公交 15 分钟，肉质和蔬果种类全伯克利最佳", price: "~$10–$14/lb", url: "https://www.google.com/maps/search/?api=1&query=Berkeley+Bowl+2020+Oregon+St+Berkeley+CA" }
+    ]
+  },
+  {
+    id: "mirror",
+    name: "🪞 门后全身镜（Target 比 Amazon 便宜一半）",
+    defaultStatus: "todo",
+    priority: "urgent",
+    priorityLabel: "去 Target 买",
+    channel: "target",
+    estPrice: 19,
+    priceLabel: "Target $8–$19",
+    where: "Downtown Target（2187 Shattuck）买 Room Essentials 门后全身镜：基础款 13.5\"×49.5\" 仅 $8，带免打孔挂钩款 14.8\"×50.75\" 为 $19",
+    how: "镜子又长又易碎，Amazon 同尺寸 48\"×14\" 普遍 $30–$40（把快递防碎箱成本算进去了），反而 Target 现场便宜一大截！塑料框仅 5–7 磅（2–3 kg），夹胳膊下走 12 分钟或坐 18 路公交 3 分钟就能带回。只有想买 58\"×20\" 以上铝合金大落地镜才建议 Amazon（$45–$65 Prime 送上门）。",
+    links: [
+      { label: "🎯 Target 挂钩款 $19", url: "https://www.target.com/p/14-81-34-x-50-75-34-over-the-door-mirror-black-room-essentials-8482/-/A-13191931" },
+      { label: "📍 Downtown Target 导航", url: "https://www.google.com/maps/search/?api=1&query=Target+2187+Shattuck+Ave+Berkeley+CA", type: "map" },
+      { label: "📦 Amazon 铝合金款备选 $35+", url: "https://www.amazon.com/over-door-full-length-mirror/s?k=over+the+door+full+length+mirror" }
+    ],
+    alts: [
+      { title: "Amazon CASSILANDO 48\"×14\" 铝合金防爆门后镜", sub: "Prime 直邮到门，适合不想自己拎但预算多花 $15–$20 的情况", price: "$34.99", url: "https://www.amazon.com/Hanging-Mounted-Aluminum-Suitable-Entryway/dp/B0H2V6H3B7" }
+    ]
+  },
+  {
+    id: "bath_wash",
+    name: "🧴 洗发水（偏油头）+ 沐浴露（中性肌）",
+    defaultStatus: "todo",
+    priority: "urgent",
+    priorityLabel: "去 Target 买",
+    channel: "target",
+    estPrice: 17,
+    priceLabel: "两瓶约 $15–$18",
+    where: "Downtown Target 货架很全，直接一次拎回（或 Amazon 凑单直邮）",
+    how: "【偏油头洗发水】认准 Clarifying / Oil Control / Fresh，避开 Moisturizing / Hydrating / Shea 滋润款：首选 Head & Shoulders Classic Clean / Green Apple（$6–$8）或 Neutrogena Healthy Scalp Clarify & Shine 西柚款（$9–$10）；出油快可另配 Neutrogena T/Sal 3% 水杨酸（~$11，每周 2 次交替）。【中性肌沐浴露】首选 Method Body Wash（Sea + Surf 或 Cedar + Cypress，$8–$9，清爽不假滑）或 Dove Men+Care Clean Comfort / Extra Fresh（$7–$9）。",
+    links: [
+      { label: "🎯 Target 搜 Method 沐浴露", url: "https://www.target.com/s?searchTerm=Method+Body+Wash+Sea+Surf" },
+      { label: "🎯 Target 搜 Neutrogena 控油洗发", url: "https://www.target.com/s?searchTerm=Neutrogena+Healthy+Scalp+Clarify+Shine" },
+      { label: "📦 Amazon 搜 T/Sal 水杨酸洗发", url: "https://www.amazon.com/s?k=Neutrogena+T+Sal+shampoo" }
+    ],
+    alts: [
+      { title: "Head & Shoulders Classic Clean / Green Apple", sub: "Target / Safeway / Amazon 随处可见，控油去屑稳", price: "$6–$8", cls: "good" },
+      { title: "Dove Men+Care Clean Comfort / Extra Fresh 沐浴露", sub: "温和舒服不紧绷，中性肌百搭", price: "$7–$9", cls: "good" },
+      { title: "Nivea Men 沐浴露", sub: "平价清爽男香，5 个月用完不心疼", price: "$5–$6" }
+    ]
+  },
+  {
     id: "laundry_basket",
     name: "🧺 洗衣篮 / 洗衣背袋",
     defaultStatus: "todo",
     priority: "urgent",
-    priorityLabel: "优先买",
-    channel: "amazon",
-    estPrice: 16.99,
-    priceLabel: "$7 – $16.99",
-    where: "Amazon 买 Dalykate 600D 双肩洗衣背袋（B095S115NW，$16.99）或 Downtown Target 拎折叠洗衣篮（$7–$10）",
-    how: "去公用洗衣房洗衣服用双肩背袋能解放双手拿洗衣液，600D 牛津布结实耐磨；如果只想花 $7–$10 搞定，步行去 Downtown Target 当天拎个普通折叠篮就行。",
+    priorityLabel: "去 Target 买",
+    channel: "target",
+    estPrice: 10,
+    priceLabel: "Target $7–$10 / 袋 $17",
+    where: "去 Downtown Target 买镜子和洗护时顺手拎 Brightroom 塑料/折叠洗衣篮（$7–$10）；想解放双手也可 Amazon 买 600D 双肩洗衣背袋（$16.99）",
+    how: "Target 现场当天拎回最便宜；如果觉得端篮子去洗衣房累，Amazon 的 Dalykate 600D 牛津布双肩洗衣背袋可以背在肩上腾出手拿洗衣凝珠。",
     links: [
+      { label: "🎯 Target 搜 Brightroom 洗衣篮", url: "https://www.target.com/s?searchTerm=Brightroom+laundry+basket" },
       { label: "📦 Amazon 600D 洗衣背袋 $16.99", url: "https://www.amazon.com/dp/B095S115NW" },
       { label: "📍 Downtown Target 导航", url: "https://www.google.com/maps/search/?api=1&query=Target+2187+Shattuck+Ave+Berkeley+CA", type: "map" }
+    ],
+    alts: []
+  },
+  {
+    id: "target_extras",
+    name: "🧼 Target 一趟顺手补货（洗衣凝珠 / 纸品 / 涮锅夹 / 润唇膏）",
+    defaultStatus: "todo",
+    priority: "urgent",
+    priorityLabel: "顺手一趟齐",
+    channel: "target",
+    estPrice: 20,
+    priceLabel: "约 $15–$25",
+    where: "Downtown Target（2187 Shattuck）跟洗衣篮、镜子、洗护一趟结账带回",
+    how: "① 洗衣凝珠买小盒 Tide Pods（25–42 颗装，$9–$13）或 Up & Up，5 个月刚好用完；② 耐高温食物夹 / 漏勺（Room Essentials $2–$4，正好拿来涮火锅）；③ Up & Up 抽纸 / 厨房纸 / 卷纸小提装；④ 牙膏牙刷、棉签、润唇膏（伯克利冬天海风挺干）。",
+    links: [
+      { label: "🎯 Target 搜 Tide Pods 小盒", url: "https://www.target.com/s?searchTerm=Tide+Pods+laundry+detergent" },
+      { label: "🎯 Downtown Target 门店页", url: "https://www.target.com/sl/berkeley-central/3202" }
     ],
     alts: []
   },
@@ -1195,7 +1278,7 @@ function render() {
   const root = document.getElementById("list-root");
 
   if (currentView === "channel") {
-    const order = ["amazon", "target", "ikea", "xhs", "ebike"];
+    const order = ["target", "grocery", "amazon", "ikea", "xhs", "ebike"];
     root.innerHTML = order.map(ch => {
       const list = all.filter(x => x.channel === ch);
       if (!list.length) return "";
