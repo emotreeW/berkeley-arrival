@@ -503,7 +503,7 @@
   <div class="hero-inner">
     <div class="top-bar">
       <a class="back-link" href="./index.html">← 返回落地手册</a>
-      <span class="update-badge">2026-12-30 实时核验 · 状态自动本地保存</span>
+      <span class="update-badge">2027-01-01 实时同步 · 状态自动本地保存</span>
     </div>
     <h1>Berkeley 个人采购总表</h1>
     <p>一眼看清：还差什么没买 · 应该在哪买 · 怎么买最省心（点击每张卡片左侧状态按钮随时切换「还没买 / 已约 / 已买」）</p>
@@ -533,10 +533,11 @@
 <main class="container">
 
   <div class="tips-strip">
-    <strong>📦 运费速查：</strong>
-    <strong>Amazon</strong> 开 <code>Prime for Young Adults</code>（学生/18–24岁 <strong>6个月 $0 免费试用</strong>，覆盖整个学期免邮） ·
-    <strong>Target</strong> 满 $35 免费送货（或直接步行去 Downtown 2187 Shattuck 拎） ·
-    <strong>IKEA</strong> 无免邮，适合打车/顺路跑一趟 Emeryville 把 IKEA + 隔壁 Daiso 一次买齐。
+    <strong>📦 采购速查（已开 Prime for Young Adults 6 个月免邮）：</strong>
+    <strong>Amazon</strong> 主力买小家电 / 大牌日化（洗洁精等比 Safeway 便宜 20–40%） ·
+    <strong>North Berkeley Safeway</strong>（步行 8–10 分）买生鲜肉蛋奶，记得提前在 App 点 <code>+ Clip</code> 领 Digital Coupon ·
+    <strong>Weee!</strong> 满 $35 免费送中餐食材调料 ·
+    <strong>Downtown Target</strong>（步行 12 分，2187 Shattuck）补小件日用 / 自有品牌 <code>Up &amp; Up</code>。
   </div>
 
   <div class="controls-bar">
@@ -588,300 +589,183 @@ const CHANNEL_META = {
 
 const DEFAULT_ITEMS = [
   {
-    id: "hotpot",
-    name: "🍲 涮火锅小电锅",
-    defaultStatus: "pending",
-    priority: "urgent",
-    priorityLabel: "今晚自提",
-    channel: "xhs",
-    estPrice: 10,
-    priceLabel: "已约 $10",
-    where: "小红书 @南宫紫 · 全新美标蒸煮锅 $10（南校园自提，原零售 ~$50）",
-    how: "今晚去南校园拿锅 + 顺带拿保鲜盒；拿到手后把左边状态点成「🟢 已买」。万一没拿到，直接 Amazon 买 $14.99–$19.90 全新。",
-    links: [
-      { label: "📕 原帖 @南宫紫", url: "https://www.xiaohongshu.com/explore/6b344fb900000000130080d0?xsec_token=ABwljQYYQqjXxAZLvi8-bL-9o8QJop7oco19T-9WY4ZbY=&xsec_source=pc_search" },
-      { label: "📦 备选 Amazon 2L 带蒸笼 $19.90", url: "https://www.amazon.com/dp/B0DK79W63X" }
-    ],
-    alts: [
-      { title: "Amazon Tcwhniev 1.8L 单层宿舍电煮锅 (110V)", sub: "全新不粘，适合1–2人", price: "$14.99", cls: "good", url: "https://www.amazon.com/Electric-Heating-Protection-Nonstick-Portable/dp/B0FJRVNDB9" },
-      { title: "Amazon Dezin 1.6L 经典宿舍电煮锅", sub: "4400+好评爆款", price: "$27.99", url: "https://www.amazon.com/s?k=Dezin+1.6L+electric+hot+pot" }
-    ]
-  },
-  {
-    id: "ebike",
-    name: "🚲 电助力自行车（E-Bike）",
-    defaultStatus: "pending",
-    priority: "major",
-    priorityLabel: "大件对比中",
-    isMajor: true,
-    channel: "ebike",
-    estPrice: 1399,
-    priceLabel: "$995 – $1,699",
-    where: "性价比最高：官网直购包邮（Lectric XPress 2 $1,399 / Ride1Up Portola 02 $995）；想先试骑再去本地店（Sports Basement 试 Aventon / 奥克兰 Laurel Cyclery 试 Lectric）",
-    how: "这些车全部「纯电油门（不用蹬飙 20mph）+ 电助力（蹬起来飙 28mph）」两用，实测续航 33–53 英里，可免费推上 BART/Caltrain 接驳去旧金山和硅谷。建议先看下面视频，再去 Sports Basement 试骑感受一下再下单。",
-    links: [
-      { label: "🌐 Lectric XPress 2 官网 ($1,399)", url: "https://lectricebikes.com/products/xpress-750-high-step-black-ebike" },
-      { label: "▶️ XPress 2 评测视频", url: "https://www.youtube.com/watch?v=Awr2NvaJO3w", type: "video" },
-      { label: "🌐 Portola 02 官网 ($995)", url: "https://ride1up.com/product/portola-02/" },
-      { label: "▶️ Portola 02 评测", url: "https://www.youtube.com/watch?v=oV6PZeU47Fs", type: "video" },
-      { label: "📍 Sports Basement 导航", url: "https://www.google.com/maps/search/?api=1&query=Sports+Basement+2727+Milvia+St+Berkeley+CA", type: "map" }
-    ],
-    ebikeDetail: true
-  },
-  {
-    id: "ulock",
-    name: "🔒 U 型车锁（买车后配）",
-    defaultStatus: "todo",
-    priority: "major",
-    priorityLabel: "随车配件",
-    channel: "ebike",
-    estPrice: 23,
-    priceLabel: "全新 $23–$33",
-    where: "Amazon 直接买全新 Kryptonite Parkview 12mm U锁+钢缆 ($23) 或 OnGuard Bulldog 13mm ($31–$33)",
-    how: "公寓已有带锁室内车房，白天只是去超市/学校临时锁，全新 $23–$33 大牌已比「eBay 二手 $20 + $10 运费」更划算。如果非要本地淘二手，去 Facebook Marketplace 搜 Kryptonite U-lock（$15–$30），面交务必数清原厂 2–3 把钥匙都在！",
-    links: [
-      { label: "📦 Amazon Kryptonite Parkview $23", url: "https://www.amazon.com/s?k=Kryptonite+Parkview+Bike+U-Lock+12mm" },
-      { label: "📦 Amazon OnGuard Bulldog $31–33", url: "https://www.amazon.com/ONGUARD-45008010-Bulldog-STD-U-Lock/dp/B0009KBHD0" },
-      { label: "🔍 eBay 二手 Kryptonite", url: "https://www.ebay.com/sch/i.html?_nkw=Kryptonite+KryptoLok+U-Lock+used" }
-    ],
-    alts: [
-      { title: "Amazon Kryptonite Keeper Standard 12mm（全新）", sub: "经典入门款，带车架卡扣+2把钥匙", price: "$38–$43", url: "https://www.amazon.com/dp/B078HHPQLD" },
-      { title: "eBay 二手 Kryptonite KryptoLok 12.7mm", sub: "车锁本身约 $20–$25，但需另加 $8–$12 运费", price: "~$30–$35含邮", cls: "good", url: "https://www.ebay.com/sch/i.html?_nkw=Kryptonite+KryptoLok+U-Lock+used" },
-      { title: "Amazon Kryptonite Evolution Mini-7 (13mm 黄金认证)", sub: "更高级别防盗，带4尺钢缆+3把钥匙", price: "$82.45", url: "https://www.amazon.com/s?k=Kryptonite+Evolution+Mini-7" }
-    ]
-  },
-  {
     id: "pillow",
     name: "😴 梦百合（MLILY）记忆棉枕头",
     defaultStatus: "todo",
     priority: "urgent",
     priorityLabel: "优先买",
     channel: "amazon",
-    estPrice: 39.62,
-    priceLabel: "全新 $39",
-    where: "Amazon 美国官方直营现货（$39.00 – $39.62，Prime 免费送公寓）",
-    how: "贴身寝具买全新！先免费开通 Amazon Prime for Young Adults（6个月 $0），直接下单护颈款 ($39.62) 或冰丝可调款 ($39.00)，1–2 天送到。",
+    estPrice: 50.69,
+    priceLabel: "现货 $50.69",
+    where: "Amazon 美国官方现货：MLILY 芦荟护颈记忆棉枕 30\"×16\"（B00G2FV48Y，$50.69，FREE delivery 1/7）",
+    how: "2027-01-01 实测美亚库存：目前唯一现货在售的梦百合成人枕就是这款 30\"×16\" 护颈记忆棉款（4.2★ / 311 评）；之前关注的 Harmony 冰丝款（B07QPMTSZB）与碎棉标准款（B08Y12TK6T）目前暂时无现货（No featured offers），折叠区保留了链接方便看补货。",
     links: [
-      { label: "📦 护颈记忆棉款 $39.62", url: "https://www.amazon.com/MLILY-Sleeper-Cervical-Infused-Friendly/dp/B00G2FV48Y" },
-      { label: "📦 Harmony 冰丝款 $39.00", url: "https://www.amazon.com/MLILY-Harmony-Performance-Shredded-Adjustable/dp/B07QPMTSZB" }
+      { label: "📦 梦百合护颈枕现货 $50.69", url: "https://www.amazon.com/dp/B00G2FV48Y" },
+      { label: "🔍 Amazon MLILY 全系列搜索", url: "https://www.amazon.com/s?k=MLILY+pillow" }
     ],
     alts: [
-      { title: "MLILY Standard 碎记忆棉标准款 (26\"×18\")", sub: "Amazon 官方现货", price: "$39.99", url: "https://www.amazon.com/Bamboo-Fiber-Shredded-Removable-Washable-Shapeable/dp/B08Y12TK6T" }
+      { title: "MLILY Harmony 冰丝碎记忆棉款 29\"×17\"（B07QPMTSZB）", sub: "2027-01-01 核验：目前暂时缺货（No featured offers），可收藏看补货", price: "暂缺货", cls: "warn", url: "https://www.amazon.com/dp/B07QPMTSZB" },
+      { title: "MLILY Standard 碎记忆棉标准款 26\"×18\"（B08Y12TK6T）", sub: "2027-01-01 核验：目前暂时缺货（No featured offers）", price: "暂缺货", cls: "warn", url: "https://www.amazon.com/dp/B08Y12TK6T" }
     ]
   },
   {
-    id: "comforter",
-    name: "🛏️ 被子（一厚一薄，已有床笠）",
+    id: "pressurecooker",
+    name: "🥘 电压力锅（炖肉+焖饭神锅）",
     defaultStatus: "todo",
     priority: "urgent",
     priorityLabel: "优先买",
     channel: "amazon",
-    estPrice: 62.98,
-    priceLabel: "两床共 $63",
-    where: "Amazon 买全新 Twin XL（宽 1.73m 盖 1.2m 床完全包得住）：薄被 $24.99 + 加厚 300GSM $37.99",
-    how: "都是 Comforter（自带表布可直接盖，免套被套）。如果今晚就觉得冷等不了快递，直接去 IKEA Emeryville ($49.99 厚被) 或 Downtown Target 现场拎一床回来。",
+    estPrice: 89.99,
+    priceLabel: "现货 $89.99",
+    where: "Amazon 现货首选：COSORI 6Qt 9-in-1 陶瓷不粘内胆电压力锅（B0BFX95J5P，$89.99，Prime 1/4 送达）",
+    how: "2027-01-01 实时核验：4.8★（8,100+ 评价），陶瓷不粘内胆好清洗，炖肉、焖饭、煲汤、蒸菜一锅搞定。Instant Pot Duo 6Qt 目前涨到 $102.67 且缺货要等到 1 月底 2 月初，直接冲 COSORI 最稳。",
     links: [
-      { label: "📦 薄被 Utopia Twin XL $24.99", url: "https://www.amazon.com/Utopia-Bedding-Alternative-Comforter-Washable/dp/B0CTTR2NB4" },
-      { label: "📦 厚被 Linenspa 300GSM $37.99", url: "https://www.amazon.com/dp/B01GF5HNSU" },
-      { label: "🪑 IKEA SMÅSPORRE 厚被 $49.99", url: "https://www.ikea.com/us/en/p/smasporre-duvet-insert-warm-90457995/" }
+      { label: "📦 COSORI 6Qt 现货 $89.99", url: "https://www.amazon.com/dp/B0BFX95J5P" },
+      { label: "📦 备选 Instant Pot 6Qt（缺货中）", url: "https://www.amazon.com/dp/B00FLYWNYQ" }
     ],
     alts: [
-      { title: "IKEA SMÅSPORRE 薄被 Twin (64\"×86\")", sub: "Emeryville 门店现货（需另配被套）", price: "$39.99", url: "https://www.ikea.com/us/en/p/smasporre-duvet-insert-light-warm-00457023/" }
-    ]
-  },
-  {
-    id: "powerstrip",
-    name: "🔌 防浪涌排插 + 美标转换头",
-    defaultStatus: "todo",
-    priority: "urgent",
-    priorityLabel: "优先买",
-    channel: "amazon",
-    estPrice: 13.99,
-    priceLabel: "约 $14",
-    where: "排插：Amazon 买全新防浪涌 8口+4USB ($11.99)；转换头：北校园小红书 @慧痴 公牛转换头 ($2)",
-    how: "排插涉及用电安全直接 Amazon 买全新的，顺手跟枕头/被子一起下单免邮；如果今天急用，Downtown Target 也有 $9.99 基础排插。",
-    links: [
-      { label: "📦 Amazon 防浪涌8口+4USB $11.99", url: "https://www.amazon.com/s?k=YISHU+surge+protector+8+outlet+4+USB" },
-      { label: "📕 北校园 $2 公牛转换头", url: "https://www.xiaohongshu.com/explore/6b34780b000000001203ea4c?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xCJSN8dlkCSCZx3W8Yz8k0=&xsec_source=pc_search" }
-    ],
-    alts: [
-      { title: "Target Vivitar 3ft 基础排插", sub: "Downtown 2187 Shattuck 马上能买", price: "$9.99", url: "https://www.target.com/s?searchTerm=Vivitar+power+strip" },
-      { title: "Amazon Addtam 5ft 6口+4USB 防浪涌", sub: "线更长（1.5米）", price: "$12.99", url: "https://www.amazon.com/s?k=Addtam+surge+protector+6+outlet+4+USB" }
-    ]
-  },
-  {
-    id: "hangers",
-    name: "🧥 衣架（大量）",
-    defaultStatus: "todo",
-    priority: "urgent",
-    priorityLabel: "顺手拎",
-    channel: "target",
-    estPrice: 8,
-    priceLabel: "50个 $8",
-    where: "Downtown Target（2187 Shattuck Ave）买全新 Brightroom 50 个装 $8.00",
-    how: "折合仅 $0.16/个，比小红书二手（$0.20–$0.28/个）还便宜！去 Downtown 办完事直接拎一捆走，或者买其他二手让卖家白送。",
-    links: [
-      { label: "🎯 Target 50个装 $8", url: "https://www.target.com/s?searchTerm=Brightroom+50pk+plastic+hangers" },
-      { label: "📍 Downtown Target 导航", url: "https://www.google.com/maps/search/?api=1&query=Target+2187+Shattuck+Ave+Berkeley+CA", type: "map" }
-    ],
-    alts: [
-      { title: "IKEA SPRUTTIG 黑色衣架 10个装", sub: "Emeryville 门店（买30个共 $7.47）", price: "$2.49", url: "https://www.ikea.com/us/en/p/spruttig-hanger-black-20317079/" }
-    ]
-  },
-  {
-    id: "daily",
-    name: "🧺 日用品（浴巾 / 拖鞋 / 洗洁精 / 洗衣篮 / 垃圾袋）",
-    defaultStatus: "todo",
-    priority: "urgent",
-    priorityLabel: "顺手拎",
-    channel: "target",
-    estPrice: 25,
-    priceLabel: "约 $25",
-    where: "Downtown Target（2187 Shattuck）一次买齐；大件重物可满 $35 免费送货",
-    how: "去洗衣房用的大号洗衣篮可在小红书看 $5 二手或 Target 买 $7 折叠篮；垃圾袋/清洁海绵也可顺路买 $4 北校园台灯时一并 $1 收。",
-    links: [
-      { label: "🎯 Downtown Target 门店页", url: "https://www.target.com/sl/berkeley-central/3202" },
-      { label: "📍 Target 导航", url: "https://www.google.com/maps/search/?api=1&query=Target+2187+Shattuck+Ave+Berkeley+CA", type: "map" }
-    ],
-    alts: [
-      { title: "小红书 @momo躺平版（北校园步行3–10分）", sub: "垃圾袋 $1、清洁海绵 $1、炒锅 $4，可跟 $4 台灯一起带走", price: "$1–$4", cls: "good", url: "https://www.xiaohongshu.com/explore/6b21e54d000000000401b848?xsec_token=ABcQiy1LxPY60Cu7OktuIBDwVo3ZX0BrXodxRhVhcT5Bw=&xsec_source=pc_search" }
-    ]
-  },
-  {
-    id: "tableware",
-    name: "🥣 小餐具（饭碗 / 盘子 / 筷子 / 勺子）",
-    defaultStatus: "todo",
-    priority: "week",
-    priorityLabel: "本周办齐",
-    channel: "ikea",
-    estPrice: 12,
-    priceLabel: "全新 $1/碗",
-    where: "Emeryville IKEA（4400 Shellmound）买碗盘 $1/个 + 步行5分钟去隔壁 Daiso（5719 Christie）买筷勺 $1.75",
-    how: "小红书二手碗盘卖 $2–$3/个反而比全新贵！专门抽 1 小时打车或坐公交跑一趟 Emeryville，IKEA OFTAST 钢化玻璃碗盘可微波炉加热只要 $1/个，顺便逛 Daiso 补齐筷子、勺子、小碟和保鲜盒。",
-    links: [
-      { label: "🪑 IKEA OFTAST $1 碗盘", url: "https://www.ikea.com/us/en/cat/oftast-series-34711/" },
-      { label: "📍 IKEA Emeryville 导航", url: "https://www.google.com/maps/search/?api=1&query=IKEA+4400+Shellmound+St+Emeryville+CA", type: "map" },
-      { label: "📍 隔壁 Daiso 导航", url: "https://www.google.com/maps/search/?api=1&query=Daiso+5719+Christie+Ave+Emeryville+CA", type: "map" }
-    ],
-    alts: [
-      { title: "避坑提醒：小红书二手单碗/盘 $2–$3", sub: "高于 IKEA 全新 $1.00，除非打包白送否则别单买", price: "$2–$3 偏贵", cls: "warn" }
-    ]
-  },
-  {
-    id: "lamp",
-    name: "💡 书桌台灯",
-    defaultStatus: "todo",
-    priority: "week",
-    priorityLabel: "北校园步行收",
-    channel: "xhs",
-    estPrice: 5,
-    priceLabel: "二手 $4–$7",
-    where: "小红书北校园周边（步行 3–10 分钟）收二手 $4–$7（比 IKEA 全新 $24.99 省 $20）",
-    how: "优先私信 @MOMO（$5 白光高亮，评论区确认还在，12/1月都可提）或 @momo躺平版（$4 白色/$5 黑色）；如果都不在再 Amazon $12.34 买全新。",
-    links: [
-      { label: "📕 北校园 @MOMO $5（确认在）", url: "https://www.xiaohongshu.com/explore/6b26c3560000000004037800?xsec_token=ABKnzkXrEfjGjUkY2pEmZNDSYwYTw79-GMXufCj4aaU34=&xsec_source=pc_search" },
-      { label: "📕 北校园 @momo躺平版 $4", url: "https://www.xiaohongshu.com/explore/6b21e54d000000000401b848?xsec_token=ABcQiy1LxPY60Cu7OktuIBDwVo3ZX0BrXodxRhVhcT5Bw=&xsec_source=pc_search" }
-    ],
-    alts: [
-      { title: "北校园 @艾咪 可调色台灯 $7 / 立灯 $3", sub: "步行 3–10 分钟自提", price: "$7", cls: "good", url: "https://www.xiaohongshu.com/explore/6b15dd22000000001f020400?xsec_token=AB4MD9wbMhffwwCmpdQlVWJ33fRCeg4I_sTBe86OK-A-M=&xsec_source=pc_search" },
-      { title: "北校园 @dolami 宜家落地灯", sub: "若带灯泡超值（IKEA 原价 $14.99–$17.99 不含灯泡）", price: "$13", url: "https://www.xiaohongshu.com/explore/6b1af058000000000c00cc77?xsec_token=ABVpZ1jKLHvztwe8Gg8jXQ_Cd3Rj1GSloQ6Eg_XKu7CCI=&xsec_source=pc_search" },
-      { title: "全新备选：Amazon MONGERY LED 夹子台灯", sub: "Prime 免邮", price: "$12.34", url: "https://www.amazon.com/s?k=MONGERY+clamp+desk+lamp" }
-    ]
-  },
-  {
-    id: "monitor",
-    name: "🖥️ 外接显示器（2K 高刷 / 省钱外接）",
-    defaultStatus: "todo",
-    priority: "week",
-    priorityLabel: "二手最划算",
-    channel: "xhs",
-    estPrice: 99,
-    priceLabel: "二手 $50–$100",
-    where: "小红书同城二手：27\" 2K 平面 IPS 包送上门 ($99) 或 Downtown 32\" 2K 曲面 ($100) 或 24.5\" 240Hz ($50)",
-    how: "书桌一般选 @momo 的 27\" 2K 165Hz 平面 IPS（$99 免费送上门，109 PPI 更清晰且不占地）；书桌宽 ≥75cm 喜欢沉浸大屏再选 @Oskar 的 AOC 32\" 2K 曲面（$100 Downtown 自提，需自己搬回）。5 月离校前原价转手几乎零折旧！",
-    links: [
-      { label: "📕 @momo 27\" 2K $99 / LG 27\" $79（包送）", url: "https://www.xiaohongshu.com/explore/6b21a26a000000001f020400?xsec_token=ABcQiy1LxPY60Cu7OktuIBD0IztlWyS53RBR8-yWkSzXg=&xsec_source=pc_search" },
-      { label: "📕 @Oskar AOC 32\" 2K曲面 $100", url: "https://www.xiaohongshu.com/explore/6b28bfb10000000025039763?xsec_token=ABlT3-98YbWwgiunolOp-xcwWVmOQ0zjdPXPR-HdpzOiA=&xsec_source=pc_search" },
-      { label: "📕 @忒修斯之船 24.5\" 240Hz $50", url: "https://www.xiaohongshu.com/explore/6b23a482000000002903ca55?xsec_token=ABtwO-qB33bo4cANkhcQNbvOB_KhfOqEUPu2FVz-X3fTw=&xsec_source=pc_search" }
-    ],
-    alts: [
-      { title: "@一颗酪梨 Hanns.spree 23\" 屏 + 送线", sub: "市中心/南校园自提，极低预算看代码闭眼冲", price: "$20", cls: "good", url: "https://www.xiaohongshu.com/explore/6b2b6d9d000000000a03cd18?xsec_token=ABWeao--Sqg0YXf3Ejqe1h-gCH4Bmj750lVPJyJ3w680w=&xsec_source=pc_search" },
-      { title: "全新参考：Amazon Basics 24\" 100Hz ($79.97) / 27\" IPS ($159.18)", sub: "二手直接省一半", price: "$80–$159", url: "https://www.amazon.com/s?k=Amazon+Basics+27+inch+100Hz+IPS+monitor" }
-    ]
-  },
-  {
-    id: "kettle",
-    name: "🫖 电热水壶",
-    defaultStatus: "todo",
-    priority: "week",
-    priorityLabel: "本周办齐",
-    channel: "amazon",
-    estPrice: 19.99,
-    priceLabel: "全新 $19.99",
-    where: "首选 Amazon 全新 304 不锈钢 1.8L ($19.99)；若能捡到 $5–$10 二手也可",
-    how: "小红书 $15 的二手只比全新便宜 $5 还有水垢，不值；如果 Downtown @焦糖不叮 的 $5 还在（买就送衣架）就收，否则直接 Amazon 下单全新的最卫生。",
-    links: [
-      { label: "📦 Amazon 304不锈钢 1.8L $19.99", url: "https://www.amazon.com/s?k=BOHOME+1.8L+stainless+steel+electric+kettle" },
-      { label: "📕 Downtown @焦糖不叮 $5（12/30截止）", url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search" }
-    ],
-    alts: [
-      { title: "Downtown Target Proctor Silex 1L 电水壶", sub: "马上能拎", price: "$22.95", url: "https://www.target.com/s?searchTerm=Proctor+Silex+1+Liter+Electric+Kettle" },
-      { title: "校园西边 @momo 热水壶（12/31前清空）", sub: "可顺手看排插/衣架", price: "$10", url: "https://www.xiaohongshu.com/explore/6b321265000000000f02b677?xsec_token=AB-RX2EPI2KN9gkR9Iwd0DYiUVQNoHD52f7oc3njkzq3k=&xsec_source=pc_search" }
-    ]
-  },
-  {
-    id: "hairdryer",
-    name: "💨 吹风机（110V 美标）",
-    defaultStatus: "todo",
-    priority: "week",
-    priorityLabel: "本周办齐",
-    channel: "xhs",
-    estPrice: 14.98,
-    priceLabel: "全新 $15 / 徕芬 $25",
-    where: "先问北校园 @JyW 二手徕芬美版高速吹风机 ($25，原价 $129.99)；卖掉了直接 Amazon 买全新 Revlon 1875W ($14.98)",
-    how: "避坑：小红书上卖 $20–$25 的普通吹风机比 Amazon 全新还贵，直接跳过！只收 $25 徕芬神漏或买 Amazon 全新 $14.98。",
-    links: [
-      { label: "📕 北校园 @JyW 徕芬 $25（先问在不在）", url: "https://www.xiaohongshu.com/explore/6b1e7c160000000011022f04?xsec_token=ABPcend9lIbTtb3ItY-43b_GDb5MwPJtdqXTO4Iyj0pL4=&xsec_source=pc_search" },
-      { label: "📦 Amazon Revlon 1875W 全新 $14.98", url: "https://www.amazon.com/hair-dryers/s?k=Revlon+1875W+hair+dryer" }
-    ],
-    alts: [
-      { title: "Amazon Revlon 1875W 全尺寸 Turbo", sub: "7.8万好评", price: "$17.60", url: "https://www.amazon.com/Revlon-Full-Size-Turbo-Dryer-Black/dp/B017BGO9FC" },
-      { title: "Downtown @焦糖不叮 普通吹风机+转换头", sub: "12/30截止，确认110V美标", price: "$10", url: "https://www.xiaohongshu.com/explore/6b335c580000000013009524?xsec_token=AB38zGA_OJ7-GJVzDF-vlQsdLBwQNL5_VN1ptdFyj0SnA=&xsec_source=pc_search" }
+      { title: "Instant Pot Duo 6Qt 7-in-1 不锈钢内胆", sub: "2027-01-01 核验：涨价且排期到 1/29–2/11 才送达", price: "$102.67 缺货", cls: "warn", url: "https://www.amazon.com/dp/B00FLYWNYQ" },
+      { title: "Amazon COMFEE' 3Qt 迷你电压力锅", sub: "单人小巧版，省厨房台面空间", price: "~$60", url: "https://www.amazon.com/s?k=COMFEE+3+Quart+electric+pressure+cooker" }
     ]
   },
   {
     id: "airfryer",
     name: "🍟 空气炸锅",
     defaultStatus: "todo",
-    priority: "opt",
-    priorityLabel: "按需选购",
-    channel: "target",
-    estPrice: 44.99,
-    priceLabel: "全新 $44.99",
-    where: "Downtown Target 全新 Chefman 3.5Qt ($44.99) 或 Amazon 4Qt 带可视窗 ($54.99)",
-    how: "小红书 @Twyla_🦌 二手 $35（12/31 下午5点前）只便宜 $10。先问清品牌——如果是 Ninja/COSORI 或能砍到 $25–$28 才收，否则买全新更干净。",
+    priority: "urgent",
+    priorityLabel: "优先买",
+    channel: "amazon",
+    estPrice: 51.98,
+    priceLabel: "52% off $51.98",
+    where: "Amazon 现货首选：Chefman 4Qt Compact 450°F Hi-Fry（B0CNY1F31S，原价 $99.99 现 $51.98，Prime 1/3 送达）",
+    how: "4Qt 放鸡腿、薯条、烤蔬菜刚好且机身紧凑不占地，支持 450°F 高温脆皮；如果不着急也可以去 Downtown Target 看 3.5Qt 款（$44.99）。",
     links: [
-      { label: "🎯 Target Chefman 3.5Qt $44.99", url: "https://www.target.com/p/chefman-turbofry-3-5-qt-4-in-1-air-fryer-450-f-max-temp-with-nonstick-basket/-/A-1011142641" },
-      { label: "📦 Amazon 4Qt 可视窗 $54.99", url: "https://www.amazon.com/s?k=Chefman+TurboFry+Touch+4+Quart+window" }
+      { label: "📦 Chefman 4Qt 现货 $51.98", url: "https://www.amazon.com/dp/B0CNY1F31S" },
+      { label: "🎯 Target Chefman 3.5Qt $44.99", url: "https://www.target.com/p/chefman-turbofry-3-5-qt-4-in-1-air-fryer-450-f-max-temp-with-nonstick-basket/-/A-1011142641" }
     ],
     alts: [
-      { title: "小红书 @Twyla_🦌 二手空气炸锅 + 油纸", sub: "市中心/南校园，12/31 下午5点截止，建议砍价或确认型号", price: "$35", url: "https://www.xiaohongshu.com/explore/6b346511000000002a004ebd?xsec_token=ABwljQYYQqjXxAZLvi8-bL-xOqSTW55IdBuL0HerVt_ic=&xsec_source=pc_search" }
+      { title: "Amazon Chefman 4Qt 带可视窗版", sub: "可视窗随时看火候", price: "~$54.99", url: "https://www.amazon.com/s?k=Chefman+TurboFry+Touch+4+Quart+window" }
     ]
   },
   {
-    id: "minifridge",
-    name: "🧊 房间独立小冰箱（如公用冰箱不够用）",
+    id: "laundry_basket",
+    name: "🧺 洗衣篮 / 洗衣背袋",
+    defaultStatus: "todo",
+    priority: "urgent",
+    priorityLabel: "优先买",
+    channel: "amazon",
+    estPrice: 16.99,
+    priceLabel: "$7 – $16.99",
+    where: "Amazon 买 Dalykate 600D 双肩洗衣背袋（B095S115NW，$16.99）或 Downtown Target 拎折叠洗衣篮（$7–$10）",
+    how: "去公用洗衣房洗衣服用双肩背袋能解放双手拿洗衣液，600D 牛津布结实耐磨；如果只想花 $7–$10 搞定，步行去 Downtown Target 当天拎个普通折叠篮就行。",
+    links: [
+      { label: "📦 Amazon 600D 洗衣背袋 $16.99", url: "https://www.amazon.com/dp/B095S115NW" },
+      { label: "📍 Downtown Target 导航", url: "https://www.google.com/maps/search/?api=1&query=Target+2187+Shattuck+Ave+Berkeley+CA", type: "map" }
+    ],
+    alts: []
+  },
+  {
+    id: "dishsoap",
+    name: "🧴 洗洁精",
+    defaultStatus: "todo",
+    priority: "urgent",
+    priorityLabel: "优先买",
+    channel: "amazon",
+    estPrice: 5.84,
+    priceLabel: "$2 – $5.84",
+    where: "Amazon 买 Dawn Ultra Original 38oz（B0BBPNPZTC，$5.84，Prime 1/3 送达）或 Safeway 顺手拎自有品牌小瓶（$2–$3）",
+    how: "同品牌 Dawn 在 Safeway 26.8oz 就要 $6.49、32.7oz 要 $7.99，Amazon 38oz $5.84 便宜一大截且去油强；如果不挑牌子，下次去 Safeway 买菜顺手拿一瓶 $2–$3 的 Signature Select 18–24oz 住 5 个月也刚好用完。",
+    links: [
+      { label: "📦 Amazon Dawn 38oz $5.84", url: "https://www.amazon.com/dp/B0BBPNPZTC" }
+    ],
+    alts: [
+      { title: "Safeway 自有品牌 Signature Select 18–24oz", sub: "步行 8 分钟买菜顺手拎，5 个月刚好用完不浪费", price: "$2–$3", cls: "good" }
+    ]
+  },
+  {
+    id: "comforter",
+    name: "🛏️ 被子（Twin XL 厚被 / 薄被）",
+    defaultStatus: "pending",
+    priority: "urgent",
+    priorityLabel: "已在购物车",
+    channel: "amazon",
+    estPrice: 37.99,
+    priceLabel: "厚被 $37.99",
+    where: "Amazon Linenspa 300GSM Twin XL 四季厚被（$37.99，已在购物车）；按需再加 Utopia 薄被（$24.99）",
+    how: "自带表布可直接盖免套被套，宽 1.73m 盖单人床完全包得住；和上面几件一起结账免邮即可。",
+    links: [
+      { label: "📦 厚被 Linenspa 300GSM $37.99", url: "https://www.amazon.com/dp/B01GF5HNSU" },
+      { label: "📦 薄被 Utopia Twin XL $24.99", url: "https://www.amazon.com/Utopia-Bedding-Alternative-Comforter-Washable/dp/B0CTTR2NB4" },
+      { label: "🪑 IKEA SMÅSPORRE 厚被 $49.99", url: "https://www.ikea.com/us/en/p/smasporre-duvet-insert-warm-90457995/" }
+    ],
+    alts: []
+  },
+  {
+    id: "powerstrip",
+    name: "🔌 防浪涌排插 + 美标转换头",
     defaultStatus: "todo",
     priority: "opt",
-    priorityLabel: "按需选购",
-    channel: "xhs",
-    estPrice: 70,
-    priceLabel: "二手 $70 / 新 $118",
-    where: "二手：Downtown @Oskar Schwarzkopf OLIXIS 3.2 cu ft ($70，9月购入)；全新：Walmart Arctic King 3.2 cu ft 双门带冷冻 ($118 包邮)",
-    how: "先体验几天公用冰箱够不够放；如果经常被占满或想在房间冻雪糕/存牛奶，再决定收 $70 二手（需两人抬或打车）或直接 Walmart $118 包邮送门前。",
+    priorityLabel: "按需核对",
+    channel: "amazon",
+    estPrice: 13.99,
+    priceLabel: "约 $12–$14",
+    where: "Amazon 买全新防浪涌 8口+4USB ($11.99)；急用可去 Downtown Target ($9.99)",
+    how: "如果房间插座够用可先不买（把左侧点成已买/忽略）；需要多口充电再顺手加 Amazon 购物车。",
     links: [
-      { label: "📕 @Oskar 二手 3.2 cu ft $70", url: "https://www.xiaohongshu.com/explore/6b28bfb10000000025039763?xsec_token=ABlT3-98YbWwgiunolOp-xcwWVmOQ0zjdPXPR-HdpzOiA=&xsec_source=pc_search" },
-      { label: "🛒 Walmart Arctic King 3.2 cu ft $118包邮", url: "https://www.walmart.com/search?q=Arctic+King+3.2+cu+ft+two+door+mini+fridge" }
+      { label: "📦 Amazon 防浪涌8口+4USB $11.99", url: "https://www.amazon.com/s?k=YISHU+surge+protector+8+outlet+4+USB" }
+    ],
+    alts: [
+      { title: "Target Vivitar 3ft 基础排插", sub: "Downtown 2187 Shattuck 现货", price: "$9.99", url: "https://www.target.com/s?searchTerm=Vivitar+power+strip" }
+    ]
+  },
+  {
+    id: "tableware",
+    name: "🥣 小餐具（饭碗 / 盘子 / 筷子 / 勺子）",
+    defaultStatus: "todo",
+    priority: "opt",
+    priorityLabel: "按需核对",
+    channel: "ikea",
+    estPrice: 12,
+    priceLabel: "全新 $1/碗",
+    where: "Emeryville IKEA（4400 Shellmound）买碗盘 $1/个 + 隔壁 Daiso（5719 Christie）买筷勺 $1.75",
+    how: "已有够用碗筷可略过；如果还缺饭碗、盘子或筷勺，跑一趟 Emeryville IKEA OFTAST $1/个可微波加热最划算。",
+    links: [
+      { label: "🪑 IKEA OFTAST $1 碗盘", url: "https://www.ikea.com/us/en/cat/oftast-series-34711/" },
+      { label: "📍 IKEA Emeryville 导航", url: "https://www.google.com/maps/search/?api=1&query=IKEA+4400+Shellmound+St+Emeryville+CA", type: "map" },
+      { label: "📍 隔壁 Daiso 导航", url: "https://www.google.com/maps/search/?api=1&query=Daiso+5719+Christie+Ave+Emeryville+CA", type: "map" }
+    ],
+    alts: []
+  },
+  {
+    id: "kettle",
+    name: "🫖 电热水壶",
+    defaultStatus: "todo",
+    priority: "opt",
+    priorityLabel: "按需核对",
+    channel: "amazon",
+    estPrice: 19.99,
+    priceLabel: "全新 $19.99",
+    where: "Amazon 全新 304 不锈钢 1.8L ($19.99) 或 Downtown Target ($22.95)",
+    how: "如果习惯喝热水/泡茶且现有电煮锅烧水不够方便再补买。",
+    links: [
+      { label: "📦 Amazon 304不锈钢 1.8L $19.99", url: "https://www.amazon.com/s?k=BOHOME+1.8L+stainless+steel+electric+kettle" }
+    ],
+    alts: []
+  },
+  {
+    id: "hairdryer",
+    name: "💨 吹风机（110V 美标）",
+    defaultStatus: "todo",
+    priority: "opt",
+    priorityLabel: "按需核对",
+    channel: "amazon",
+    estPrice: 14.98,
+    priceLabel: "全新 $15",
+    where: "Amazon 全新 Revlon 1875W ($14.98–$17.60)",
+    how: "不需要可跳过；如需 110V 美标吹风机直接 Amazon 下单最省事。",
+    links: [
+      { label: "📦 Amazon Revlon 1875W $14.98", url: "https://www.amazon.com/hair-dryers/s?k=Revlon+1875W+hair+dryer" },
+      { label: "📦 Revlon Full-Size Turbo $17.60", url: "https://www.amazon.com/Revlon-Full-Size-Turbo-Dryer-Black/dp/B017BGO9FC" }
     ],
     alts: []
   },
@@ -889,64 +773,160 @@ const DEFAULT_ITEMS = [
     id: "bedshelf",
     name: "🛏️ 床头悬挂置物架 / 床边挂篮",
     defaultStatus: "todo",
-    priority: "week",
-    priorityLabel: "本周办齐",
+    priority: "opt",
+    priorityLabel: "按需核对",
     channel: "amazon",
     estPrice: 16.99,
     priceLabel: "全新 $8–$24",
-    where: "Amazon 免邮直购：预算省钱选软挂袋 DuomiW ($7.99)；想放水杯/平板/手机选硬质夹板 COOL-ANGLE ($16.99) 或 BedShelfie 2.0 ($23.99)",
-    how: "先看你公寓床有没有床框护栏：没护栏选插床垫缝的软挂袋 ($7.99)；有床架侧梁选硬质夹板 ($17–$24，带杯托和理线槽，直接顶半个床头柜)。不推荐 IKEA $9.99 挂袋（评价普遍反映易滑落）。",
+    where: "Amazon：软挂袋 DuomiW ($7.99) / 硬质夹板 COOL-ANGLE ($16.99) / BedShelfie ($23.99)",
+    how: "按房间实际床头空间决定是否需要，不急着买。",
     links: [
       { label: "📦 软挂袋 DuomiW $7.99", url: "https://www.amazon.com/s?k=DuomiW+bedside+caddy" },
-      { label: "📦 硬质夹板 BedShelfie $23.99", url: "https://www.amazon.com/BedShelfie-Bedside-Shelf-Dorm-Room/dp/B0GVV9YXWR" },
-      { label: "📦 平价夹板 COOL-ANGLE $16.99", url: "https://www.amazon.com/s?k=COOL-ANGLE+clamp+bedside+shelf" }
+      { label: "📦 硬质夹板 BedShelfie $23.99", url: "https://www.amazon.com/BedShelfie-Bedside-Shelf-Dorm-Room/dp/B0GVV9YXWR" }
     ],
-    alts: [
-      { title: "IKEA MÖJLIGHET 床边挂袋", sub: "Emeryville 门店价，但挑床架易掉", price: "$9.99", cls: "warn", url: "https://www.ikea.com/us/en/p/moejlighet-bed-pocket-beige-40610202/" }
-    ]
+    alts: []
   },
   {
     id: "cookware",
-    name: "🍳 各种型号的锅（炒锅 / 煎锅 / 汤奶锅）",
+    name: "🍳 炒锅 / 煎锅 / 汤奶锅",
     defaultStatus: "todo",
-    priority: "week",
-    priorityLabel: "本周办齐",
+    priority: "opt",
+    priorityLabel: "按需核对",
     channel: "ikea",
     estPrice: 39.98,
-    priceLabel: "约 $40 配齐一套",
-    where: "汤锅/奶锅组：IKEA Emeryville 买 ANNONS 不锈钢5件套 ($19.99)；中式炒锅：Amazon WACETOG 11寸不粘带盖 ($19.99) 或 AOSION 13寸含蒸屉 ($30.99)",
-    how: "IKEA $19.99 套装含 0.9L 奶锅 + 1.7L 带盖锅 + 2.8L 汤锅（电磁炉/燃气全兼容），配一把 11–13 寸平底不粘炒锅即可搞定所有中餐炒菜煮汤；想极省钱也可顺路北校园 @momo躺平版 $4 收二手炒锅。",
+    priceLabel: "约 $20–$40",
+    where: "中式炒锅：Amazon 11\" 不粘带盖 ($19.99) 或 13\" 含蒸屉 ($30.99)；汤奶锅：IKEA ANNONS 5件套 ($19.99)",
+    how: "先用电压力锅 + 空气炸锅 + 小电煮锅看做饭够不够，想明火炒菜时再补一口不粘炒锅即可。",
     links: [
-      { label: "🪑 IKEA ANNONS 5件锅组 $19.99", url: "https://www.ikea.com/us/en/p/annons-5-piece-cookware-set-glass-stainless-steel-30577854" },
       { label: "📦 Amazon 11\"不粘炒锅带盖 $19.99", url: "https://www.amazon.com/dp/B09V18YTX5" },
-      { label: "📦 Amazon 13\"炒锅含蒸屉 $30.99", url: "https://www.amazon.com/AOSION-Nonstick-Stir-Fry-Induction-Electric/dp/B0D7M8SYLL" }
+      { label: "📦 Amazon 13\"炒锅含蒸屉 $30.99", url: "https://www.amazon.com/AOSION-Nonstick-Stir-Fry-Induction-Electric/dp/B0D7M8SYLL" },
+      { label: "🪑 IKEA ANNONS 5件锅组 $19.99", url: "https://www.ikea.com/us/en/p/annons-5-piece-cookware-set-glass-stainless-steel-30577854" }
     ],
-    alts: [
-      { title: "IKEA HEMLAGAD 11寸不粘煎锅", sub: "Emeryville 门店，全灶具通用", price: "$19.99", url: "https://www.ikea.com/us/en/cat/hemlagad-series-60023/" },
-      { title: "Target T-fal Simply Cook 14寸不粘炒锅", sub: "Downtown Target 可查库存或网购", price: "$30.99", url: "https://www.target.com/s?searchTerm=T-fal+Simply+Cook+14+inch+wok" },
-      { title: "北校园 @momo躺平版 二手炒锅", sub: "步行3–10分，可跟 $4 台灯一起收", price: "$4", cls: "good", url: "https://www.xiaohongshu.com/explore/6b21e54d000000000401b848?xsec_token=ABcQiy1LxPY60Cu7OktuIBDwVo3ZX0BrXodxRhVhcT5Bw=&xsec_source=pc_search" }
-    ]
+    alts: []
   },
   {
-    id: "pressurecooker",
-    name: "🥘 高压锅 / 电压力锅（炖肉+焖饭神锅）",
-    defaultStatus: "todo",
-    priority: "week",
-    priorityLabel: "强烈建议电压力锅",
-    channel: "amazon",
-    estPrice: 49.98,
-    priceLabel: "全新 $50–$60 / 二手 $40",
-    where: "首选 Amazon 全新电压力锅：Sweetcrispy 6Qt 陶瓷胆 ($49.98) 或 Instant Pot Duo 6Qt ($59.99 特价链接，常价 $99)",
-    how: "强烈建议买「电压力锅」而不是明火高压锅——不用盯火更安全，还能直接当电饭煲焖饭、高压炖牛腩、煲汤、蒸菜一锅搞定。若想收二手，先私信伯克利 94704 的 @ren 问她那台 6 功能电压力锅多少钱。",
+    id: "ebike",
+    name: "🚲 电助力自行车（E-Bike）",
+    defaultStatus: "pending",
+    priority: "major",
+    priorityLabel: "暂缓 / 观察中",
+    isMajor: true,
+    channel: "ebike",
+    estPrice: 1399,
+    priceLabel: "$995 – $1,699",
+    where: "评估建议：暂缓购买新车（距 Safeway 仅步行 8–10 分钟，且伯克利偷车严重、只待 5 个月）",
+    how: "如果只是为了买菜通勤，建议「Weee! 免费送货 + 步行/折叠买菜车去 Safeway + 偶尔返程打车或 UCB Bay Wheels 共享电车」，省钱且零丢车风险。下方保留了 6 款车型与本地 4 家试骑店资料供日后参考。",
     links: [
-      { label: "📦 Amazon Instant Pot 6Qt $59.99", url: "https://www.amazon.com/dp/B0191499YS" },
-      { label: "📦 Amazon Sweetcrispy 6Qt $49.98", url: "https://www.amazon.com/Sweetcrispy-Electric-Pressure-12-Preset-Cookers/dp/B0GV15L92Y" },
-      { label: "📕 伯克利 @ren 二手电压力锅", url: "https://www.xiaohongshu.com/explore/6b1678ad0000000016008d0c?xsec_token=AB2ZvLEq4IhDixsxYa76XBDfX_zdQnLlRz4RiV6Fc5Ikc=&xsec_source=pc_search" }
+      { label: "🌐 Lectric XPress 2 官网 ($1,399)", url: "https://lectricebikes.com/products/xpress-750-high-step-black-ebike" },
+      { label: "▶️ XPress 2 评测视频", url: "https://www.youtube.com/watch?v=Awr2NvaJO3w", type: "video" },
+      { label: "🌐 Portola 02 官网 ($995)", url: "https://ride1up.com/product/portola-02/" },
+      { label: "📍 Sports Basement 导航", url: "https://www.google.com/maps/search/?api=1&query=Sports+Basement+2727+Milvia+St+Berkeley+CA", type: "map" }
     ],
-    alts: [
-      { title: "Amazon COMFEE' 3Qt 迷你电压力锅（单人小巧版）", sub: "更省厨房台面空间（6Qt 款 $64.99）", price: "$60.55", url: "https://www.amazon.com/s?k=COMFEE+3+Quart+electric+pressure+cooker" },
-      { title: "小红书 UCB @怎么说呢 明火高压锅（国内带）", sub: "电磁炉/燃气通用，买锅送浴帘/碗架（同帖 Instant Pot $45 已出）", price: "$40", url: "https://www.xiaohongshu.com/explore/6b2a1ee4000000000e000688?xsec_token=ABAjMPjOAxMPrW22fFoVx9EhoWhsdCXRyydnVjURMsQ1g=&xsec_source=pc_search" }
-    ]
+    ebikeDetail: true
+  },
+  {
+    id: "ulock",
+    name: "🔒 U 型车锁（买车后才配）",
+    defaultStatus: "todo",
+    priority: "major",
+    priorityLabel: "随车配件",
+    isMajor: true,
+    channel: "ebike",
+    estPrice: 23,
+    priceLabel: "全新 $23–$33",
+    where: "确定买车后再在 Amazon 买 Kryptonite Parkview 12mm ($23) 或 OnGuard Bulldog 13mm ($31–$33)",
+    how: "没买车前无需购买。",
+    links: [
+      { label: "📦 Amazon Kryptonite Parkview $23", url: "https://www.amazon.com/s?k=Kryptonite+Parkview+Bike+U-Lock+12mm" },
+      { label: "📦 Amazon OnGuard Bulldog $31–33", url: "https://www.amazon.com/ONGUARD-45008010-Bulldog-STD-U-Lock/dp/B0009KBHD0" }
+    ],
+    alts: []
+  },
+  {
+    id: "monitor",
+    name: "🖥️ XGaming 27\" 2K 165Hz IPS 显示器",
+    defaultStatus: "done",
+    priority: "week",
+    priorityLabel: "已购入",
+    channel: "amazon",
+    estPrice: 110,
+    priceLabel: "已买",
+    where: "Amazon（XGaming 27\" 2K 165Hz IPS，B0BRP5F2SB）",
+    how: "已下单搞定。",
+    links: [
+      { label: "📦 商品页面", url: "https://www.amazon.com/dp/B0BRP5F2SB" }
+    ],
+    alts: []
+  },
+  {
+    id: "hotpot",
+    name: "🍲 涮火锅小电锅 / 蒸锅",
+    defaultStatus: "done",
+    priority: "urgent",
+    priorityLabel: "已购入",
+    channel: "xhs",
+    estPrice: 10,
+    priceLabel: "已买",
+    where: "已购入到手",
+    how: "已完成采购。",
+    links: [],
+    alts: []
+  },
+  {
+    id: "lamp",
+    name: "💡 书桌台灯",
+    defaultStatus: "done",
+    priority: "week",
+    priorityLabel: "已购入",
+    channel: "xhs",
+    estPrice: 5,
+    priceLabel: "已买",
+    where: "已购入到手",
+    how: "已完成采购。",
+    links: [],
+    alts: []
+  },
+  {
+    id: "minifridge",
+    name: "🧊 房间独立小冰箱",
+    defaultStatus: "done",
+    priority: "opt",
+    priorityLabel: "已购入",
+    channel: "xhs",
+    estPrice: 70,
+    priceLabel: "已买",
+    where: "已购入到手",
+    how: "已完成采购。",
+    links: [],
+    alts: []
+  },
+  {
+    id: "hangers",
+    name: "🧥 衣架",
+    defaultStatus: "done",
+    priority: "urgent",
+    priorityLabel: "已购入",
+    channel: "target",
+    estPrice: 8,
+    priceLabel: "已买",
+    where: "已购入到手",
+    how: "已完成采购。",
+    links: [],
+    alts: []
+  },
+  {
+    id: "daily_bought",
+    name: "🛁 浴巾 / 拖鞋 / 垃圾袋",
+    defaultStatus: "done",
+    priority: "urgent",
+    priorityLabel: "已购入",
+    channel: "target",
+    estPrice: 20,
+    priceLabel: "已买",
+    where: "已购入到手",
+    how: "日用品中这三样已买齐；剩下的洗衣篮和洗洁精已单独拆到上方待买项。",
+    links: [],
+    alts: []
   }
 ];
 
@@ -1026,7 +1006,7 @@ const LOCAL_SHOPS = [
   }
 ];
 
-const STATUS_KEY = "berkeley_checklist_status_v2";
+const STATUS_KEY = "berkeley_checklist_status_v3";
 const CUSTOM_KEY = "berkeley_checklist_custom_v2";
 
 let statusMap = {};
