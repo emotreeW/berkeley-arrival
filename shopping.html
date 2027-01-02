@@ -584,7 +584,7 @@
 
 <script>
 const CHANNEL_META = {
-  target:  { label: "🎯 Downtown Target（步行约12分，2187 Shattuck）", desc: "洗衣篮 / 门后镜 / 洗护 / 洗衣凝珠一次拎齐，回程可坐 18 路省爬坡" },
+  target:  { label: "🎯 Downtown Target（步行约12分，2187 Shattuck）", desc: "洗衣篮 / 门后镜 / 吹风机 / 洗护 / 洗衣凝珠一次拎齐，回程可坐 18 路省爬坡" },
   grocery: { label: "🛒 超市买菜 / Weee!（涮锅食材）", desc: "Trader Joe's 买薄切牛肉片今天就能吃 · Weee! 满 $35 送中式肥牛卷" },
   amazon:  { label: "📦 Amazon 网购（6个月免费 Prime 直邮）", desc: "凑一起下单直接寄到公寓，省得拎上坡" },
   ikea:    { label: "🪑 IKEA + 隔壁 Daiso（Emeryville 跑一趟）", desc: "车程10分钟，碗盘 $1 + 筷勺 $1.75 一次买齐" },
@@ -842,18 +842,22 @@ const DEFAULT_ITEMS = [
     id: "hairdryer",
     name: "💨 吹风机（110V 美标）",
     defaultStatus: "todo",
-    priority: "opt",
-    priorityLabel: "按需核对",
-    channel: "amazon",
-    estPrice: 14.98,
-    priceLabel: "全新 $15",
-    where: "Amazon 全新 Revlon 1875W ($14.98–$17.60)",
-    how: "不需要可跳过；如需 110V 美标吹风机直接 Amazon 下单最省事。",
+    priority: "urgent",
+    priorityLabel: "去 Target 买",
+    channel: "target",
+    estPrice: 14.39,
+    priceLabel: "Target $14.39–$20",
+    where: "Downtown Target（2187 Shattuck）跟洗衣篮、镜子、洗护一趟拎：Revlon Compact 1875W ($14.39) 或 Conair 1875W ($15–$20)",
+    how: "价格跟 Amazon 几乎一致且今晚就能用；避坑小红书 $20–$25 二手普通吹风机（比全新还贵）。如果希望 5 月回国还能继续用，备选 Amazon 的 110V/220V 双电压折叠款 ($14.39)。",
     links: [
-      { label: "📦 Amazon Revlon 1875W $14.98", url: "https://www.amazon.com/hair-dryers/s?k=Revlon+1875W+hair+dryer" },
-      { label: "📦 Revlon Full-Size Turbo $17.60", url: "https://www.amazon.com/Revlon-Full-Size-Turbo-Dryer-Black/dp/B017BGO9FC" }
+      { label: "🎯 Target 搜 Revlon 1875W", url: "https://www.target.com/s?searchTerm=Revlon+1875W+hair+dryer" },
+      { label: "📍 Downtown Target 导航", url: "https://www.google.com/maps/search/?api=1&query=Target+2187+Shattuck+Ave+Berkeley+CA", type: "map" },
+      { label: "📦 Amazon 备选 $14.98", url: "https://www.amazon.com/dp/B003TQPRGY" }
     ],
-    alts: []
+    alts: [
+      { title: "Amazon Revlon 1875W 双电压折叠款（110V/220V）", sub: "回国也能继续用，Prime 次日达", price: "$14.39", cls: "good", url: "https://www.amazon.com/s?k=Revlon+1875W+dual+voltage+folding+hair+dryer" },
+      { title: "Amazon Revlon Full-Size Turbo 1875W", sub: "全尺寸风力更大", price: "$17.60", url: "https://www.amazon.com/Revlon-Full-Size-Turbo-Dryer-Black/dp/B017BGO9FC" }
+    ]
   },
   {
     id: "bedshelf",
